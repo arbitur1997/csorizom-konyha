@@ -216,7 +216,10 @@ document.addEventListener('submit',e=>{e.preventDefault();const t=today();
   if(e.target.id==='fw'){const k=num($('wk').value);if(!(k>30&&k<300))return toast('A súlyodat kilóban írd be.');W[t]=k;put('w-'+t,{kg:k});draw();toast('Mentve.')}
 });
 const start=async st=>{
-  try{const[a,b]=await Promise.all(['data.json','prices.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()})));
+  try{const get=(f,o)=>fetch(f,o).then(r=>{if(!r.ok)throw 0;return r.json()});
+    /* the daily commit does not rebuild Pages, so read the newest prices from the repo; the bundled file is the fallback */
+    const raw=get('https://raw.githubusercontent.com/arbitur1997/csorizom-konyha/main/prices.json',{signal:AbortSignal.timeout?.(6000)}).catch(()=>null);
+    const[a,b0,b1]=await Promise.all([get('data.json'),get('prices.json'),raw]),b=b1?.p&&b1.date>=b0.date?b1:b0;
     G=a;P=b.p;PD=b.date;G.rec.forEach(r=>R[r.id]=r);G.ext.forEach(r=>X[r.id]=r)}
   catch{$('boot').textContent='Nem sikerült betölteni az adatokat. Nyisd meg újra az oldalt.';G=null;return}
   await openStore();
