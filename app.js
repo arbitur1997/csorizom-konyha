@@ -30,7 +30,7 @@ async function openStore(){
 const cheap=(k,shops)=>{let m=Infinity;for(const s of shops)for(const x of P[k]?.[s]||[])m=Math.min(m,x[1]/x[0]);return m};
 const fresh=()=>{CU={};for(const k in P){CU[k]=cheap(k,S.set.shops);if(!isFinite(CU[k]))CU[k]=cheap(k,SH)}};
 const calc=r=>{const s=r.s||1,m=[0,0,0,0];let c=0,u=0;const no=[];for(const[k,g]of r.i){const q=G.ing[k];q.m.forEach((v,j)=>m[j]+=v*g/(k==='egg'?1:100)/s);if(P[k])c+=g*CU[k]/s;else if(k==='whey')c+=g/30*(S.set.wheyFt||0);else{no.push(k);u+=g/s}}return{m,c,no,u}};
-const tagsOf=r=>{const t=new Set(r.i.flatMap(([k])=>G.ing[k].t));if(r.co>300)t.add('lassu');return t};
+const tagsOf=r=>{const t=new Set(r.i.flatMap(([k])=>G.ing[k].t));if(r.co>=240)t.add('lassu');return t};
 const ok=r=>!S.set.ban.includes(r.id)&&!S.set.skip.some(t=>tagsOf(r).has(t));
 let N={};const MEMO=new Map;
 const refresh=()=>{MEMO.clear();fresh();N={};for(const r of[...G.rec,...G.ext])N[r.id]=calc(r)};
