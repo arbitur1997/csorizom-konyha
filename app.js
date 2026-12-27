@@ -6,7 +6,7 @@ const TAGS={csirke:'Csirke',pulyka:'Pulyka',sertes:'Sertés',marha:'Marha',hal:'
 const ft=n=>Math.round(n).toLocaleString('hu-HU')+' Ft', iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)}, add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)}, today=()=>iso(new Date());
 const hd=s=>D(s).toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
-const S0={kcal:2500,prot:120,ppl:1,cook:2,budget:0,maxT:0,shops:SH,skip:['lassu'],ban:[],fat:'mid',whey:0,wheyFt:0,week:['run','gym','run','gym','rest','gym','rest']};
+const S0={kcal:2500,prot:120,ppl:1,cook:2,trips:1,budget:0,maxT:0,shops:SH,skip:['lassu'],ban:[],fat:'mid',whey:0,wheyFt:0,week:['run','gym','run','gym','rest','gym','rest']};
 /* settings saved by earlier versions: fold the per-day table into one calorie, protein and fat choice */
 const norm=o=>{const s={...S0,...o},m=o?.mac?.gym;if(m){s.kcal=m.k-100;s.prot=m.p;s.fat=m.f*9/m.k<.24?'low':'mid'}for(const k of['mac','sh','pri','kg','gp','gf','base'])delete s[k];return s};
 let G,P,PD,S={set:S0,plan:null,shop:'',chk:{},have:{}},L={},W={},prev=null,sel=0,tab='terv',store=null,local=false,CU={};
@@ -90,14 +90,22 @@ function make(){
   toast('Kész az új heti menü.',prev&&['Visszavonás',()=>{S.plan=prev;save();draw()}])
 }
 /* basket */
-const sumNeed=days=>{const n={};for(const d of days)for(const m of portions(d).list){const q=m.x*S.set.ppl/(m.r.s||1);for(const[k,g]of m.r.i)n[k]=(n[k]||0)+g*q}return n};
+/* with two shopping trips, food that does not keep is bought in two goes, split between cooking blocks */
+const LATE=new Set('breast thigh whole turk pmin bmin beef pleg pchop ptar cod bread tkbread yog kefir turo scream cream banana tomato pepper cucu broc spin cori fmush'.split(' '));
+const half=()=>S.set.cook===3?3:4;
+const sumNeed=days=>{const n={},f={};days.forEach((d,i)=>{for(const m of portions(d).list){const q=m.x*S.set.ppl/(m.r.s||1);for(const[k,g]of m.r.i){n[k]=(n[k]||0)+g*q;if(i<half())f[k]=(f[k]||0)+g*q}}});if(S.set.trips===2)Object.defineProperty(n,'first',{value:f});return n};
+/* one ingredient's purchases in the given shops: a list, or null if they do not sell it */
+const buys=(k,g,n,sh)=>{if(!n.first||!LATE.has(k)){const b=buy(k,g,sh);return b&&[{...b,g,t:1}]}
+  const o=[],g1=Math.min(g,n.first[k]||0),lo=k==='egg'?0:.5;let left=g;if(g1>lo){const b=buy(k,g1,sh);if(!b)return null;o.push({...b,g:g1,t:1});left=g-b.q}
+  if(left>Math.max(lo,g*.03)){const b=buy(k,left,sh);if(!b)return null;o.push({...b,g:left,t:2})}return o};
+const cst=l=>l?l.reduce((a,b)=>a+b.c,0):Infinity;
 /* what has to be bought once home stock and last week's leftovers are used up */
 const toBuy=(k,n,pan)=>S.have[k]?0:Math.max(0,n[k]-(pan?.[k]||0));
 const est=(k,g)=>{const e=G.ing[k].e;if(!e||g<=0)return null;const n=Math.max(1,Math.ceil(g/e[0]-.05));return{n,c:n*e[1],q:n*e[0]}};
 /* cheapest single-shop total in full packs, plus rough prices where there is no official one */
 function weekCost(n,pan){const t=SH.map(()=>0),on=SH.map(s=>S.set.shops.includes(s));let x=0;
   for(const k in n){const g=toBuy(k,n,pan);if(g<=.5&&k!=='egg'||g<=0)continue;if(!P[k]){x+=est(k,g)?.c||0;continue}
-    const c=SH.map(s=>buy(k,g,[s])?.c??Infinity),m=Math.min(...c);c.forEach((v,i)=>t[i]+=v===Infinity?m:v)}
+    const c=SH.map(s=>cst(buys(k,g,n,[s]))),m=Math.min(...c);c.forEach((v,i)=>t[i]+=v===Infinity?m:v)}
   return x+Math.min(...t.filter((_,i)=>on[i]))}
 function leftover(pl){if(!pl.bought)return pl.pan||{};const n=sumNeed(pl.days),cur=now(pl),o={};
   for(const k of new Set([...Object.keys(n),...Object.keys(pl.pan||{})])){if(!G.ing[k]?.keep||S.have[k])continue;const b=cur.L.find(x=>x.k===k),q=(pl.pan?.[k]||0)+(b?b.q:P[k]?0:est(k,toBuy(k,n,pl.pan))?.q||0)-(n[k]||0);if(q>(k==='egg'?.5:15))o[k]=Math.round(q)}
@@ -106,11 +114,11 @@ function leftover(pl){if(!pl.bought)return pl.pan||{};const n=sumNeed(pl.days),c
 function shops(pl){const n=sumNeed(pl.days),al=S.set.shops.map(s=>({s,...basket(n,s,pl.pan)})).sort((a,b)=>a.sum-b.sum),mix={s:'mix',...basket(n,'mix',pl.pan)};return{n,al,mix,cur:S.shop==='mix'?mix:al.find(a=>a.s===S.shop)||al[0]}}
 const now=pl=>shops(pl).cur;
 /* share of the real basket that falls on one unit of each ingredient */
-const share=pl=>{const{n,cur}=shops(pl),u={};for(const x of cur.L)u[x.k]=x.c/n[x.k];return u};
+const share=pl=>{const{n,cur}=shops(pl),u={};for(const x of cur.L)u[x.k]=(u[x.k]||0)+x.c/n[x.k];return u};
 const costOf=(m,u)=>m.r.i.reduce((a,[k,g])=>a+(k==='whey'?g/30*(S.set.wheyFt||0):g*(u[k]||0)),0)*m.x/(m.r.s||1);
 function need(){const n=sumNeed(S.plan.days),ex=new Set;for(const d of S.plan.days)for(const m of portions(d).list){(m.r.ex||'').split(/,\s(?![^(]*\))/).forEach(e=>e&&ex.add(e.replace(/\s*\(elhagyható\)/,'').replace(/^(fél csésze|hüvelykujjnyi|[\d–,]+ ?(ek\.|tk\.|g|dl|l|szál)?) ?/,'')))}return{n,ex:[...ex].filter(e=>!/víz$/.test(e)).sort((a,b)=>a.localeCompare(b,'hu'))}}
 function buy(k,g,shops){let b=null;for(const s of shops)for(const x of P[k]?.[s]||[]){let n,c,q;if(x[4]){q=Math.ceil(g/100-.01)*100;c=x[1]*q/x[0];n=0}else{n=Math.max(1,Math.ceil(g/x[0]-.03));c=n*x[1];q=n*x[0]}if(!b||c<b.c)b={c,n,q,s,x}}return b}
-function basket(n,shop,pan){let sum=0,miss=0;const L=[];for(const k in n){const g=toBuy(k,n,pan);if(!P[k]||g<=(k==='egg'?0:.5))continue;let b=buy(k,g,shop==='mix'?S.set.shops:[shop]);let m=0;if(!b){b=buy(k,g,SH);m=1;miss++}sum+=b.c;L.push({k,g,m,...b})}return{sum,miss,L}}
+function basket(n,shop,pan){let sum=0,miss=0;const L=[];for(const k in n){const g=toBuy(k,n,pan);if(!P[k]||g<=(k==='egg'?0:.5))continue;let l=buys(k,g,n,shop==='mix'?S.set.shops:[shop]);let m=0;if(!l){l=buys(k,g,n,SH);m=1;miss++}for(const b of l){sum+=b.c;L.push({k,m,...b})}}return{sum,miss,L}}
 const qty=(k,g)=>k==='egg'?`${Math.ceil(g-.05)} db`:G.ing[k].pc?`${Math.round(g)} g (kb. ${Math.max(.5,Math.round(g/G.ing[k].pc*2)/2).toLocaleString('hu')} db)`:g>=1000?`${(g/1000).toLocaleString('hu',{maximumFractionDigits:2})} kg`:`${Math.round(g)} g`;
 
 /* views */
@@ -133,14 +141,15 @@ V.terv=()=>{
 V.lista=()=>{
   if(!S.plan){$('t-lista').innerHTML='<h2>Bevásárlólista</h2><p style="margin:10px 0 16px">Előbb készíts heti menüt, abból áll össze a lista.</p><button class="go" data-a="make">Heti menü készítése</button>';return}
   const pan=S.plan.pan||{},{ex}=need(),{n,al,mix,cur}=shops(S.plan),sh=cur.s,mx=al.at(-1).sum,no=Object.keys(n).filter(k=>!P[k]&&toBuy(k,n,pan)>0),xe=no.reduce((a,k)=>a+(est(k,toBuy(k,n,pan))?.c||0),0),us=Object.keys(n).filter(k=>pan[k]>0&&!S.have[k]);
-  const bd=S.set.budget,by={};cur.L.forEach(x=>(by[x.s]??=[]).push(x));
+  const bd=S.set.budget,by={},two=S.set.trips===2,dn=i=>D(S.plan.days[i].date).toLocaleDateString('hu-HU',{weekday:'long'})+', '+hd(S.plan.days[i].date);[...cur.L].sort((a,b)=>a.t-b.t).forEach(x=>(by[two?`${x.t}. bevásárlás, ${x.s}`:x.s]??=[]).push(x));const raw=cur.L.some(x=>/^(csirke|pulyka|sertes|marha|hal)$/.test(G.ing[x.k].t[0])&&G.ing[x.k].c.every(c=>[15,16,17,18,19,21,64,85,86,119].includes(c)));
   $('t-lista').innerHTML=`<div class="row sp"><h2>Heti bevásárlás</h2><span class="tag" style="font-size:28px">${ft(cur.sum)}</span></div>
   ${bd?`<p style="margin-top:8px">${cur.sum>bd?`${ft(cur.sum-bd)} a kereted fölött.`:`${ft(bd-cur.sum)} marad a keretedből.`}</p>`:''}
   <div style="margin-top:14px">${[...al.map(a=>[a.s,a.s,a]),['mix','Több bolt',mix]].map(([k,t,a])=>`<button class="shop" data-shop="${k}" aria-pressed="${k===sh}"><span>${t}</span><i style="width:${a.sum/mx*100}%"></i><span>${ft(a.sum)}${a.miss?`<br><small class="mut">${a.miss} tétel nincs</small>`:''}</span></button>`).join('')}</div>
   <p class="mut" style="margin-top:8px">Egész csomagokkal számolva, ${hd(PD).replace('.','')}-i árakon. A hiányzó tételeknél a legolcsóbb másik bolt ára szerepel.</p>
-  ${Object.entries(by).map(([s,a])=>`<h3 style="margin-top:22px">${s}</h3>`+a.sort((x,y)=>G.ing[x.k].c[0]-G.ing[y.k].c[0]).map(x=>`<label class="li"><input class="ck" type="checkbox" id="c-${x.k}" data-chk="${x.k}" ${S.chk[x.k]?'checked':''}><span><b>${E(G.ing[x.k].n)}</b>, ${x.n?`${x.n} csomag`:qty(x.k,x.q)}${x.x[3]?' <b style="color:var(--redt)">akciós</b>':''}<br><span class="mut">${E(x.x[2])}, kell ${qty(x.k,x.g)}${x.q-x.g>(x.k==='egg'?.9:Math.max(40,x.g*.08))?`, marad ${x.k==='egg'?Math.floor(x.q-x.g+.05)+' db':qty(x.k,x.q-x.g).replace(/ \(kb.*/,'')}`:''}</span></span><span class="tag">${ft(x.c)}</span></label>`).join('')).join('')}
+  ${Object.entries(by).map(([s,a])=>`<div class="row sp" style="margin-top:26px"><h3>${s}</h3><b>${ft(a.reduce((q,x)=>q+x.c,0))}</b></div>${two?`<p class="mut">${a[0].t===1?`${dn(0)} Ebben van minden tartós dolog is az egész hétre.`:`Legkésőbb ${dn(half()-1)} Friss hús, kenyér, tejtermék, zöldség a hét végére.`}</p>`:''}`+a.sort((x,y)=>G.ing[x.k].c[0]-G.ing[y.k].c[0]).map(x=>`<label class="li"><input class="ck" type="checkbox" id="c-${x.k}-${x.t}" data-chk="${x.k+(x.t>1?'-2':'')}" ${S.chk[x.k+(x.t>1?'-2':'')]?'checked':''}><span><b>${E(G.ing[x.k].n)}</b>, ${x.n?`${x.n} csomag`:qty(x.k,x.q)}${x.x[3]?' <b style="color:var(--redt)">akciós</b>':''}<br><span class="mut">${E(x.x[2])}, kell ${qty(x.k,x.g)}${x.q-x.g>(x.k==='egg'?.9:Math.max(40,x.g*.08))?`, marad ${x.k==='egg'?Math.floor(x.q-x.g+.05)+' db':qty(x.k,x.q-x.g).replace(/ \(kb.*/,'')}`:''}</span></span><span class="tag">${ft(x.c)}</span></label>`).join('')).join('')}
+  ${raw?`<p class="note">A nyers csirkét, darált húst és halat a hűtőben 1–2 napig tartsd el. Amit később főzöl meg, azt vásárlás után fagyaszd le.</p>`:''}
   <h3 style="margin-top:26px">Ezekhez nincs hivatalos napi ár</h3><p class="mut">Nincsenek benne a fenti összegben. Az áruk durva becslés, összesen kb. ${ft(xe)}.</p>
-  ${no.map(k=>{const g=toBuy(k,n,pan),e=est(k,g);return`<label class="li"><input class="ck" type="checkbox" id="c-${k}" data-chk="${k}" ${S.chk[k]?'checked':''}><span><b>${E(G.ing[k].n)}</b><br><span class="mut">kell ${qty(k,g)}${e?`, kb. ${e.n>1?e.n+' × ':''}${qty(k,e.q/e.n)} csomag`:''}</span></span>${e?`<span class="mut">kb. ${ft(e.c)}</span>`:''}</label>`}).join('')}
+  ${no.map(k=>{const g=toBuy(k,n,pan),e=est(k,g);return`<label class="li"><input class="ck" type="checkbox" id="c-${k}" data-chk="${k}" ${S.chk[k]?'checked':''}><span><b>${E(G.ing[k].n)}</b><br><span class="mut">kell ${qty(k,g)}${e?`, kb. ${e.n>1?e.n+' × ':''}${qty(k,e.q/e.n)} csomag`:''}${two&&LATE.has(k)&&!(n.first[k]>0)?', a 2. körre':''}</span></span>${e?`<span class="mut">kb. ${ft(e.c)}</span>`:''}</label>`}).join('')}
   <p style="margin-top:12px"><b>Fűszer és apróság:</b> ${E(ex.join(', '))}</p>
   <div class="note" style="margin-top:26px"><b>Megvolt a bevásárlás?</b><br>Jelöld be, és a következő heti menü beszámítja a tartós maradékot, például a cukrot, az olajat, a lisztet és a rizst.<div class="chips"><button data-a="bought" aria-pressed="${!!S.plan.bought}">${S.plan.bought?'Megvettem, a maradék számít':'Megvettem'}</button></div></div>
   ${us.length?`<h3 style="margin-top:26px">Múlt hétről megmaradt</h3><p class="mut">Ezt már levontam a listából: ${us.map(k=>E(G.ing[k].n)+' '+qty(k,pan[k]).replace(/ \(kb.*/,'')).join(', ')}.</p>`:''}
@@ -195,7 +204,7 @@ V.naplo=()=>{
 };
 V.beall=()=>{
   const s=S.set,nm=(i,l,v,h='')=>`<label>${l}<input id="${i}" data-set="${i}" inputmode="numeric" value="${v||''}" placeholder="${h}"></label>`,sl=(i,l,o,v)=>`<label>${l}<select id="${i}" data-set="${i}">${o.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select></label>`;
-  $('t-beall').innerHTML=`<h2>Beállítások</h2><div class="fg">${nm('budget','Heti keret (Ft)',s.budget,'nincs megadva')}${sl('ppl','Hány főre?',[1,2,3,4,5,6].map(x=>[x,x+' fő']),s.ppl)}${sl('cook','Egy főzés kitart',[[1,'1 napig'],[2,'2 napig'],[3,'3 napig']],s.cook)}${sl('maxT','Főzés legfeljebb',[[0,'bármennyi'],[30,'30 perc'],[45,'45 perc'],[60,'60 perc']],s.maxT)}</div>
+  $('t-beall').innerHTML=`<h2>Beállítások</h2><div class="fg">${nm('budget','Heti keret (Ft)',s.budget,'nincs megadva')}${sl('ppl','Hány főre?',[1,2,3,4,5,6].map(x=>[x,x+' fő']),s.ppl)}${sl('trips','Hetente hányszor vásárolsz?',[[1,'Egyszer'],[2,'Kétszer']],s.trips)}${sl('cook','Egy főzés kitart',[[1,'1 napig'],[2,'2 napig'],[3,'3 napig']],s.cook)}${sl('maxT','Főzés legfeljebb',[[0,'bármennyi'],[30,'30 perc'],[45,'45 perc'],[60,'60 perc']],s.maxT)}</div>
   <h2 style="margin-top:32px">Makrók</h2><div class="fg">${nm('prot','Napi fehérje (g)',s.prot)}${nm('kcal','Átlagos napi kalória',s.kcal)}</div>
   <h3 style="margin-top:18px">Zsír</h3><div class="chips">${Object.entries(FAT).map(([k,v])=>`<button data-fat="${k}" aria-pressed="${s.fat===k}">${v[0]}, kb. ${Math.round(s.kcal*v[1]/9)} g</button>`).join('')}</div>
   <p class="mut" style="margin-top:10px">A szénhidrát a maradékból jön ki. Izomépítéshez a fehérje jellemzően 1,6–2,2 g testsúlykilónként.</p>
