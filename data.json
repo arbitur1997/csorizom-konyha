@@ -1,0 +1,2807 @@
+{
+"ing": {
+"milk": {
+"n": "tej (2,8%)",
+"c": [
+1,
+3
+],
+"m": [
+57,
+3.2,
+4.7,
+2.8
+],
+"t": [
+"tej"
+]
+},
+"scream": {
+"n": "tejföl (20%)",
+"c": [
+5
+],
+"m": [
+206,
+2.9,
+3.4,
+20
+],
+"t": [
+"tej"
+]
+},
+"yog": {
+"n": "natúr joghurt",
+"c": [
+7
+],
+"m": [
+50,
+4.3,
+5,
+1.2
+],
+"t": [
+"tej"
+]
+},
+"kefir": {
+"n": "kefir",
+"c": [
+8
+],
+"m": [
+60,
+3.3,
+4,
+3.4
+],
+"t": [
+"tej"
+]
+},
+"turo": {
+"n": "sovány túró",
+"c": [
+9
+],
+"m": [
+78,
+12,
+4,
+1
+],
+"t": [
+"tej"
+],
+"inc": "0%|0,|sovány|zsírszeg|krém"
+},
+"trap": {
+"n": "trappista sajt",
+"c": [
+10,
+105,
+106
+],
+"m": [
+350,
+25,
+1,
+27
+],
+"t": [
+"tej"
+],
+"fresh": 1
+},
+"mozz": {
+"n": "mozzarella",
+"c": [
+114
+],
+"m": [
+270,
+19,
+2,
+20
+],
+"t": [
+"tej"
+],
+"exc": "light|mini|snack"
+},
+"ched": {
+"n": "cheddar",
+"c": [
+108
+],
+"m": [
+403,
+25,
+1,
+33
+],
+"t": [
+"tej"
+]
+},
+"emm": {
+"n": "ementáli sajt",
+"c": [
+107
+],
+"m": [
+380,
+28,
+1,
+29
+],
+"t": [
+"tej"
+]
+},
+"butter": {
+"n": "vaj",
+"c": [
+12
+],
+"m": [
+740,
+0.7,
+0.7,
+82
+],
+"t": [
+"tej"
+]
+},
+"egg": {
+"n": "tojás",
+"c": [
+14
+],
+"m": [
+72,
+6.3,
+0.4,
+4.8
+],
+"t": [
+"tojas"
+],
+"pc": 1,
+"exc": "fürj"
+},
+"pleg": {
+"n": "sertéscomb",
+"c": [
+15
+],
+"m": [
+180,
+20,
+0,
+11
+],
+"t": [
+"sertes"
+],
+"fresh": 1
+},
+"pchop": {
+"n": "sertéskaraj",
+"c": [
+16
+],
+"m": [
+195,
+20,
+0,
+12.5
+],
+"t": [
+"sertes"
+],
+"fresh": 1
+},
+"ptar": {
+"n": "sertéstarja, csont nélkül",
+"c": [
+119
+],
+"m": [
+215,
+18,
+0,
+16
+],
+"t": [
+"sertes"
+],
+"exc": "csontos",
+"fresh": 1
+},
+"pmin": {
+"n": "darált sertéshús",
+"c": [
+85
+],
+"m": [
+290,
+16,
+0,
+25
+],
+"t": [
+"sertes"
+],
+"fresh": 1
+},
+"whole": {
+"n": "egész csirke",
+"c": [
+17
+],
+"m": [
+146,
+12.6,
+0,
+10.3
+],
+"t": [
+"csirke"
+],
+"exc": "tyúk",
+"fresh": 1
+},
+"breast": {
+"n": "csirkemellfilé",
+"c": [
+18
+],
+"m": [
+120,
+22.5,
+0,
+2.6
+],
+"t": [
+"csirke"
+],
+"exc": "pác|fűsz",
+"fresh": 1
+},
+"thigh": {
+"n": "csirkecomb, csontos",
+"c": [
+19
+],
+"m": [
+158,
+12.7,
+0,
+11.7
+],
+"t": [
+"csirke"
+],
+"exc": "alsó|pác|fűsz",
+"fresh": 1
+},
+"beef": {
+"n": "marhalábszár, csont nélkül",
+"c": [
+64
+],
+"m": [
+130,
+21,
+0,
+5
+],
+"t": [
+"marha"
+],
+"exc": "csontos",
+"fresh": 1
+},
+"bmin": {
+"n": "darált marhahús",
+"c": [
+86
+],
+"m": [
+300,
+15.5,
+0,
+26
+],
+"t": [
+"marha"
+],
+"fresh": 1
+},
+"ham": {
+"n": "sonka",
+"c": [
+27
+],
+"m": [
+120,
+16,
+2.5,
+5
+],
+"t": [
+"sertes"
+]
+},
+"bacon": {
+"n": "császárszalonna",
+"c": [
+89
+],
+"m": [
+400,
+13,
+1,
+38
+],
+"t": [
+"sertes"
+],
+"fresh": 1
+},
+"sausage": {
+"n": "virsli",
+"c": [
+23
+],
+"m": [
+250,
+11,
+3,
+21.5
+],
+"t": [
+"sertes"
+]
+},
+"kolb": {
+"n": "szárazkolbász",
+"c": [
+88
+],
+"m": [
+460,
+22,
+1,
+41
+],
+"t": [
+"sertes"
+]
+},
+"cod": {
+"n": "tőkehalfilé",
+"c": [
+93
+],
+"m": [
+78,
+17.5,
+0,
+0.7
+],
+"t": [
+"hal"
+],
+"inc": "tőkehal",
+"exc": "panír|rúd|bunda"
+},
+"banana": {
+"n": "banán",
+"c": [
+31
+],
+"m": [
+60,
+0.7,
+15,
+0.2
+],
+"t": [
+"gyumolcs"
+],
+"pc": 170,
+"fresh": 1
+},
+"apple": {
+"n": "alma",
+"c": [
+28
+],
+"m": [
+48,
+0.3,
+12.5,
+0.2
+],
+"t": [
+"gyumolcs"
+],
+"pc": 170,
+"fresh": 1
+},
+"lemon": {
+"n": "citrom",
+"c": [
+32
+],
+"m": [
+20,
+0.6,
+5,
+0.1
+],
+"t": [
+"gyumolcs"
+],
+"pc": 110,
+"fresh": 1
+},
+"tomato": {
+"n": "paradicsom",
+"c": [
+34
+],
+"m": [
+18,
+0.9,
+3.9,
+0.2
+],
+"t": [
+"paradicsom"
+],
+"fresh": 1
+},
+"pepper": {
+"n": "paprika",
+"c": [
+35
+],
+"m": [
+22,
+0.9,
+5,
+0.2
+],
+"t": [
+"paprika"
+],
+"pc": 90,
+"fresh": 1
+},
+"carrot": {
+"n": "sárgarépa",
+"c": [
+36
+],
+"m": [
+38,
+0.8,
+8.8,
+0.2
+],
+"t": [],
+"exc": "csomó",
+"fresh": 1
+},
+"garlic": {
+"n": "fokhagyma",
+"c": [
+39
+],
+"m": [
+140,
+6,
+31,
+0.5
+],
+"t": [
+"hagyma"
+],
+"pc": 65,
+"fresh": 1
+},
+"onion": {
+"n": "vöröshagyma",
+"c": [
+40
+],
+"m": [
+40,
+1.1,
+9,
+0.1
+],
+"t": [
+"hagyma"
+],
+"pc": 110,
+"fresh": 1
+},
+"potato": {
+"n": "burgonya",
+"c": [
+41
+],
+"m": [
+70,
+1.8,
+16,
+0.1
+],
+"t": [
+"burgonya"
+],
+"fresh": 1
+},
+"broc": {
+"n": "brokkoli",
+"c": [
+97,
+98
+],
+"m": [
+34,
+2.8,
+6.6,
+0.4
+],
+"t": [
+"brokkoli"
+]
+},
+"peas": {
+"n": "fagyasztott zöldborsó",
+"c": [
+59
+],
+"m": [
+80,
+5.2,
+14,
+0.4
+],
+"t": [
+"huvelyes"
+]
+},
+"bread": {
+"n": "fehér kenyér",
+"c": [
+46
+],
+"m": [
+260,
+8.5,
+50,
+1.5
+],
+"t": [
+"gluten"
+]
+},
+"tkbread": {
+"n": "teljes kiőrlésű kenyér",
+"c": [
+48
+],
+"m": [
+245,
+10,
+42,
+2.5
+],
+"t": [
+"gluten"
+],
+"exc": "feh[eé]r"
+},
+"pasta": {
+"n": "száraztészta (penne, orsó)",
+"c": [
+50
+],
+"m": [
+360,
+12.5,
+72,
+1.5
+],
+"t": [
+"gluten"
+],
+"inc": "penne|orsó|fusilli|szarvacska|makaróni|kagyló|csiga",
+"exc": "leves|tojás nélküli rizs"
+},
+"spag": {
+"n": "spagetti",
+"c": [
+50
+],
+"m": [
+360,
+12.5,
+72,
+1.5
+],
+"t": [
+"gluten"
+],
+"inc": "spag"
+},
+"oil": {
+"n": "napraforgóolaj",
+"c": [
+51
+],
+"m": [
+884,
+0,
+0,
+100
+],
+"t": []
+},
+"olive": {
+"n": "olívaolaj",
+"c": [
+120,
+121
+],
+"m": [
+884,
+0,
+0,
+100
+],
+"t": [],
+"exc": "repce|napraforg|spray"
+},
+"flour": {
+"n": "finomliszt",
+"c": [
+52
+],
+"m": [
+350,
+10.5,
+73,
+1
+],
+"t": [
+"gluten"
+]
+},
+"sugar": {
+"n": "cukor",
+"c": [
+54
+],
+"m": [
+400,
+0,
+100,
+0
+],
+"t": [],
+"exc": "kocka|barna|nád"
+},
+"rice": {
+"n": "rizs",
+"c": [
+95
+],
+"m": [
+358,
+7,
+79,
+0.6
+],
+"t": [
+"rizs"
+],
+"exc": "barna|jázmin|basmati"
+},
+"lentil": {
+"n": "lencse",
+"c": [
+96
+],
+"m": [
+345,
+24.5,
+52,
+1.2
+],
+"t": [
+"huvelyes"
+],
+"exc": "vörös|crimson|konzerv"
+},
+"rlentil": {
+"n": "vörös lencse",
+"c": [
+96
+],
+"m": [
+345,
+24.5,
+52,
+1.2
+],
+"t": [
+"huvelyes"
+],
+"inc": "vörös|crimson"
+},
+"peanut": {
+"n": "földimogyoró",
+"c": [
+100
+],
+"m": [
+590,
+26,
+15,
+49
+],
+"t": [
+"mogyoro"
+],
+"exc": "héjas|wasabi|bunda|tészta|csoki"
+},
+"lard": {
+"n": "sertészsír",
+"c": [
+22
+],
+"m": [
+900,
+0,
+0,
+100
+],
+"t": [
+"sertes"
+]
+},
+"cream": {
+"n": "főzőtejszín (10%)",
+"c": [
+81
+],
+"m": [
+118,
+3,
+4,
+10
+],
+"t": [
+"tej"
+]
+},
+"whey": {
+"n": "fehérjepor",
+"c": [],
+"m": [
+390,
+78,
+8,
+6
+],
+"t": [
+"tej"
+]
+},
+"honey": {
+"n": "méz",
+"c": [],
+"m": [
+304,
+0.3,
+82,
+0
+],
+"t": []
+},
+"soy": {
+"n": "szójaszósz",
+"c": [],
+"m": [
+60,
+8,
+5,
+0
+],
+"t": [
+"gluten",
+"szoja"
+]
+},
+"tpaste": {
+"n": "sűrített paradicsom",
+"c": [],
+"m": [
+82,
+4.3,
+19,
+0.5
+],
+"t": [
+"paradicsom"
+]
+},
+"crumb": {
+"n": "zsemlemorzsa",
+"c": [],
+"m": [
+380,
+12,
+73,
+4
+],
+"t": [
+"gluten"
+]
+},
+"parm": {
+"n": "parmezán",
+"c": [],
+"m": [
+400,
+36,
+3,
+28
+],
+"t": [
+"tej"
+]
+},
+"cori": {
+"n": "friss koriander",
+"c": [],
+"m": [
+23,
+2.1,
+3.7,
+0.5
+],
+"t": []
+},
+"spin": {
+"n": "friss spenót",
+"c": [],
+"m": [
+23,
+2.9,
+3.6,
+0.4
+],
+"t": []
+},
+"celery": {
+"n": "szárzeller",
+"c": [],
+"m": [
+16,
+0.7,
+3,
+0.2
+],
+"t": []
+},
+"mush": {
+"n": "gombakonzerv",
+"c": [],
+"m": [
+25,
+2,
+4,
+0.3
+],
+"t": [
+"gomba"
+]
+},
+"evap": {
+"n": "cukrozatlan sűrített tej",
+"c": [],
+"m": [
+134,
+6.8,
+10,
+7.6
+],
+"t": [
+"tej"
+]
+},
+"bech": {
+"n": "besamel",
+"c": [],
+"m": [
+125,
+3.8,
+10,
+8
+],
+"t": [
+"tej",
+"gluten"
+]
+},
+"must": {
+"n": "mustár",
+"c": [],
+"m": [
+100,
+5,
+8,
+5
+],
+"t": []
+},
+"asauce": {
+"n": "almaszósz",
+"c": [],
+"m": [
+65,
+0.2,
+16,
+0.1
+],
+"t": [
+"gyumolcs"
+]
+},
+"chili": {
+"n": "csiliszószok",
+"c": [],
+"m": [
+150,
+0.5,
+35,
+0.5
+],
+"t": [
+"csipos"
+]
+},
+"wine": {
+"n": "fehérbor",
+"c": [],
+"m": [
+82,
+0,
+2.6,
+0
+],
+"t": [
+"alkohol"
+]
+},
+"starch": {
+"n": "keményítő",
+"c": [],
+"m": [
+350,
+0,
+87,
+0
+],
+"t": []
+}
+},
+"rec": [
+{
+"id": "shakshouka",
+"n": "Shakshouka",
+"au": "jakub-korsak",
+"d": "2021-03-29",
+"s": 2,
+"pr": 10,
+"co": 10,
+"sl": "b",
+"i": [
+[
+"tomato",
+450.0
+],
+[
+"egg",
+5.0
+],
+[
+"onion",
+110.0
+],
+[
+"oil",
+14.0
+]
+],
+"ex": "metélőhagyma, római kömény, édes pirospaprika",
+"st": [
+"Forrázd le a paradicsomot, húzd le a héját, és vágd kockára.",
+"Aprítsd fel a hagymát, és olajon párold üvegesre.",
+"Add hozzá a paradicsomot és a fűszereket, és kevergetve főzd, amíg besűrűsödik.",
+"Üsd bele a tojásokat, és fűszerezd őket.",
+"Fedd le, és főzd, amíg a tojás megszilárdul. Szórd meg metélőhagymával."
+],
+"note": "",
+"t": []
+},
+{
+"id": "banana-pancakes",
+"n": "Banános palacsinta",
+"au": "ricky-linden",
+"d": "2021-03-13",
+"s": 4,
+"pr": 10,
+"co": 10,
+"sl": "b",
+"i": [
+[
+"flour",
+150.0
+],
+[
+"sugar",
+13.0
+],
+[
+"milk",
+250.0
+],
+[
+"egg",
+1.0
+],
+[
+"banana",
+340.0
+],
+[
+"butter",
+15.0
+]
+],
+"ex": "2 tk. sütőpor, só",
+"st": [
+"Keverd össze a lisztet, a cukrot, a sütőport és egy kevés sót.",
+"Dolgozd bele a tejet és a tojást, amíg csomómentes lesz.",
+"Törd össze a banánt, és keverd a tésztához.",
+"Olvassz vajat közepesen meleg serpenyőben, és adagold bele a tésztát.",
+"Ha 2–5 perc után buborékos a teteje, fordítsd meg, és süsd barnára a másik oldalát is."
+],
+"note": "Az eredeti nagyon érett banánt kér.",
+"t": []
+},
+{
+"id": "french-toast",
+"n": "Bundás kenyér amerikai módra",
+"au": "ryan-wilson",
+"d": "2021-03-21",
+"s": 1,
+"pr": 5,
+"co": 25,
+"sl": "b",
+"i": [
+[
+"egg",
+2.0
+],
+[
+"milk",
+120.0
+],
+[
+"bread",
+175.0
+],
+[
+"butter",
+15.0
+]
+],
+"ex": "juharszirup (elhagyható)",
+"st": [
+"Vajazz ki egy serpenyőt, és melegítsd alacsony-közepes lángon.",
+"Verd simára a tojást a tejjel.",
+"Mártsd bele a kenyérszeletek mindkét oldalát, a felesleget húzd le róluk.",
+"Süsd mindkét oldalukat aranybarnára. A szeletek között pótold a vajat."
+],
+"note": "",
+"t": []
+},
+{
+"id": "swedish-pancakes",
+"n": "Svéd palacsinta",
+"au": "Matt Bogenhagen",
+"d": "2021-03-21",
+"s": 4,
+"pr": 10,
+"co": 30,
+"sl": "b",
+"i": [
+[
+"egg",
+3.0
+],
+[
+"sugar",
+13.0
+],
+[
+"flour",
+125.0
+],
+[
+"milk",
+400.0
+],
+[
+"butter",
+95.0
+]
+],
+"ex": "1 tk. só",
+"st": [
+"Olvaszd fel a vajat alacsony-közepes lángon.",
+"A felvert tojáshoz keverd hozzá a sót, a cukrot, a tejet és a lisztet, majd kevergetve az olvasztott vajat.",
+"Kb. 1,2 dl tésztát önts a sütőlapra, és döntsd körbe, hogy egyenletesen elterüljön.",
+"Ha a széle megszilárdult, lazítsd fel spatulával. Az első oldalnak kb. egy perc kell, a másodiknak fele ennyi.",
+"Hajtsd négybe, és tálald sziruppal vagy bármivel, amit szeretsz."
+],
+"note": "",
+"t": []
+},
+{
+"id": "frittata",
+"n": "Sonkás frittata",
+"au": "aj",
+"d": "2021-03-15",
+"s": 4,
+"pr": 10,
+"co": 30,
+"sl": "b",
+"i": [
+[
+"egg",
+6.0
+],
+[
+"onion",
+55.0
+],
+[
+"pepper",
+90.0
+],
+[
+"cream",
+30.0
+],
+[
+"ham",
+120.0,
+"opc"
+],
+[
+"trap",
+60.0,
+"opc"
+]
+],
+"ex": "só, bors",
+"st": [
+"Kockázd fel a paprikát és a hagymát, és közepes lángon párold meg sütőbe tehető serpenyőben.",
+"Add hozzá a húst, és kapcsold a sütő grilljét alacsony fokozatra.",
+"Verd fel a tojást a tejszínnel, sóval, borssal, és öntsd a serpenyőbe.",
+"Főzd, amíg a széle elválik a serpenyőtől, aztán tedd a sütőbe, amíg teljesen megszilárdul.",
+"Szórd rá a sajtot, és süsd még kb. 2 percig, amíg ráolvad."
+],
+"note": "A hús és a sajt az eredetiben elhagyható, itt beleszámoltam a fehérje miatt.",
+"t": []
+},
+{
+"id": "croque-monsieur",
+"n": "Croque-monsieur",
+"au": "SofianeHamlaoui",
+"d": "2022-06-24",
+"s": 6,
+"pr": 10,
+"co": 20,
+"sl": "b",
+"i": [
+[
+"butter",
+50.0
+],
+[
+"flour",
+50.0
+],
+[
+"milk",
+1000.0
+],
+[
+"bread",
+420.0
+],
+[
+"ham",
+180.0
+],
+[
+"emm",
+80.0
+],
+[
+"must",
+30.0
+]
+],
+"ex": "só, bors, szerecsendió",
+"st": [
+"Besamel: olvaszd fel a vajat, szórd rá a lisztet, sót, borsot, szerecsendiót, és keverd el.",
+"Apránként öntsd hozzá a tejet, közben habverővel keverd, amíg besűrűsödik.",
+"Melegítsd a sütőt 180 °C-ra, és bélelj ki egy tepsit alufóliával.",
+"Kenj meg 6 szelet kenyeret mustárral és besamellel, tegyél rájuk sonkát, sajtot, megint besamelt, és fedd be a többi kenyérrel. A tetejükre is jusson besamel és sajt.",
+"Süsd kb. 10 percig, a végén 3–4 percig grillezheted."
+],
+"note": "",
+"t": []
+},
+{
+"id": "spanish-tortilla",
+"n": "Spanyol tortilla",
+"au": "octopusonfire",
+"d": "2021-03-21",
+"s": 6,
+"pr": 5,
+"co": 35,
+"sl": "bm",
+"i": [
+[
+"egg",
+8.0
+],
+[
+"potato",
+1000.0
+],
+[
+"onion",
+110.0
+],
+[
+"olive",
+90.0
+]
+],
+"ex": "só",
+"st": [
+"Hámozd meg a burgonyát, vágd vékony szeletekre, és sózd meg.",
+"Bő olívaolajon, alacsony lángon süsd kb. 20 percig.",
+"Közben verd fel a tojást, a finomra vágott hagymát pedig külön serpenyőben pirítsd halvány aranyszínűre.",
+"Csepegtesd le a hagymát és a burgonyát, keverd a tojáshoz, és pihentesd legalább 5 percig.",
+"Öntsd le az olajat, és ugyanabban a serpenyőben süsd a keveréket kb. 5 percig.",
+"Egy nagy tányér segítségével fordítsd meg, és süsd még 5 percig."
+],
+"note": "Az eredeti nem ad meg olajmennyiséget: 90 g felszívódó olajjal számoltam.",
+"t": []
+},
+{
+"id": "chicken-paprikash",
+"n": "Paprikás csirke",
+"au": "Henry (hcm444)",
+"d": "2022-06-18",
+"s": 8,
+"pr": 10,
+"co": 85,
+"sl": "m",
+"i": [
+[
+"thigh",
+1440.0
+],
+[
+"olive",
+28.0
+],
+[
+"onion",
+220.0
+],
+[
+"scream",
+240.0
+],
+[
+"bread",
+480.0
+],
+[
+"tpaste",
+50.0
+]
+],
+"ex": "30 g pirospaprika, 1 ek. fokhagymapor, 5 dl alaplé, só, bors, cayenne-bors (elhagyható)",
+"st": [
+"Itasd szárazra a csirkecombokat, sózd, borsozd.",
+"Vastag aljú edényben, kevés olajon pirítsd mindkét oldalukat 5 percig, aztán vedd ki őket.",
+"A visszamaradt zsíron pirítsd aranyszínűre a hagymát.",
+"Add hozzá a fokhagymaport és a sűrített paradicsomot, és keverd még 5 percig. Jöhet a pirospaprika, még egy percre.",
+"Öntsd fel az alaplével, vedd lejjebb a lángot, és tedd vissza a combokat.",
+"Fedő alatt párold 45–60 percig, amíg a hús omlós.",
+"Keverd el benne a tejfölt, és kenyérrel tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "beef-goulash",
+"n": "Marhagulyás",
+"au": "yaroslav-smirnov",
+"d": "2021-03-12",
+"s": 3,
+"pr": 20,
+"co": 90,
+"sl": "m",
+"i": [
+[
+"beef",
+500.0
+],
+[
+"potato",
+350.0
+],
+[
+"carrot",
+80.0
+],
+[
+"onion",
+110.0
+],
+[
+"garlic",
+18.0
+],
+[
+"oil",
+18.0
+],
+[
+"flour",
+15.0
+],
+[
+"tpaste",
+190.0
+]
+],
+"ex": "5 dl víz, babérlevél, pirospaprika, kömény, oregánó, kurkuma, petrezselyem",
+"st": [
+"Kockázd fel a burgonyát, és közepes lángon, olajon süsd kb. 15 percig, közben sózd meg.",
+"Vágd kisebb darabokra a húst, és forgasd lisztbe.",
+"Add a burgonyához a hagymát és a húst, és pirítsd még 10–15 percig.",
+"Vágd fel a répát, és aprítsd a zöldfűszert.",
+"Ha a hús megbarnult, öntsd fel vízzel, és add hozzá a többi hozzávalót.",
+"Fedő alatt, alacsony lángon főzd 60–80 percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "chicken-pasta-casserole",
+"n": "Csirkés rakott tészta",
+"au": "miika-nissi",
+"d": "2021-03-12",
+"s": 5,
+"pr": 5,
+"co": 35,
+"sl": "m",
+"i": [
+[
+"pasta",
+450.0
+],
+[
+"breast",
+700.0
+],
+[
+"mozz",
+250.0
+],
+[
+"tomato",
+450.0
+],
+[
+"oil",
+10.0
+],
+[
+"butter",
+10.0
+],
+[
+"parm",
+40.0
+],
+[
+"crumb",
+40.0
+]
+],
+"ex": "só",
+"st": [
+"Melegítsd a sütőt 200 °C-ra.",
+"Kockázd fel a csirkét, és olajon süsd teljesen át.",
+"Főzd a tésztát a szokásosnál rövidebb ideig, 7–8 percig.",
+"Tepsiben keverd össze a csirkét, a tésztát, a kockázott paradicsomot és a reszelt mozzarellát.",
+"Szórd meg parmezánnal és morzsával, és tegyél a tetejére egy kanálnyi vajat.",
+"Süsd 22–25 percig, amíg aranybarna lesz."
+],
+"note": "",
+"t": []
+},
+{
+"id": "easy-chicken-and-rice-casserole",
+"n": "Csirkés rizsfelfújt",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 4,
+"pr": 5,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"onion",
+75.0
+],
+[
+"butter",
+28.0
+],
+[
+"breast",
+380.0
+],
+[
+"rice",
+130.0
+],
+[
+"peas",
+75.0
+],
+[
+"carrot",
+65.0
+],
+[
+"celery",
+60.0
+],
+[
+"mush",
+280.0
+]
+],
+"ex": "kakukkfű, rozmaring, 4 dl forró víz",
+"st": [
+"Főzd meg és aprítsd fel a csirkemellet.",
+"Nagy serpenyőben, vajon párold puhára a hagymát és a zellert.",
+"Keverd hozzá az összes többi hozzávalót, a gombát a levével együtt.",
+"Tedd fedeles tűzálló tálba, és süsd 175 °C-on kb. 30 percig, amíg a rizs megpuhul."
+],
+"note": "",
+"t": []
+},
+{
+"id": "honey-garlic-chicken",
+"n": "Mézes-fokhagymás csirke brokkolival",
+"au": "Connor McLean",
+"d": "2021-05-08",
+"s": 2,
+"pr": 10,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"rice",
+100.0
+],
+[
+"peas",
+70.0
+],
+[
+"broc",
+400.0
+],
+[
+"breast",
+400.0
+],
+[
+"garlic",
+10.0
+],
+[
+"olive",
+10.0
+],
+[
+"honey",
+21.0
+],
+[
+"soy",
+16.0
+]
+],
+"ex": "bors, pirospaprika",
+"st": [
+"Főzd meg a barna rizst a csomagolás szerint.",
+"Kockázd fel a csirkemellet, és ízesítsd olívaolajjal, borssal, pirospaprikával. A brokkolit szedd rózsákra, és tedd párolóbetétbe.",
+"Süsd a csirkét forró serpenyőben kb. 3 percig, majd add hozzá a mézet, a szójaszószt és a fokhagymát, és süsd még 5 percig, amíg átsül. Közben párold meg a brokkolit.",
+"Keverd a borsót a rizshez, ott gyorsan átmelegszik.",
+"Forgasd össze a rizst a csirkével, és tálald a brokkolival."
+],
+"note": "Az eredeti barna rizst kér, sima rizzsel áraztam.",
+"t": []
+},
+{
+"id": "lentejas",
+"n": "Spanyol lencseleves",
+"au": "nacchofer31",
+"d": "2021-03-21",
+"s": 5,
+"pr": 5,
+"co": 35,
+"sl": "m",
+"i": [
+[
+"carrot",
+80.0
+],
+[
+"pepper",
+120.0
+],
+[
+"garlic",
+20.0
+],
+[
+"onion",
+150.0
+],
+[
+"lentil",
+200.0
+],
+[
+"tomato",
+140.0
+],
+[
+"olive",
+14.0
+],
+[
+"kolb",
+60.0,
+"opc"
+]
+],
+"ex": "babérlevél, pirospaprika, só",
+"st": [
+"Áztasd be a lencsét előző este, majd csepegtesd le.",
+"Olívaolajon kb. 5 percig párold a hagymát, a répát és a paprikát.",
+"Add hozzá a fokhagymát, a paradicsomot, a kolbászt és a babérlevelet, és főzd kb. 4 percig.",
+"Tedd bele a lencsét, és öntsd fel annyi vízzel, hogy két-három centire ellepje.",
+"Forrald fel, aztán alacsony lángon főzd 15–20 percig, amíg a lencse megpuhul."
+],
+"note": "Az eredetiben csípős chorizo van, elhagyható.",
+"t": []
+},
+{
+"id": "egyptian-lentils",
+"n": "Egyiptomi lencse (rizzsel, tésztával)",
+"au": "joel-maxuel",
+"d": "2022-09-10",
+"s": 5,
+"pr": 5,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"lentil",
+200.0
+],
+[
+"pasta",
+110.0
+],
+[
+"pepper",
+180.0
+],
+[
+"rice",
+280.0
+],
+[
+"oil",
+42.0
+],
+[
+"tomato",
+250.0
+],
+[
+"onion",
+150.0
+]
+],
+"ex": "2 ek. limelé, só",
+"st": [
+"Önts a lencsére bőven vizet, forrald fel, és fedő alatt főzd kb. 35 percig. Csepegtesd le.",
+"Főzd meg a rizst kétszeres vízben 20 percig, és keverd a lencséhez.",
+"Főzd meg a tésztát, és add ezt is hozzá.",
+"Egy kanál olajon 2 percig párold az apróra vágott paprikát, add hozzá a paradicsomot és egy kevés vizet, és főzd 5 percig. Keverd bele a limelét, és forgasd a lencséhez.",
+"A maradék olajon pirítsd barnára a hagymát, és szórd a tetejére."
+],
+"note": "",
+"t": []
+},
+{
+"id": "ham-and-lentil-soup",
+"n": "Sonkás lencseleves",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 6,
+"pr": 5,
+"co": 480,
+"sl": "m",
+"i": [
+[
+"lentil",
+400.0
+],
+[
+"ham",
+225.0
+],
+[
+"onion",
+110.0
+],
+[
+"garlic",
+5.0
+],
+[
+"celery",
+80.0
+]
+],
+"ex": "babérlevél, 2 l víz, só",
+"st": [
+"Tedd az összes hozzávalót 2 liter vízzel lassúfőzőbe.",
+"Fedő alatt, alacsony fokozaton főzd 8–10 órát.",
+"Kóstold meg, igazíts a fűszerezésen, és tálald."
+],
+"note": "Lassúfőző edényhez készült.",
+"t": []
+},
+{
+"id": "pasta-navy-style",
+"n": "Tengerész tészta darált hússal",
+"au": "yaroslav-smirnov",
+"d": "2021-03-12",
+"s": 2,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"pasta",
+250.0
+],
+[
+"bmin",
+350.0
+],
+[
+"tomato",
+350.0
+],
+[
+"carrot",
+80.0
+],
+[
+"onion",
+55.0
+],
+[
+"garlic",
+12.0
+],
+[
+"olive",
+14.0
+]
+],
+"ex": "római kömény, pirospaprika, só, bors",
+"st": [
+"Olívaolajon, közepesen erős lángon pirítsd meg a hagymát.",
+"Pár perc múlva add hozzá a darált húst, sózd meg, és keverd el.",
+"Mielőtt a hús elkészül, mehet bele a zúzott fokhagyma, a kömény és a pirospaprika. Közben főzd ki a tésztát.",
+"Reszeld rá a paradicsomot finom, a répát közepes lyukú reszelőn.",
+"Főzd 10–15 percig, amíg a lé nagy része elpárolog.",
+"Forgasd bele a tésztát, és főzd még pár percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "tiroler-groestl",
+"n": "Tiroli gröstl",
+"au": "peter-wilbrink",
+"d": "2021-03-09",
+"s": 5,
+"pr": 15,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"potato",
+1000.0
+],
+[
+"onion",
+220.0
+],
+[
+"pchop",
+500.0
+],
+[
+"bacon",
+400.0
+],
+[
+"egg",
+5.0
+],
+[
+"garlic",
+15.0
+],
+[
+"butter",
+40.0
+]
+],
+"ex": "petrezselyem, majoránna, kömény, só",
+"st": [
+"Főzd meg a burgonyát héjában, és vágd vastag cikkekre.",
+"Aprítsd fel a hagymát és a fokhagymát, a húst és a szalonnát pedig kockázd fel.",
+"Pirítsd a burgonyát vajon.",
+"Add hozzá a húst és a szalonnát, és süsd ropogósra.",
+"Keverd bele a többi hozzávalót a tojás kivételével.",
+"Süsd meg külön a tojásokat, és tedd a tetejére."
+],
+"note": "",
+"t": []
+},
+{
+"id": "simple-chicken-curry",
+"n": "Egyszerű csirkecurry rizzsel",
+"au": "lsma",
+"d": "2021-03-21",
+"s": 4,
+"pr": 10,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"butter",
+57.0
+],
+[
+"onion",
+150.0
+],
+[
+"garlic",
+20.0
+],
+[
+"tomato",
+600.0
+],
+[
+"breast",
+680.0
+],
+[
+"rice",
+280.0
+]
+],
+"ex": "5–7 dl alaplé, koriandermag, római kömény, kurkuma, édeskömény, fahéj, bors, gyömbér, mustármag, szegfűszeg",
+"st": [
+"Aprítsd fel a fokhagymát, a hagymát kockázd fel, és vajon párold meg őket.",
+"Amikor a hagyma barnulni kezd, öntsd hozzá az alaplevet és a pürésített paradicsomot, és vedd magasra a lángot.",
+"Vágd falatnyi kockákra a csirkemellet.",
+"Add hozzá a csirkét és a fűszereket.",
+"Ha felforrt, vedd le a lángot, és főzd 30 percig. Rizzsel tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "lemon-and-oregano-chicken-traybake",
+"n": "Citromos-oregánós tepsis csirke",
+"au": "isaac-hill",
+"d": "2021-03-23",
+"s": 4,
+"pr": 30,
+"co": 60,
+"sl": "m",
+"i": [
+[
+"thigh",
+1440.0
+],
+[
+"potato",
+500.0
+],
+[
+"bacon",
+100.0
+],
+[
+"onion",
+200.0
+],
+[
+"olive",
+28.0
+],
+[
+"lemon",
+220.0
+],
+[
+"wine",
+100.0
+]
+],
+"ex": "oregánó, 2 dl alaplé, só, bors",
+"st": [
+"Melegítsd a sütőt 220 °C-ra (légkeveréssel 200 °C). Szeleteld fel a burgonyát, forgasd össze egy kanál olajjal, sózd, és süsd 20 percig.",
+"Fűszerezd a csirkecombokat. A hagymát vágd nyolcadokra, a citromot negyedekre.",
+"Tedd a tepsibe a csirkét, a hagymát, a citromot és a szalonnakockákat, locsold meg egy kanál olajjal, és süsd még 20 percig.",
+"Öntsd rá az alaplevet és a bort, és süsd az utolsó 20 percig."
+],
+"note": "Az eredetiben mogyoróhagyma van, vöröshagymával áraztam.",
+"t": []
+},
+{
+"id": "carbonara",
+"n": "Carbonara",
+"au": "Peter Piontek, Ladislao Blanchi",
+"d": "2021-03-11",
+"s": 4,
+"pr": 5,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"spag",
+320.0
+],
+[
+"egg",
+5.0
+],
+[
+"bacon",
+150.0
+],
+[
+"parm",
+35.0
+]
+],
+"ex": "bors, só",
+"st": [
+"A tojásoknak csak a sárgáját tedd egy tálba, és adj hozzá kb. 35 g reszelt sajtot és borsot.",
+"Főzd a spagettit a szokásosnál kevésbé sós vízben, a megadottnál egy perccel rövidebb ideig.",
+"Alacsony-közepes lángon süsd meg a szalonnakockákat, hogy kívül ropogós legyen, belül puha maradjon.",
+"Verd fel villával a tojást.",
+"Csepegtesd le a tésztát, várj egy percet, hogy a tojás ne csapódjon ki, és folyamatosan keverve forgasd össze a tojással, aztán a szalonnával és a zsírjával."
+],
+"note": "Az eredeti guancialét vagy pancettát kér, császárszalonnával áraztam. Csak a sárgája kell, a tápértékben az egész tojás szerepel.",
+"t": []
+},
+{
+"id": "baked-pasta-with-broccoli",
+"n": "Brokkolis rakott tészta",
+"au": "davide-costa",
+"d": "2021-04-15",
+"s": 4,
+"pr": 15,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"pasta",
+500.0
+],
+[
+"broc",
+500.0
+],
+[
+"egg",
+4.0
+],
+[
+"mozz",
+200.0
+],
+[
+"bech",
+400.0
+]
+],
+"ex": "zsálya, bors, só",
+"st": [
+"Forralj sós vizet, és főzd meg benne a tésztát.",
+"Főzd a brokkolit és a tojásokat 10 percig, a sajtot közben kockázd fel.",
+"Rétegezd egy tepsibe a besamelt, a tésztát, a brokkolit és a sajtot. Sózd, borsozd, és ismételd, amíg elfogy.",
+"Süsd előmelegített sütőben, 180 °C-on 15–20 percig.",
+"A végén grillezd 5–10 percig."
+],
+"note": "Az eredeti scamorzát (füstölt mozzarellafélét) kér, mozzarellával áraztam.",
+"t": []
+},
+{
+"id": "pilaf",
+"n": "Üzbég piláf",
+"au": "Roman Mirzayev",
+"d": "2021-03-17",
+"s": 10,
+"pr": 20,
+"co": 120,
+"sl": "m",
+"i": [
+[
+"oil",
+138.0
+],
+[
+"rice",
+1000.0
+],
+[
+"pleg",
+1500.0
+],
+[
+"onion",
+500.0
+],
+[
+"carrot",
+500.0
+],
+[
+"garlic",
+25.0
+],
+[
+"tpaste",
+60.0
+]
+],
+"ex": "2 ek. só, római kömény, pirospaprika, kurkuma, koriandermag, mazsola (elhagyható)",
+"st": [
+"Forrósítsd fel az olajat nagy, vastag aljú edényben.",
+"Pirítsd aranybarnára a nagyobb darabokra vágott húst, és sózd meg.",
+"Add hozzá a hagymát, 2 perc múlva a karikázott répát, és főzd még 2 percig.",
+"Önts rá 5 dl vizet, amiben elkeverted a sűrített paradicsom felét, és főzd 5 percig.",
+"Terítsd rá a megmosott rizst, de ne keverd el. Önts rá még 5 dl paradicsomos vizet, és várd meg, amíg felforr.",
+"Vedd minimumra a lángot, sózd meg, és fedő alatt hagyd 1,5–2 órát. Egy órával a vége előtt tedd bele a fokhagymát."
+],
+"note": "Az eredeti nem ír adagszámot, 10 adaggal számoltam. Bárány vagy bármilyen más hús jó hozzá, sertéscombbal áraztam.",
+"t": []
+},
+{
+"id": "roasted-chicken-breast",
+"n": "Sült csirkemell",
+"au": "michael",
+"d": "2021-03-12",
+"s": 1,
+"pr": 40,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"breast",
+200.0
+],
+[
+"butter",
+28.0
+]
+],
+"ex": "só, bors, tetszőleges fűszer",
+"st": [
+"Áztasd a csirkemellet erősen sós vízben 20–40 percig.",
+"Melegítsd a sütőt 230 °C-ra.",
+"Öblítsd le a húst, töröld szárazra, és tedd tepsibe.",
+"Kend meg minden oldalát olvasztott vajjal, borsozd, fűszerezd, és a végén sózd.",
+"Süsd, amíg a maghőmérséklete eléri a 68 °C-ot, aztán vedd ki, és takard le fóliával.",
+"Pihentesd 10 percig. A hőmérsékletének 74 °C-ra kell emelkednie, ha nem éri el, süsd tovább."
+],
+"note": "",
+"t": []
+},
+{
+"id": "red-lentil-dahl",
+"n": "Vöröslencse-dal",
+"au": "joel-maxuel",
+"d": "2022-08-04",
+"s": 6,
+"pr": 10,
+"co": 50,
+"sl": "m",
+"i": [
+[
+"olive",
+41.0
+],
+[
+"onion",
+110.0
+],
+[
+"garlic",
+20.0
+],
+[
+"rlentil",
+200.0
+],
+[
+"tomato",
+350.0
+],
+[
+"lemon",
+110.0
+],
+[
+"cori",
+20.0
+]
+],
+"ex": "1 ek. gyömbér, 2 ek. currypor, fahéj, csili, só, 1 l víz",
+"st": [
+"Olívaolajon 5 percig párold a hagymát.",
+"Add hozzá a fokhagymát és a gyömbért, 5 perc múlva a fűszereket és a sót, és pirítsd még 5 percig.",
+"Önts rá 1 liter vizet, tedd bele a paradicsomot és a lencsét, forrald fel, majd főzd 20 percig.",
+"Keverd bele a citromlevet és a koriandert, és főzd még 10 percig, vagy amíg a lencse teljesen puha."
+],
+"note": "",
+"t": []
+},
+{
+"id": "ardei-umpluti",
+"n": "Román töltött paprika",
+"au": "miraunpajaro",
+"d": "2022-07-11",
+"s": 4,
+"pr": 20,
+"co": 140,
+"sl": "m",
+"i": [
+[
+"pepper",
+720.0
+],
+[
+"bmin",
+480.0
+],
+[
+"onion",
+165.0
+],
+[
+"olive",
+14.0
+],
+[
+"tomato",
+400.0
+],
+[
+"scream",
+100.0,
+"opc"
+]
+],
+"ex": "petrezselyem, oregánó vagy kömény, só, bors",
+"st": [
+"Melegítsd a sütőt 200 °C-ra. Vágd le a paprikák tetejét, és szedd ki a magjukat.",
+"Állítsd őket tepsibe, takard le alufóliával, és süsd 1,5 órán át.",
+"Közben pirítsd meg a hagymát, majd a darált húst.",
+"Keverd össze a paradicsommal.",
+"Vedd le a fóliát, töltsd meg a paprikákat, és süsd még 45 percig. Tejföllel tálalhatod."
+],
+"note": "",
+"t": []
+},
+{
+"id": "newfoundland-cod-chowder",
+"n": "Tőkehalas-burgonyás leves",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 8,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"bacon",
+80.0
+],
+[
+"onion",
+220.0
+],
+[
+"potato",
+900.0
+],
+[
+"carrot",
+240.0
+],
+[
+"cod",
+680.0
+],
+[
+"evap",
+354.0
+]
+],
+"ex": "borsikafű, petrezselyem vagy metélőhagyma, só, fehérbors, víz",
+"st": [
+"Nagy fazékban süsd ropogósra a szalonnát, vágd össze, és tedd félre.",
+"A zsírból egy kanálnyit hagyj meg, és párold rajta a hagymát a borsikafűvel kb. 5 percig.",
+"Add hozzá a burgonyát, a répát, vizet és sót, forrald fel, és fedő alatt főzd kb. 20 percig.",
+"Vágd a halat 2–3 centis kockákra, tedd bele, és főzd kb. 5 percig, amíg könnyen szétesik.",
+"Öntsd hozzá a tejet, borsozd, és melegítsd át. Szalonnával és petrezselyemmel tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "basic-meatballs",
+"n": "Húsgolyók spagettivel",
+"au": "john-hubberts",
+"d": "2021-03-25",
+"s": 4,
+"pr": 20,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"bmin",
+450.0
+],
+[
+"pmin",
+450.0
+],
+[
+"milk",
+80.0
+],
+[
+"onion",
+40.0
+],
+[
+"egg",
+1.0
+],
+[
+"spag",
+320.0
+],
+[
+"oil",
+14.0
+],
+[
+"crumb",
+60.0
+],
+[
+"parm",
+55.0
+]
+],
+"ex": "petrezselyem, oregánó, rozmaring, bazsalikom, fokhagymapor, csilipehely, só, bors",
+"st": [
+"Melegítsd a sütőt 200 °C-ra.",
+"Keverd össze az összes hozzávalót a spagetti és az olaj kivételével.",
+"Formázz belőle 16–20 golyót.",
+"Olajozott serpenyőben, közepesen erős lángon pirítsd 2–3 percig mindkét oldalukat.",
+"Tedd a sütőbe kb. 20 percre, amíg a közepük eléri a 71 °C-ot.",
+"Tálald a kifőtt spagettivel."
+],
+"note": "Az eredeti 60 °C-os maghőt ír. Darált húsnál 71 °C a biztonságos, ezért ezt átírtam.",
+"t": []
+},
+{
+"id": "aelplermagronen",
+"n": "Svájci alpesi makaróni",
+"au": "alexander-bocken",
+"d": "2021-03-11",
+"s": 4,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"bacon",
+150.0
+],
+[
+"onion",
+330.0
+],
+[
+"potato",
+400.0
+],
+[
+"milk",
+1500.0
+],
+[
+"pasta",
+400.0
+],
+[
+"emm",
+150.0
+],
+[
+"asauce",
+360.0
+]
+],
+"ex": "só, szerecsendió",
+"st": [
+"Nagy fazékban pirítsd meg a szalonnakockákat.",
+"Párold rajta puhára a félkarikákra vágott hagymát.",
+"Add hozzá a kb. 1 centis burgonyakockákat, önts rá tejet, és főzd kb. 10 percig.",
+"Tedd bele a tésztát és annyi tejet, hogy ellepje. A tejet nagyrészt felszívja.",
+"Egy-két perccel azelőtt, hogy a tészta kész, keverd bele a reszelt sajtot.",
+"Sózd meg bátran, és almaszósszal tálald."
+],
+"note": "Az eredeti Appenzellert vagy Gruyère-t ajánl, ementálival áraztam.",
+"t": []
+},
+{
+"id": "chicken-tomato-spinach-curry",
+"n": "Paradicsomos-spenótos csirkecurry",
+"au": "luke-goule",
+"d": "2021-03-10",
+"s": 3,
+"pr": 15,
+"co": 35,
+"sl": "m",
+"i": [
+[
+"breast",
+500.0
+],
+[
+"olive",
+92.0
+],
+[
+"tomato",
+1200.0
+],
+[
+"onion",
+220.0
+],
+[
+"spin",
+250.0
+]
+],
+"ex": "currypor, csili, só",
+"st": [
+"Kockázd fel a hagymát, és közepesnél gyengébb lángon kezdd el pirítani.",
+"Add hozzá a kb. 2–3 centis csirkekockákat, és gyakran forgasd őket.",
+"Szórd meg ízlés szerint curryporral.",
+"Pürésítsd a paradicsomot, és öntsd a csirkéhez.",
+"Add hozzá a spenótot. Soknak tűnik, de gyorsan összeesik.",
+"Főzd, amíg a csirke teljesen átsül."
+],
+"note": "Az eredeti nem ír adagszámot, 3 adaggal számoltam.",
+"t": []
+},
+{
+"id": "coriander-chicken",
+"n": "Korianderes joghurtos csirke",
+"au": "chetan-basuray",
+"d": "2021-04-02",
+"s": 3,
+"pr": 30,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"breast",
+500.0
+],
+[
+"yog",
+250.0
+],
+[
+"oil",
+41.0
+],
+[
+"sugar",
+13.0
+],
+[
+"garlic",
+45.0
+],
+[
+"onion",
+220.0
+],
+[
+"rice",
+240.0
+],
+[
+"cori",
+250.0
+]
+],
+"ex": "20 g gyömbér, zöld csili, garam masala, kardamom, babérlevél, fahéj, só",
+"st": [
+"Vágd falatnyi darabokra a csirkét.",
+"Turmixold össze a koriandert, a csilit, a joghurtot, a gyömbért, a fokhagymát és a hagymát.",
+"A keverék felét forgasd össze a csirkével, 1 ek. garam masalával és sóval, és pácold 30 percig.",
+"Forrósítsd fel az olajat, és olvaszd fel benne a cukrot. Tedd bele a kardamomot, a fahéjat és a babérlevelet kb. 1 percre.",
+"Közepes lángon süsd benne a pácolt csirkét, amíg az olaj elválik.",
+"Add hozzá a keverék másik felét, és főzd sűrűre. Rizzsel tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "marinated-pork-steaks",
+"n": "Pácolt sertéstarja",
+"au": "ricky-linden",
+"d": "2021-03-11",
+"s": 4,
+"pr": 35,
+"co": 10,
+"sl": "m",
+"i": [
+[
+"olive",
+81.0
+],
+[
+"garlic",
+15.0
+],
+[
+"ptar",
+600.0
+],
+[
+"soy",
+64.0
+],
+[
+"honey",
+85.0
+]
+],
+"ex": "1 lime leve, bors",
+"st": [
+"Keverd simára az olívaolajat, a szójaszószt, a mézet és a limelevet, majd add hozzá a borsot és a zúzott fokhagymát.",
+"Forgasd bele a hússzeleteket, és pácold 30 percig vagy kicsit tovább.",
+"Forró grillen vagy serpenyőben süsd összesen kb. 10 percig, 2 percenként fordítva. A végén öntsd rá a maradék pácot, és forrald össze.",
+"Tálalás előtt pihentesd 10 percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "sticky-porkchops",
+"n": "Ragacsos kínai karaj",
+"au": "jake-keast",
+"d": "2021-03-12",
+"s": 4,
+"pr": 180,
+"co": 10,
+"sl": "m",
+"i": [
+[
+"pchop",
+720.0
+],
+[
+"garlic",
+15.0
+],
+[
+"olive",
+14.0
+],
+[
+"honey",
+50.0
+],
+[
+"soy",
+150.0
+]
+],
+"ex": "hüvelykujjnyi gyömbér, 1 ek. ötfűszer-keverék",
+"st": [
+"Lapos tálba önts annyi szójaszószt, hogy a hús feléig érjen.",
+"Keverd el benne a mézet, a fokhagymát, a gyömbért és az ötfűszer-keveréket.",
+"Forgasd bele a karajszeleteket, fedd le, és tedd hűtőbe másfél órára.",
+"Fordítsd meg a szeleteket, és pácold még másfél órát.",
+"Kevés olívaolajon, közepes lángon süsd 10–15 percig, amíg átsül.",
+"Pihentesd pár percig, és szeletelve tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "korv-stroganoff",
+"n": "Svéd virslis stroganoff",
+"au": "Axel Forsman",
+"d": "2022-07-16",
+"s": 4,
+"pr": 5,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"sausage",
+500.0
+],
+[
+"onion",
+110.0
+],
+[
+"olive",
+14.0
+],
+[
+"cream",
+250.0
+],
+[
+"milk",
+100.0
+],
+[
+"rice",
+280.0
+],
+[
+"tpaste",
+64.0
+],
+[
+"soy",
+16.0
+],
+[
+"must",
+15.0
+]
+],
+"ex": "bors, petrezselyem",
+"st": [
+"Vágd hasábokra a virslit, és kockázd fel a hagymát.",
+"Olajon pirítsd őket kb. tíz percig, add hozzá a sűrített paradicsomot, és főzd még egy percig.",
+"Keverd bele a tejszínt, a tejet, a szójaszószt és a mustárt, és főzd legalább öt percig.",
+"Borsozd meg bőven, és főtt rizzsel tálald."
+],
+"note": "Az eredetiben svéd falukorv van, virslivel áraztam.",
+"t": []
+},
+{
+"id": "spicy-kung-pao-style-chicken",
+"n": "Csípős kung pao csirke",
+"au": "joel-maxuel",
+"d": "2022-09-11",
+"s": 2,
+"pr": 10,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"thigh",
+640.0
+],
+[
+"rice",
+150.0
+],
+[
+"flour",
+30.0
+],
+[
+"pepper",
+150.0
+],
+[
+"garlic",
+10.0
+],
+[
+"peanut",
+35.0
+],
+[
+"oil",
+23.0
+],
+[
+"celery",
+120.0
+],
+[
+"soy",
+32.0
+],
+[
+"chili",
+65.0
+]
+],
+"ex": "1 ek. gyömbér, 2 szál újhagyma, só, bors",
+"st": [
+"Fél kanál olajon 1 percig pirítsd a gyömbért és a rizst, öntsd fel 3 dl vízzel, és fedő alatt főzd 12–14 percig.",
+"Keverd össze a szószokat egy kevés vízzel, a lisztet pedig sóval és borssal.",
+"Száraz serpenyőben pirítsd meg a mogyorót, és tedd félre. Kevés olajon pirítsd meg a paprikát és a zellert, és tedd félre ezt is.",
+"Vágd le a húst a csontról, kockázd fel, forgasd a lisztbe, és süsd 6–8 percig, amíg átsül.",
+"Tedd vissza a zöldséget, öntsd rá a szószt, és főzd 2–3 percig, amíg besűrűsödik.",
+"Rizsre tálald, mogyoróval és újhagymával megszórva."
+],
+"note": "",
+"t": []
+},
+{
+"id": "galinha-caipira",
+"n": "Brazil falusi csirkeragu",
+"au": "bernardo-slongo",
+"d": "2022-11-16",
+"s": 5,
+"pr": 30,
+"co": 150,
+"sl": "m",
+"i": [
+[
+"whole",
+2500.0
+],
+[
+"onion",
+150.0
+],
+[
+"lard",
+13.0
+],
+[
+"rice",
+375.0
+]
+],
+"ex": "fél csésze metélőhagyma, só, bors",
+"st": [
+"Darabold fel a csirkét, sózd, borsozd.",
+"Forrósítsd fel a zsírt vastag aljú edényben, tedd bele a húst, és vedd lejjebb a lángot.",
+"Ha a hús megpirult, add hozzá a hagymát.",
+"Amikor a hagyma megbarnult, öntsd fel annyi forró vízzel, hogy ellepje, és főzd két órán át. Ha elfő a leve, pótold.",
+"Add hozzá a metélőhagymát, és főzd még harminc percig. Rizzsel tálald."
+],
+"note": "",
+"t": []
+}
+],
+"ext": [
+{
+"id": "s-whey",
+"n": "Fehérjeturmix vízzel (30 g por)",
+"i": [
+[
+"whey",
+30
+]
+]
+},
+{
+"id": "s-rizs",
+"n": "Főtt rizs köretnek (80 g nyers)",
+"i": [
+[
+"rice",
+80
+]
+]
+},
+{
+"id": "s-turo",
+"n": "Túró (egy doboz)",
+"i": [
+[
+"turo",
+250
+]
+]
+},
+{
+"id": "s-tej",
+"n": "Egy nagy pohár tej",
+"i": [
+[
+"milk",
+400
+]
+]
+},
+{
+"id": "s-banan",
+"n": "Banán",
+"i": [
+[
+"banana",
+170
+]
+]
+},
+{
+"id": "s-turobanan",
+"n": "Túró banánnal",
+"i": [
+[
+"turo",
+250
+],
+[
+"banana",
+170
+]
+]
+},
+{
+"id": "s-kefir",
+"n": "Kefir",
+"i": [
+[
+"kefir",
+450
+]
+]
+},
+{
+"id": "s-mogyoro",
+"n": "Egy marék földimogyoró",
+"i": [
+[
+"peanut",
+40
+]
+]
+},
+{
+"id": "s-szendvics",
+"n": "Sajtos szendvics",
+"i": [
+[
+"tkbread",
+100
+],
+[
+"trap",
+40
+]
+]
+},
+{
+"id": "s-sonkas",
+"n": "Sonkás szendvics",
+"i": [
+[
+"tkbread",
+100
+],
+[
+"ham",
+60
+]
+]
+},
+{
+"id": "s-alma",
+"n": "Alma",
+"i": [
+[
+"apple",
+170
+]
+]
+},
+{
+"id": "s-tojas",
+"n": "Két főtt tojás",
+"i": [
+[
+"egg",
+2
+]
+]
+}
+]
+}

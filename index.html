@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><title>Csórizom konyha</title>
+<meta name="claude:search" content="Hungarian meal planner app for gym and running days. It builds a weekly menu to calorie, protein, carb and fat goals per day type from human-written public domain recipes, prices it with daily Hungarian supermarket prices, makes a shopping list per store, and logs meals and body weight. Looks like a supermarket flyer: red header, yellow price tags. Heti menü, étrendtervező, bevásárlólista.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#c8171f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16100f);--ink:light-dark(#1c1413,#f7efec);--mut:light-dark(#6a5a57,#b9a7a2);--line:light-dark(#e6dcd9,#3a2c2a);--soft:light-dark(#f7f1ef,#231a18);--red:light-dark(#c8171f,#a8141b);--redt:light-dark(#b3121a,#ff8d86);--tag:#ffd60a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.tag,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0}
+h1{font-size:36px}h2{font-size:28px}h3{font-size:21px}p{margin:0}
+.w{max-width:860px;margin:0 auto;padding-inline:16px}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;padding:0 14px;background:var(--soft);font-weight:600;cursor:pointer}
+button.go{background:var(--red);color:#fff}button.lk{background:none;color:var(--redt);padding:0 8px}
+input,select{font-size:16px;min-height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}
+:focus-visible{outline:3px solid light-dark(#1c1413,#ffd60a);outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}
+.tag{background:var(--tag);color:#1c1413;font-weight:700;font-size:20px;padding:4px 9px 5px;border-radius:4px;white-space:nowrap;flex:none}
+.row>button{flex:none}.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}.wr{flex-wrap:wrap}
+.sec{padding-block:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;padding-block:18px 20px}
+header .big{font-size:52px;font-weight:700}
+.bar{height:12px;border-radius:6px;background:rgb(0 0 0/.28);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--tag)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px}
+#days button{padding:6px 0;min-height:58px;background:rgb(0 0 0/.2);color:#fff;line-height:1.15;font-size:14px}
+#days button b{display:block;font-size:17px}#days button[aria-pressed=true]{background:#fff;color:#b3121a}
+#days small{font-size:13px;font-weight:500}
+main section[hidden]{display:none}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}
+.it h3 button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.it h3 button:focus-visible{outline:3px solid var(--ink)}
+.ck{width:28px;height:28px;min-height:0;accent-color:var(--red);flex:none;margin:0}
+label.li{display:flex;gap:12px;align-items:center;min-height:56px;border-bottom:1px solid var(--line);padding:8px 0;cursor:pointer}
+label.li>span:nth-child(2){flex:1}label.li:has(:checked){opacity:.5;text-decoration:line-through}
+.chip{display:inline-flex}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shop{display:grid;grid-template-columns:76px minmax(0,1fr) 88px;line-height:1.2;gap:10px;align-items:center;width:100%;text-align:left;background:none;padding:4px 8px;margin-top:4px}
+.shop[aria-pressed=true]{background:var(--soft);outline:2px solid var(--red)}
+.shop i{display:block;height:20px;border-radius:3px;background:light-dark(#d9cbc7,#51403c)}.shop[aria-pressed=true] i{background:var(--red)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px}
+nav button{background:none;padding:0;font-size:14px;min-height:52px}nav button[aria-current=page]{background:var(--red);color:#fff}
+dialog{border:0;padding:0;width:min(640px,100vw);max-width:100vw;max-height:92vh;margin:auto auto 0;background:var(--bg);color:var(--ink);border-radius:16px 16px 0 0}
+dialog::backdrop{background:rgb(0 0 0/.6)}@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+#dl{padding:20px 16px 28px}#dl ol{padding-left:22px}#dl li{margin-bottom:8px}
+.ig{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;margin:8px 0}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}.fg label{font-weight:500}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;z-index:9}
+#toast[hidden]{display:none}#toast button{background:none;color:inherit;text-decoration:underline}
+.note{background:var(--soft);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:15px}
+.mc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}.mc>b,.mc>p{grid-column:1/-1}.mc>b{font-size:18px}
+a{color:var(--redt)}svg text{fill:var(--mut);font:13px Barlow,sans-serif}
+</style>
+<header><div class="w" id="head"><h1>Csórizom konyha</h1><p id="boot">Mai árak és receptek betöltése</p></div></header>
+<main class="w">
+<section id="t-terv" class="sec"></section><section id="t-lista" class="sec" hidden></section>
+<section id="t-receptek" class="sec" hidden><h2>Receptek</h2>
+<div class="fg"><label>Keresés<input id="q" type="search" placeholder="név vagy hozzávaló"></label><label>Sorrend<select id="ord"><option value="p">Olcsó fehérje elöl</option><option value="c">Legolcsóbb adag elöl</option><option value="t">Leggyorsabb elöl</option><option value="s">Sok szénhidrát elöl</option><option value="z">Kevés zsír elöl</option></select></label></div><div id="rl"></div></section>
+<section id="t-naplo" class="sec" hidden></section><section id="t-beall" class="sec" hidden></section>
+</main>
+<nav aria-label="Fő menü"><div class="w" id="nav"></div></nav>
+<dialog id="dlg" aria-label="Részletek"><div id="dl"></div></dialog>
+<div id="toast" class="row sp" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>

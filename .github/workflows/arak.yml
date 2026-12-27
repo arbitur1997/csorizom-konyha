@@ -1,0 +1,25 @@
+name: Napi árfrissítés
+on:
+  schedule:
+    - cron: "23 12 * * *"
+    - cron: "41 15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  arak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Árak letöltése
+        run: git clone -q --depth 1 https://github.com/jkovesi/arfigyelo-stat "$RUNNER_TEMP/src"
+      - name: prices.json elkészítése
+        run: python3 -I tools/prices.py "$RUNNER_TEMP/src/data" data.json prices.json
+      - name: Mentés, ha változott
+        run: |
+          git add prices.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Napi árak"
+          git push
