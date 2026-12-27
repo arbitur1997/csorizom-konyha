@@ -1005,6 +1005,466 @@
 0
 ],
 "t": []
+},
+"cabb": {
+"n": "fejes káposzta",
+"c": [
+43
+],
+"m": [
+25,
+1.2,
+5.5,
+0.1
+],
+"t": [],
+"fresh": 1
+},
+"cucu": {
+"n": "kígyóuborka",
+"c": [
+38
+],
+"m": [
+14,
+0.6,
+3.3,
+0.1
+],
+"t": [],
+"pc": 350,
+"fresh": 1
+},
+"edam": {
+"n": "edami sajt",
+"c": [
+110
+],
+"m": [
+350,
+25,
+1,
+27
+],
+"t": [
+"tej"
+],
+"fresh": 1
+},
+"gouda": {
+"n": "gouda sajt",
+"c": [
+109
+],
+"m": [
+356,
+25,
+2,
+28
+],
+"t": [
+"tej"
+],
+"fresh": 1
+},
+"feta": {
+"n": "krémfehér sajt (feta jellegű)",
+"c": [
+113
+],
+"m": [
+260,
+14,
+2,
+21
+],
+"t": [
+"tej"
+],
+"exc": "trap|light"
+},
+"corn": {
+"n": "csemegekukorica-konzerv",
+"c": [
+56
+],
+"m": [
+86,
+3,
+17,
+1.3
+],
+"t": []
+},
+"pick": {
+"n": "csemegeuborka",
+"c": [
+57
+],
+"m": [
+15,
+0.6,
+2.5,
+0.2
+],
+"t": []
+},
+"turk": {
+"n": "pulykamellfilé",
+"c": [
+21
+],
+"m": [
+112,
+24,
+0,
+1.5
+],
+"t": [
+"pulyka"
+],
+"fresh": 1
+},
+"hcream": {
+"n": "habtejszín (30%)",
+"c": [
+82
+],
+"m": [
+290,
+2.3,
+3.1,
+30
+],
+"t": [
+"tej"
+],
+"exc": "cukr|íz|spray"
+},
+"oats": {
+"n": "zabpehely",
+"c": [],
+"m": [
+372,
+13,
+59,
+7
+],
+"t": [
+"gluten"
+]
+},
+"tapi": {
+"n": "tápióka",
+"c": [],
+"m": [
+358,
+0.2,
+89,
+0
+],
+"t": []
+},
+"nuts": {
+"n": "dió vagy mandula",
+"c": [],
+"m": [
+620,
+17,
+18,
+55
+],
+"t": [
+"dio"
+]
+},
+"choco": {
+"n": "csokoládé",
+"c": [],
+"m": [
+540,
+6,
+55,
+32
+],
+"t": [
+"tej",
+"szoja"
+]
+},
+"beerd": {
+"n": "sör",
+"c": [],
+"m": [
+43,
+0.5,
+3.6,
+0
+],
+"t": [
+"alkohol",
+"gluten"
+]
+},
+"ketch": {
+"n": "ketchup",
+"c": [],
+"m": [
+105,
+1.2,
+25,
+0.1
+],
+"t": [
+"paradicsom"
+]
+},
+"sesame": {
+"n": "szezámolaj",
+"c": [],
+"m": [
+884,
+0,
+0,
+100
+],
+"t": [
+"szezam"
+]
+},
+"tsauce": {
+"n": "paradicsomszósz",
+"c": [],
+"m": [
+45,
+1.5,
+7.5,
+0.8
+],
+"t": [
+"paradicsom"
+]
+},
+"hoisin": {
+"n": "hoisin szósz",
+"c": [],
+"m": [
+220,
+3.3,
+44,
+3.4
+],
+"t": [
+"szoja",
+"gluten",
+"szezam"
+]
+},
+"fmush": {
+"n": "friss gomba",
+"c": [],
+"m": [
+22,
+3.1,
+3.3,
+0.3
+],
+"t": [
+"gomba"
+]
+},
+"beans": {
+"n": "bab- vagy fekete bab konzerv",
+"c": [],
+"m": [
+95,
+6.5,
+15,
+0.5
+],
+"t": [
+"huvelyes"
+]
+},
+"olivb": {
+"n": "olívabogyó",
+"c": [],
+"m": [
+150,
+1,
+4,
+15
+],
+"t": []
+},
+"ancho": {
+"n": "olajos szardella",
+"c": [],
+"m": [
+210,
+29,
+0,
+10
+],
+"t": [
+"hal"
+]
+},
+"pbut": {
+"n": "mogyoróvaj",
+"c": [],
+"m": [
+600,
+25,
+15,
+50
+],
+"t": [
+"mogyoro"
+]
+},
+"mayo": {
+"n": "majonéz",
+"c": [],
+"m": [
+700,
+1,
+2,
+76
+],
+"t": [
+"tojas"
+]
+},
+"leek": {
+"n": "póréhagyma",
+"c": [],
+"m": [
+35,
+1.5,
+8,
+0.3
+],
+"t": [
+"hagyma"
+]
+},
+"salsa": {
+"n": "salsa",
+"c": [],
+"m": [
+35,
+1.5,
+7,
+0.2
+],
+"t": [
+"paradicsom",
+"csipos"
+]
+},
+"spread": {
+"n": "fűszeres krémsajt",
+"c": [],
+"m": [
+340,
+6,
+4,
+34
+],
+"t": [
+"tej"
+]
+},
+"sunf": {
+"n": "napraforgómag",
+"c": [],
+"m": [
+590,
+21,
+18,
+51
+],
+"t": []
+},
+"spot": {
+"n": "édesburgonya",
+"c": [],
+"m": [
+86,
+1.6,
+20,
+0.1
+],
+"t": []
+},
+"zucc": {
+"n": "cukkini",
+"c": [],
+"m": [
+17,
+1.2,
+3.1,
+0.3
+],
+"t": []
+},
+"chard": {
+"n": "mángold",
+"c": [],
+"m": [
+19,
+1.8,
+3.7,
+0.2
+],
+"t": []
+},
+"gbean": {
+"n": "zöldbab",
+"c": [],
+"m": [
+31,
+1.8,
+7,
+0.2
+],
+"t": [
+"huvelyes"
+]
+},
+"coco": {
+"n": "kókusztej",
+"c": [],
+"m": [
+190,
+1.8,
+3,
+19
+],
+"t": []
+},
+"buck": {
+"n": "hajdina",
+"c": [],
+"m": [
+343,
+13,
+71,
+3.4
+],
+"t": []
+},
+"auber": {
+"n": "padlizsán",
+"c": [],
+"m": [
+25,
+1,
+6,
+0.2
+],
+"t": []
 }
 },
 "rec": [
@@ -2635,7 +3095,7 @@
 "id": "galinha-caipira",
 "n": "Brazil falusi csirkeragu",
 "au": "bernardo-slongo",
-"d": "2022-11-16",
+"d": "2022-09-09",
 "s": 5,
 "pr": 30,
 "co": 150,
@@ -2665,6 +3125,3282 @@
 "Ha a hús megpirult, add hozzá a hagymát.",
 "Amikor a hagyma megbarnult, öntsd fel annyi forró vízzel, hogy ellepje, és főzd két órán át. Ha elfő a leve, pótold.",
 "Add hozzá a metélőhagymát, és főzd még harminc percig. Rizzsel tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "pancake",
+"n": "Vastag palacsinta",
+"au": "BeFe",
+"d": "2021-03-11",
+"s": 1,
+"pr": 20,
+"co": 10,
+"sl": "b",
+"i": [
+[
+"flour",
+200.0
+],
+[
+"milk",
+200.0
+],
+[
+"egg",
+2.0
+],
+[
+"sugar",
+8.0
+],
+[
+"butter",
+10.0
+]
+],
+"ex": "1 tk. szódabikarbóna, só",
+"st": [
+"Keverd össze az összes hozzávalót egy tálban.",
+"Hagyd állni a tésztát kb. 15 percig.",
+"Melegíts fel egy serpenyőt egy kevés vajjal.",
+"Merőkanalanként süsd a palacsintákat alacsony-közepes lángon, amíg mindkét oldaluk megbarnul."
+],
+"note": "",
+"t": []
+},
+{
+"id": "danish-pancake",
+"n": "Dán palacsinta",
+"au": "jesper",
+"d": "2021-03-18",
+"s": 5,
+"pr": 10,
+"co": 30,
+"sl": "b",
+"i": [
+[
+"flour",
+375.0
+],
+[
+"sugar",
+19.0
+],
+[
+"milk",
+900.0
+],
+[
+"egg",
+4.0
+],
+[
+"butter",
+20.0
+]
+],
+"ex": "csipet só, lekvár vagy porcukor a tálaláshoz",
+"st": [
+"Tedd az összes hozzávalót egy tálba, és keverd simára.",
+"Melegíts fel egy serpenyőt vajjal vagy margarinnal.",
+"Fordítsd meg a palacsintát, amikor az egyik oldala barnulni kezd.",
+"Akkor kész, ha mindkét oldala megbarnult. Közben pótold a vajat."
+],
+"note": "Az eredeti nem ír adagszámot, 5 adaggal számoltam.",
+"t": []
+},
+{
+"id": "french-crepes",
+"n": "Francia palacsinta",
+"au": "aeredren",
+"d": "2021-03-14",
+"s": 5,
+"pr": 10,
+"co": 30,
+"sl": "b",
+"i": [
+[
+"flour",
+300.0
+],
+[
+"egg",
+3.0
+],
+[
+"milk",
+600.0
+],
+[
+"butter",
+30.0
+],
+[
+"beerd",
+200.0
+]
+],
+"ex": "só",
+"st": [
+"Keverd össze a lisztet, a sót, a tojást és az olvasztott vajat, ebben a sorrendben.",
+"Lassan öntsd hozzá a tejet és a sört, amíg a tészta folyós lesz.",
+"Ha van időd, pihentesd egy órát.",
+"Forró, kiolajozott serpenyőben süsd, egyszerre egy merőkanállal. Akkor fordítsd, amikor a teteje megszáradt."
+],
+"note": "Az eredeti 15 darabot ír, 3 darabot vettem egy adagnak.",
+"t": []
+},
+{
+"id": "oaty-pancakes",
+"n": "Zabos palacsinta",
+"au": "Puremana",
+"d": "2021-03-13",
+"s": 4,
+"pr": 10,
+"co": 10,
+"sl": "b",
+"i": [
+[
+"milk",
+180.0
+],
+[
+"egg",
+1.0
+],
+[
+"sugar",
+30.0
+],
+[
+"flour",
+60.0
+],
+[
+"butter",
+25.0
+],
+[
+"oats",
+68.0
+]
+],
+"ex": "fél tk. só, 2 tk. sütőpor, 2 tk. szódabikarbóna",
+"st": [
+"Öntsd a tejet a zabpehelyre, és add hozzá a többi hozzávalót.",
+"Villával csak annyira keverd el, hogy összeálljon.",
+"Kanalazd forró, kikent serpenyőbe.",
+"Fordítsd meg, amint a közepén buborékok pattannak ki. Akkor kész, ha a közepe visszarugózik."
+],
+"note": "",
+"t": []
+},
+{
+"id": "spiced-apple-pancakes",
+"n": "Fahéjas-almás palacsinta",
+"au": "Elsie Bee",
+"d": "2022-10-02",
+"s": 4,
+"pr": 15,
+"co": 10,
+"sl": "b",
+"i": [
+[
+"flour",
+125.0
+],
+[
+"apple",
+220.0
+],
+[
+"sugar",
+13.0
+],
+[
+"milk",
+160.0
+],
+[
+"egg",
+1.0
+],
+[
+"butter",
+14.0
+]
+],
+"ex": "1 ek. fahéj, fél tk. sütőpor, 1 tk. vaníliakivonat, só",
+"st": [
+"Keverd össze a lisztet, a cukrot, a fahéjat, a sütőport és egy csipet sót.",
+"Válaszd szét a tojást, a sárgáját add a lisztes keverékhez, a fehérjét verd habosra.",
+"Az almát hámozd meg, és vágd vékony csíkokra, vagy reszeld le.",
+"Dolgozd össze a lisztes keveréket, az almát, a vaníliát, a tojásfehérjét és a tejet.",
+"Olvassz vajat egy nagy serpenyőben, és kb. 3 kanálnyi adagokból süsd a palacsintákat, oldalanként 2 percig."
+],
+"note": "Az eredeti 8 darabot ír, 2 darabot vettem egy adagnak.",
+"t": []
+},
+{
+"id": "country-skillet",
+"n": "Falusi serpenyős reggeli",
+"au": "yaroslav-smirnov",
+"d": "2021-03-12",
+"s": 1,
+"pr": 10,
+"co": 45,
+"sl": "b",
+"i": [
+[
+"egg",
+2.0
+],
+[
+"potato",
+250.0
+],
+[
+"bacon",
+100.0
+],
+[
+"onion",
+55.0
+],
+[
+"gouda",
+30.0
+]
+],
+"ex": "só, bors, pirospaprika, petrezselyem",
+"st": [
+"Vágd fel a szalonnát, süsd meg, és tedd félre.",
+"Kockázd apróra a burgonyát, és a szalonna zsírján, közepesnél gyengébb lángon süsd kb. 20 percig.",
+"Sózd meg, szórd meg pirospaprikával, és süsd még tíz percig.",
+"Add hozzá a hagymát, és süsd kb. öt percig.",
+"Öntsd rá a felvert tojást, és tedd rá a felszeletelt sajtot.",
+"Süsd még pár percig, amíg a tojás elkészül, és szórd meg petrezselyemmel."
+],
+"note": "A sajt mennyiségét az eredeti nem adja meg, 30 grammal számoltam.",
+"t": []
+},
+{
+"id": "omelet",
+"n": "Sütőben sült sajtos omlett",
+"au": "névtelen beküldő",
+"d": "2021-03-12",
+"s": 4,
+"pr": 10,
+"co": 30,
+"sl": "b",
+"i": [
+[
+"milk",
+180.0
+],
+[
+"butter",
+14.0
+],
+[
+"egg",
+4.0
+],
+[
+"ched",
+110.0,
+"opc"
+],
+[
+"tapi",
+20.0
+]
+],
+"ex": "só, bors",
+"st": [
+"Keverd a tápiókát, a sót és a borsot a tejhez, és vízgőz fölött, gyakran kevergetve főzd 15 percig, amíg besűrűsödik.",
+"Add hozzá a vajat, és hagyd kihűlni.",
+"Dolgozd bele a felvert tojássárgákat és a sajt felét, majd forgasd bele a keményre vert fehérjét.",
+"Öntsd forró, kivajazott serpenyőbe, és süsd alacsony lángon 3 percig.",
+"Szórd meg a maradék sajttal, és süsd a sütőben 175 °C-on 15 percig.",
+"Akkor kész, ha a beleszúrt kés tisztán jön ki."
+],
+"note": "",
+"t": []
+},
+{
+"id": "irish-potato-casserole",
+"n": "Ír burgonyás felfújt",
+"au": "joel-maxuel",
+"d": "2022-09-10",
+"s": 6,
+"pr": 5,
+"co": 45,
+"sl": "b",
+"i": [
+[
+"potato",
+300.0
+],
+[
+"butter",
+113.0
+],
+[
+"egg",
+2.0
+],
+[
+"milk",
+120.0
+],
+[
+"ched",
+57.0
+],
+[
+"onion",
+5.0
+]
+],
+"ex": "1 tk. só, pirospaprika",
+"st": [
+"Melegítsd a sütőt 175 °C-ra, és vajazz ki egy tűzálló tálat.",
+"Keverd össze a reszelt burgonyát, az olvasztott vajat, a tojást, a hagymát, a sót és a pirospaprikát.",
+"Tedd a tálba, öntsd rá a tejet, és süsd 40 percig.",
+"Szórd meg a sajttal, és tedd vissza, amíg ráolvad és kicsit megpirul."
+],
+"note": "",
+"t": []
+},
+{
+"id": "risengroed",
+"n": "Dán rizskása",
+"au": "Vilhelm Bergsøe",
+"d": "2022-08-08",
+"s": 2,
+"pr": 5,
+"co": 45,
+"sl": "b",
+"i": [
+[
+"rice",
+180.0
+],
+[
+"milk",
+1000.0
+],
+[
+"sugar",
+50.0
+],
+[
+"butter",
+50.0
+]
+],
+"ex": "3 dl víz, 2 csipet só, 2 tk. fahéj",
+"st": [
+"Forrald fel a vizet a rizzsel egy mély edényben, és kevergetve főzd kb. 2 percig.",
+"Add hozzá a tejet, forrald fel, és alacsony lángon, folyamatosan kevergetve főzd kb. 10 percig.",
+"Fedd le, és főzd kb. 30 percig, közben gyakran keverd meg. Ha túl híg, főzd még 5–10 percig.",
+"Sózd meg.",
+"Keverd össze a cukrot a fahéjjal, és szórd a kására, a közepére tegyél egy darab vajat."
+],
+"note": "",
+"t": []
+},
+{
+"id": "quiche",
+"n": "Sonkás quiche",
+"au": "benjamin-h",
+"d": "2022-05-17",
+"s": 4,
+"pr": 160,
+"co": 30,
+"sl": "bm",
+"i": [
+[
+"flour",
+200.0
+],
+[
+"butter",
+100.0
+],
+[
+"ham",
+200.0
+],
+[
+"egg",
+4.0
+],
+[
+"cream",
+250.0
+],
+[
+"edam",
+125.0
+]
+],
+"ex": "5 ek. víz, só, bors",
+"st": [
+"Dolgozd össze a szitált lisztet, a vajat és a vizet sima tésztává.",
+"Csomagold be, és pihentesd két órát a hűtőben.",
+"Melegítsd a sütőt 200 °C-ra. Nyújtsd a tésztát kb. 4 mm vastagra, tedd kivajazott, lisztezett formába, és hajts neki peremet.",
+"Szurkáld meg villával, és terítsd szét rajta a felszeletelt sonkát.",
+"Válaszd szét a tojásokat. Keverd el a sárgáját a tejszínnel, a sajttal, sóval, borssal, majd forgasd bele a felvert fehérjét.",
+"Öntsd a sonkára, süsd 30 percig, és pár perc pihentetés után tálald."
+],
+"note": "Az eredetiben a tejszín mennyisége hiányos („1/4”), 2,5 dl-rel számoltam.",
+"t": []
+},
+{
+"id": "tajine",
+"n": "Tunéziai tajine (sült csirkés omlett)",
+"au": "Sami Ben Romdhane",
+"d": "2022-11-16",
+"s": 6,
+"pr": 20,
+"co": 35,
+"sl": "bm",
+"i": [
+[
+"breast",
+450.0
+],
+[
+"onion",
+110.0
+],
+[
+"potato",
+250.0
+],
+[
+"egg",
+8.0
+],
+[
+"trap",
+170.0
+],
+[
+"olive",
+27.0
+]
+],
+"ex": "nagy csokor petrezselyem, római kömény, koriandermag, kurkuma, pirospaprika, kakukkfű, fahéj, só, bors",
+"st": [
+"Keverd össze a fűszereket. A hagymát párold puhára egy kanál olívaolajon.",
+"Forgasd a csirkekockákat a fűszerkeverék felébe, és pirítsd meg.",
+"Add hozzá a kockázott burgonyát és 2,5 dl vizet, és főzd, amíg a burgonya megpuhul, a víz nagy része pedig elpárolog.",
+"Keverd bele a petrezselymet, és hagyd kihűlni.",
+"Melegítsd a sütőt 180 °C-ra, és olajozz ki egy tepsit.",
+"Verd fel a tojást, keverd el benne a sajtot, a csirkés keveréket és a maradék fűszert, és öntsd a tepsibe.",
+"Süsd 30–35 percig, amíg a közepe is megszilárdul."
+],
+"note": "Az eredeti 12 kis szeletet ír, két szeletet vettem egy adagnak. A sajtfajtát nem adja meg, trappistával áraztam.",
+"t": []
+},
+{
+"id": "banana-bread",
+"n": "Banánkenyér",
+"au": "martin-chrzanowski",
+"d": "2021-03-11",
+"s": 10,
+"pr": 15,
+"co": 60,
+"sl": "b",
+"i": [
+[
+"flour",
+250.0
+],
+[
+"banana",
+765.0
+],
+[
+"egg",
+2.0
+],
+[
+"sugar",
+200.0
+],
+[
+"butter",
+113.0
+],
+[
+"nuts",
+30.0
+]
+],
+"ex": "másfél tk. sütőpor, fél tk. szódabikarbóna, fahéj, szerecsendió, gyömbér, só",
+"st": [
+"Melegítsd a sütőt 175 °C-ra.",
+"Keverd össze a tojást, a pépesített banánt, a vajat és a cukrot.",
+"Egy másik tálban keverd össze a lisztet, a sütőport, a szódabikarbónát, a fűszereket, a sót és a diót.",
+"Lassan dolgozd össze a kettőt, csak amíg a liszt eltűnik.",
+"Öntsd kivajazott kenyérformába, és süsd kb. egy órán át. Akkor kész, ha a beleszúrt pálcika tisztán jön ki."
+],
+"note": "Az eredeti nem ír adagszámot, 10 szelettel számoltam.",
+"t": []
+},
+{
+"id": "banana-muffins-with-chocolate",
+"n": "Csokis-banános muffin",
+"au": "lukasz-drukala",
+"d": "2021-03-12",
+"s": 6,
+"pr": 15,
+"co": 30,
+"sl": "b",
+"i": [
+[
+"banana",
+510.0
+],
+[
+"butter",
+100.0
+],
+[
+"sugar",
+150.0
+],
+[
+"egg",
+2.0
+],
+[
+"flour",
+260.0
+],
+[
+"choco",
+100.0
+]
+],
+"ex": "másfél tk. sütőpor, vaníliás cukor (elhagyható)",
+"st": [
+"Pépesítsd a banánt.",
+"Verd fel a tojást, és keverd el a cukorral.",
+"Olvaszd fel a vajat, és aprítsd fel a csokoládét.",
+"Öntsd a vajat a banánhoz, majd folyamatosan keverve add hozzá a lisztet, a sütőport, a csokoládét és a cukros tojást.",
+"Töltsd muffinformába, és süsd 170 °C-on 20–30 percig."
+],
+"note": "Az eredeti nem ír darabszámot, 6 adaggal számoltam.",
+"t": []
+},
+{
+"id": "southern-biscuits",
+"n": "Vajas pogácsa amerikai módra",
+"au": "Ian S. Pringle",
+"d": "2021-03-23",
+"s": 4,
+"pr": 15,
+"co": 15,
+"sl": "b",
+"i": [
+[
+"flour",
+250.0
+],
+[
+"sugar",
+4.0
+],
+[
+"butter",
+113.0
+],
+[
+"milk",
+180.0
+]
+],
+"ex": "1 ek. sütőpor, 1 tk. só",
+"st": [
+"Melegítsd a sütőt 220 °C-ra, és keverd össze a száraz hozzávalókat.",
+"Kockázd fel a vajat, és morzsold a liszthez, amíg kukoricadara állagú lesz.",
+"Add hozzá a tejet, és keverd egyneművé.",
+"Nyújtsd kb. 2 cm vastagra, és szaggasd ki egy bögrével.",
+"Rendezd öntöttvas serpenyőbe, és süsd 12–15 percig. Forrón a legjobb."
+],
+"note": "Az eredeti nem ír adagszámot, 4 adaggal számoltam.",
+"t": []
+},
+{
+"id": "asian-style-chicken-sticky-sauce",
+"n": "Ropogós csirke ragacsos ázsiai szószban",
+"au": "pazu",
+"d": "2021-03-23",
+"s": 3,
+"pr": 20,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"breast",
+400.0
+],
+[
+"egg",
+1.0
+],
+[
+"flour",
+80.0
+],
+[
+"garlic",
+10.0
+],
+[
+"sugar",
+25.0
+],
+[
+"rice",
+210.0
+],
+[
+"honey",
+63.0
+],
+[
+"soy",
+64.0
+],
+[
+"ketch",
+34.0
+],
+[
+"starch",
+24.0
+],
+[
+"sesame",
+45.0
+]
+],
+"ex": "1 ek. rizsecet, fokhagymapor, 2 tk. pirospaprika, só, bors",
+"st": [
+"Keverd össze a szósz hozzávalóit: szezámolaj, zúzott fokhagyma, ecet, méz, ketchup, cukor, szójaszósz.",
+"Vágd falatnyi darabokra a csirkét. A lisztet fűszerezd fokhagymaporral, pirospaprikával, sóval, borssal.",
+"Forgasd a csirkét keményítőbe, felvert tojásba, végül a fűszeres lisztbe.",
+"Forró olajon, több részletben süsd aranybarnára, amíg teljesen átsül.",
+"Öntsd le a felesleges olajat, forgasd bele a szószt, és főzd egy-két percig. Főtt rizzsel tálald."
+],
+"note": "Az eredeti nem ír adagszámot, 3 adaggal és 70 g rizzsel számoltam.",
+"t": []
+},
+{
+"id": "butter-chicken-masala",
+"n": "Vajas csirke masala",
+"au": "nihar-samantaray",
+"d": "2021-03-15",
+"s": 2,
+"pr": 90,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"breast",
+227.0
+],
+[
+"butter",
+28.0
+],
+[
+"onion",
+220.0
+],
+[
+"tomato",
+250.0
+],
+[
+"oil",
+27.0
+],
+[
+"garlic",
+15.0
+],
+[
+"lemon",
+40.0
+],
+[
+"cream",
+60.0
+],
+[
+"rice",
+150.0
+],
+[
+"cori",
+10.0
+]
+],
+"ex": "1 ek. gyömbér, 1 ek. garam masala, 1 ek. csilipor, kurkuma, görögszéna, só, bors",
+"st": [
+"Pácold be a csirkét sóval, borssal, a gyömbér és a fokhagyma egy részével, fél kanál csiliporral, kurkumával és citromlével egy órára.",
+"Süsd közepes hőmérsékletű sütőben 5–10 percig, háromnegyedig.",
+"Serpenyőben, zsiradékon párold üvegesre a hagymát. Add hozzá a fokhagymát és a gyömbért, majd a garam masalát.",
+"Jöhet a pürésített paradicsom, a só és a maradék csili, és főzd kb. 5 percig, amíg besűrűsödik.",
+"Add hozzá a csirkét, a vajat, a tejszínt és a görögszénát, és főzd 5–10 percig, amíg a hús átsül. Korianderrel megszórva, rizzsel tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "chicken-tikka-masala",
+"n": "Csirke tikka masala",
+"au": "névtelen beküldő",
+"d": "2022-04-16",
+"s": 8,
+"pr": 25,
+"co": 260,
+"sl": "m",
+"i": [
+[
+"breast",
+1130.0
+],
+[
+"yog",
+370.0
+],
+[
+"onion",
+80.0
+],
+[
+"olive",
+27.0
+],
+[
+"garlic",
+20.0
+],
+[
+"hcream",
+240.0
+],
+[
+"rice",
+560.0
+],
+[
+"tsauce",
+820.0
+],
+[
+"starch",
+8.0
+]
+],
+"ex": "gyömbér, 1 ek. garam masala, római kömény, pirospaprika, bors, cayenne-bors, fahéj, jalapeño, babérlevél, só",
+"st": [
+"Lassúfőzőben keverd össze a paradicsompürét, a joghurtot, a hagymát, az olajat, a gyömbért, a fokhagymát és a fűszereket.",
+"Add hozzá a csirkekockákat, a jalapeñót és a babérlevelet.",
+"Fedő alatt, alacsony fokozaton főzd 4 órán át, amíg a csirke megpuhul. Vedd ki a jalapeñót és a babérlevelet.",
+"Keverd simára a keményítőt a tejszínnel, és öntsd a szószhoz.",
+"Magas fokozaton főzd még 15–20 percig, amíg besűrűsödik. Rizzsel tálald."
+],
+"note": "Lassúfőző edényhez készült.",
+"t": []
+},
+{
+"id": "eggroll-in-a-bowl",
+"n": "Tavaszi tekercs tálban",
+"au": "the-birchmen",
+"d": "2021-03-23",
+"s": 2,
+"pr": 10,
+"co": 15,
+"sl": "m",
+"i": [
+[
+"turk",
+450.0
+],
+[
+"cabb",
+350.0
+],
+[
+"carrot",
+50.0
+],
+[
+"onion",
+80.0
+],
+[
+"garlic",
+12.0
+],
+[
+"oil",
+20.0
+],
+[
+"hoisin",
+65.0
+],
+[
+"soy",
+30.0
+]
+],
+"ex": "1 ek. friss gyömbér, 1 tk. szezámolaj, só",
+"st": [
+"Zúzd péppé a gyömbért és a fokhagymát sóval, a hagymát aprítsd finomra.",
+"Forró wokban, olajon süsd a darált pulykát, amíg már nem nyers, és ízesítsd szójaszósszal.",
+"Add hozzá a hagymát, és pirítsd, amíg a hús is szépen megbarnul. Jöhet a gyömbéres fokhagyma egy percre.",
+"Add hozzá a csíkokra vágott káposztát és répát, és süsd, amíg éppen megpuhul.",
+"Keverd bele a hoisin szószt, és kóstold meg, kell-e még só."
+],
+"note": "Az eredeti darált pulykát és egy zacskó káposztasaláta-keveréket kér: pulykamellel és 400 g zöldséggel számoltam.",
+"t": []
+},
+{
+"id": "spatchcock-chicken",
+"n": "Kiterített egész sült csirke",
+"au": "front3ndninja",
+"d": "2021-03-15",
+"s": 8,
+"pr": 20,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"whole",
+3180.0
+],
+[
+"olive",
+18.0
+],
+[
+"lemon",
+220.0
+]
+],
+"ex": "2 tk. só, 1 tk. tárkony, 1 tk. pirospaprika, bors",
+"st": [
+"Melegítsd a sütőt 230 °C-ra, és bélelj ki egy tepsit alufóliával.",
+"Ollóval vágd ki a csirkék gerincét, és nyisd szét őket, mint egy könyvet.",
+"Keverd el a sót, a tárkonyt, a paprikát és a borsot az olajjal, dörzsöld a bőr alá, és csúsztass alá citromkarikákat.",
+"Süsd kb. 35 percig, amíg a bőre ropogós, és a legvastagabb részén a maghő eléri a 74 °C-ot.",
+"Pihentesd 5 percig, aztán darabold fel."
+],
+"note": "Az eredeti nem ír adagszámot, a két csirkét 8 adaggal számoltam.",
+"t": []
+},
+{
+"id": "chicken-satay",
+"n": "Csirke satay mogyorószósszal",
+"au": "Eric Lindberg",
+"d": "2022-07-10",
+"s": 4,
+"pr": 70,
+"co": 15,
+"sl": "m",
+"i": [
+[
+"breast",
+907.0
+],
+[
+"sugar",
+25.0
+],
+[
+"pbut",
+48.0
+],
+[
+"coco",
+30.0
+]
+],
+"ex": "másfél ek. osztrigaszósz, 1 ek. kurkuma, 1 ek. massaman currypaszta",
+"st": [
+"Vágd a csirkét kb. 1 cm vastag csíkokra.",
+"Keverd el az osztrigaszósszal, a kurkumával, 1 ek. cukorral és a kókusztejjel, és pácold legalább egy órát.",
+"Ha szeretnéd, húzd nyársra, és grillezd, amíg teljesen átsül.",
+"Kis lábasban keverd el a mogyoróvajat, 1 ek. cukrot és a currypasztát annyi vízzel, hogy sűrű szósz legyen.",
+"Gyakran kevergetve főzd 1–2 percig, és mártogatósnak add a csirkéhez."
+],
+"note": "",
+"t": []
+},
+{
+"id": "cheddar-crusted-chicken",
+"n": "Cheddarkérges csirkemell",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 2,
+"pr": 10,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"breast",
+400.0
+],
+[
+"ched",
+28.0
+],
+[
+"mayo",
+28.0
+],
+[
+"crumb",
+15.0
+]
+],
+"ex": "1 ek. füstölt paprikás-fokhagymás fűszerkeverék, só, bors",
+"st": [
+"Melegítsd a sütőt 220 °C-ra. Keverd össze a morzsát, a sajtot és a fűszert.",
+"Vágd be hosszában a csirkemelleket, nyisd ki őket, mint egy könyvet, sózd, borsozd.",
+"Az egyik oldalukat kend meg majonézzel, és nyomd bele a morzsás keverékbe.",
+"Tedd őket sütőpapíros tepsire, a morzsás oldalukkal felfelé, és süsd 18–20 percig, amíg átsülnek."
+],
+"note": "",
+"t": []
+},
+{
+"id": "exotic-ginger-cumin-chicken",
+"n": "Gyömbéres-köményes csirke",
+"au": "joel-maxuel",
+"d": "2022-09-11",
+"s": 8,
+"pr": 15,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"breast",
+907.0
+],
+[
+"oil",
+14.0
+],
+[
+"garlic",
+8.0
+],
+[
+"onion",
+75.0
+],
+[
+"sugar",
+4.0
+],
+[
+"yog",
+185.0
+],
+[
+"tomato",
+540.0
+],
+[
+"tpaste",
+32.0
+]
+],
+"ex": "1 ek. gyömbér, cayenne-bors, 1 tk. római kömény, 1 tk. kurkuma, 1,2 dl alaplé",
+"st": [
+"Olajon, két részletben pirítsd barnára a falatnyi csirkedarabokat, és tedd félre.",
+"Ugyanott párold 5 percig a fokhagymát, a hagymát és a gyömbért, majd add hozzá a fűszereket egy percre.",
+"Keverd bele az alaplevet, a paradicsomot, a sűrített paradicsomot és a cukrot, és tedd vissza a csirkét.",
+"Forrald fel, és főzd 5 percig, amíg a csirke teljesen átfő.",
+"Keverd bele a joghurtot, és melegítsd még 2 percig."
+],
+"note": "Az eredeti paradicsomkonzervet kér, friss paradicsommal áraztam.",
+"t": []
+},
+{
+"id": "fajitas",
+"n": "Csirkés fajita",
+"au": "joel-maxuel",
+"d": "2022-09-10",
+"s": 4,
+"pr": 140,
+"co": 15,
+"sl": "m",
+"i": [
+[
+"breast",
+450.0
+],
+[
+"olive",
+41.0
+],
+[
+"garlic",
+20.0
+],
+[
+"onion",
+200.0
+],
+[
+"pepper",
+180.0
+],
+[
+"soy",
+16.0
+]
+],
+"ex": "0,6 dl limelé, só, cayenne-bors, bors, folyékony füst (elhagyható)",
+"st": [
+"Keverd össze a limelé nagyját, 2 ek. olajat, a fokhagymát, 2 tk. szójaszószt és a fűszereket. Forgasd bele a húst, és tedd hűtőbe legalább 2 órára.",
+"Keverj össze 2 ek. vizet a maradék szójaszósszal és limelével.",
+"Közepesen erős lángon grillezd a húst oldalanként 4–5 percig, amíg átsül, és vágd vékony csíkokra.",
+"A maradék olajon pirítsd barnára a hagymát és a paprikát, majd öntsd rá a félretett keveréket.",
+"Forgasd össze a hússal. Tortillával is tálalhatod."
+],
+"note": "",
+"t": []
+},
+{
+"id": "one-pot-chicken-tetrazzini",
+"n": "Egyedényes csirkés tetrazzini",
+"au": "joel-maxuel",
+"d": "2022-09-11",
+"s": 5,
+"pr": 20,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"butter",
+42.0
+],
+[
+"pepper",
+130.0
+],
+[
+"onion",
+80.0
+],
+[
+"garlic",
+5.0
+],
+[
+"flour",
+24.0
+],
+[
+"milk",
+960.0
+],
+[
+"pasta",
+227.0
+],
+[
+"breast",
+560.0
+],
+[
+"peas",
+70.0
+],
+[
+"fmush",
+227.0
+],
+[
+"spread",
+142.0
+],
+[
+"parm",
+20.0
+]
+],
+"ex": "2 ek. Worcestershire-szósz, petrezselyem, só, bors",
+"st": [
+"Főzd vagy süsd meg előre a csirkemellet, és vágd falatokra.",
+"Nagy lábasban, vajon párold 5 percig a gombát, a paprikát, a hagymát és a fokhagymát.",
+"Szórd meg liszttel, apránként keverd hozzá a tejet, majd a Worcestershire-szószt, és forrald fel.",
+"Add hozzá a tésztát, és folyamatosan kevergetve főzd kb. 7 percig, amíg megpuhul.",
+"Keverd bele a krémsajtot, a csirkét, a borsót és a petrezselymet, és melegítsd át. Parmezánnal tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "chicken-in-red-wine-vinegar-sauce",
+"n": "Csirke vörösborecetes szószban",
+"au": "névtelen beküldő",
+"d": "2021-03-16",
+"s": 6,
+"pr": 15,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"whole",
+1700.0
+],
+[
+"olive",
+41.0
+],
+[
+"butter",
+14.0
+],
+[
+"onion",
+100.0
+],
+[
+"scream",
+240.0
+]
+],
+"ex": "2,4 dl vörösborecet, petrezselyem, só, bors",
+"st": [
+"Dörzsöld be sóval, borssal a 10 darabra vágott csirkét.",
+"Nagy serpenyőben hevítsd az olajat a vajjal, és a bőrös felével lefelé tedd bele a csirkét.",
+"Süsd aranybarnára és teljesen át, 12–15 percig vagy tovább, majd szedd ki, és takard le.",
+"Öntsd le a zsiradék felét, a maradékon pirítsd meg a hagymát. Lassan add hozzá az ecetet, és forrald szirupsűrűre.",
+"Keverd bele a tejfölt, és főzd kb. 5 percig. Tedd vissza a csirkét, és forgasd meg a szószban."
+],
+"note": "Az eredeti kétféle ecetmennyiséget ír (1 csésze és 720 ml), az 1 csészével számoltam. Crème fraîche helyett tejföllel áraztam.",
+"t": []
+},
+{
+"id": "turkish-style-spiced-chicken",
+"n": "Törökös fűszeres csirke",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 4,
+"pr": 10,
+"co": 35,
+"sl": "m",
+"i": [
+[
+"breast",
+400.0
+],
+[
+"rice",
+140.0
+],
+[
+"onion",
+57.0
+],
+[
+"yog",
+100.0
+],
+[
+"lemon",
+110.0
+],
+[
+"sugar",
+4.0
+],
+[
+"oil",
+40.0
+],
+[
+"spot",
+340.0
+],
+[
+"nuts",
+28.0
+]
+],
+"ex": "1 ek. török fűszerkeverék, 3,5 dl alaplé, petrezselyem, fokhagymás só, bors",
+"st": [
+"Forgasd össze az édesburgonya-kockákat a hagyma felével, a fokhagymás só felével és egy kanál olajjal, és süsd a sütőben aranybarnára.",
+"Egy kanál olajon pirítsd meg a maradék hagymát, add hozzá a rizst és az alaplevet, és fedő alatt főzd 12–14 percig.",
+"Száraz serpenyőben pirítsd meg a mandulát, és tedd félre.",
+"Fűszerezd a csirkét, pirítsd meg mindkét oldalát 1–2 percig, és süsd a sütőben 10–12 percig, amíg átsül.",
+"Keverd el a joghurtot a petrezselyem felével, a cukorral, citromhéjjal és citromlével.",
+"Keverd a mandulát a rizshez, és tálald a csirkével, az édesburgonyával és a joghurtos szósszal."
+],
+"note": "",
+"t": []
+},
+{
+"id": "okroshka",
+"n": "Okroska (hideg kefires leves)",
+"au": "mons",
+"d": "2022-07-21",
+"s": 5,
+"pr": 45,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"potato",
+400.0
+],
+[
+"egg",
+4.0
+],
+[
+"cucu",
+700.0
+],
+[
+"kefir",
+900.0
+],
+[
+"breast",
+500.0
+]
+],
+"ex": "3 szál újhagyma, 10–12 retek, csokor kapor, só",
+"st": [
+"Főzd meg a burgonyát, a csirkét, és főzd keményre a tojást, aztán hagyd kihűlni.",
+"Vágd apróra az uborkát, a retket, a hagymát, a kaprot és a húst.",
+"Hámozd meg és aprítsd fel a tojást és a burgonyát.",
+"Öntsd fel kefirrel, és keverd össze. Ha kell, hígítsd forralt vagy ásványvízzel.",
+"Hagyd állni pár percig, és hidegen tálald."
+],
+"note": "Az eredeti nem ír adagszámot, 5 adaggal számoltam. Két doboz kefirt kér, 2×450 g-mal számoltam.",
+"t": []
+},
+{
+"id": "cheesy-meatballs",
+"n": "Sajttal töltött húsgolyók",
+"au": "yaroslav-smirnov",
+"d": "2021-03-12",
+"s": 2,
+"pr": 20,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"bmin",
+350.0
+],
+[
+"onion",
+28.0
+],
+[
+"gouda",
+70.0
+],
+[
+"garlic",
+8.0
+],
+[
+"egg",
+1.0
+],
+[
+"oil",
+14.0
+],
+[
+"crumb",
+25.0
+],
+[
+"tpaste",
+130.0
+]
+],
+"ex": "petrezselyem, oregánó, bazsalikom, só, bors, 2,5 dl víz",
+"st": [
+"Verd fel a tojást egy nagy tálban, és keverd hozzá a darált húst és a morzsát.",
+"Add hozzá az apróra vágott hagymát, fokhagymát, petrezselymet és sót, és gyúrd össze.",
+"Vágd kockákra a sajtot, és mindegyik kockát burkold be hússal.",
+"Olajon, közepes lángon forgatva pirítsd körbe a golyókat.",
+"Öntsd rá a vizet és a sűrített paradicsomot, fűszerezd, és főzd kb. tíz percig, amíg a hús átfő. Közben forgasd meg a golyókat a szószban."
+],
+"note": "",
+"t": []
+},
+{
+"id": "pate-chinois",
+"n": "Québeci rakott krumpli (pâté chinois)",
+"au": "julien",
+"d": "2021-03-22",
+"s": 7,
+"pr": 20,
+"co": 60,
+"sl": "m",
+"i": [
+[
+"potato",
+680.0
+],
+[
+"butter",
+42.0
+],
+[
+"milk",
+120.0
+],
+[
+"ched",
+57.0,
+"opc"
+],
+[
+"bmin",
+450.0
+],
+[
+"onion",
+110.0
+],
+[
+"corn",
+570.0
+],
+[
+"soy",
+16.0
+]
+],
+"ex": "provence-i fűszerkeverék, 1 tk. Worcestershire-szósz, szerecsendió, pirospaprika",
+"st": [
+"Melegítsd a sütőt 190 °C-ra. Főzd puhára a burgonyát sós vízben, 20–30 percig.",
+"Törd össze a vajjal, a tejjel és a fűszerekkel, és keverd bele a sajtot.",
+"Serpenyőben, vajon pirítsd meg a hagymát, majd a darált húst. Add hozzá a fűszert, a Worcestershire- és a szójaszószt, és süsd még 2 percig.",
+"Nyomkodd a húst egy tepsi aljába, terítsd rá a kukoricát, a tetejére pedig a burgonyapürét.",
+"Szórd meg pirospaprikával, és süsd 20–30 percig."
+],
+"note": "Az eredeti félig krémes kukoricakonzervet kér, sima csemegekukoricával áraztam.",
+"t": []
+},
+{
+"id": "pastitsio",
+"n": "Görög rakott tészta (pastitsio)",
+"au": "prox",
+"d": "2022-06-17",
+"s": 7,
+"pr": 15,
+"co": 75,
+"sl": "m",
+"i": [
+[
+"pasta",
+600.0
+],
+[
+"onion",
+150.0
+],
+[
+"bmin",
+700.0
+],
+[
+"butter",
+226.0
+],
+[
+"flour",
+226.0
+],
+[
+"milk",
+1000.0
+],
+[
+"oil",
+10.0
+],
+[
+"tpaste",
+340.0
+]
+],
+"ex": "2,4 dl alaplé, fél ek. szegfűbors, fél ek. fahéj, szegfűszeg, szerecsendió",
+"st": [
+"Melegítsd a sütőt 190 °C-ra, és főzd ki a tésztát.",
+"Olajon párold puhára a hagymát, pirítsd meg benne a húst, öntsd le a zsírját, és fűszerezd.",
+"Hígítsd fel vízzel a sűrített paradicsomot, öntsd a húshoz, és főzd 2–3 percig.",
+"Olvaszd fel a vajat, pirítsd meg benne a lisztet 2–3 percig, és apránként keverd hozzá a tejet, majd az alaplevet. Főzd sűrűre.",
+"Kenj egy kevés besamelt a tepsi aljára, erre jöjjön a tészta fele, az összes hús, a tészta másik fele és a maradék besamel.",
+"Lefedve süsd 45 percig, az utolsó 5–10 percre vedd le a fedőt. Tálalás előtt hagyd hűlni 15 percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "tomato-flavored-hamburger-macaroni",
+"n": "Paradicsomos-húsos makaróni",
+"au": "ryan-wilson",
+"d": "2021-03-14",
+"s": 6,
+"pr": 15,
+"co": 60,
+"sl": "m",
+"i": [
+[
+"pmin",
+113.0
+],
+[
+"bmin",
+450.0
+],
+[
+"pasta",
+185.0
+],
+[
+"onion",
+55.0
+],
+[
+"pepper",
+45.0
+],
+[
+"garlic",
+12.0
+],
+[
+"oil",
+10.0
+],
+[
+"tsauce",
+425.0
+]
+],
+"ex": "oregánó, pirospaprika, zsálya, kakukkfű, majoránna, rozmaring, leveskocka",
+"st": [
+"Fűszerezd be a húst.",
+"Olajon párold puhára a hagymát és a paprikát, 7–8 percig.",
+"Add hozzá a darált húsokat, alacsony-közepes lángon morzsold szét, és süsd kb. 15 percig.",
+"Öntsd hozzá a paradicsomszószt, a leveskockát és 1,2 dl vizet, és kevergetve főzd, amíg a víz elpárolog.",
+"Főzd ki a tésztát.",
+"Keverd alaposan össze az egészet, hogy a szósz mindenhová eljusson."
+],
+"note": "Az eredeti részben fűszeres sertéskolbászt kér, darált sertéshússal áraztam.",
+"t": []
+},
+{
+"id": "spaghetti-and-meatballs",
+"n": "Olasz-amerikai húsgolyós spagetti",
+"au": "closedgl",
+"d": "2021-03-13",
+"s": 6,
+"pr": 20,
+"co": 60,
+"sl": "m",
+"i": [
+[
+"onion",
+55.0
+],
+[
+"garlic",
+15.0
+],
+[
+"carrot",
+130.0
+],
+[
+"tomato",
+1590.0
+],
+[
+"bmin",
+450.0
+],
+[
+"pmin",
+227.0
+],
+[
+"egg",
+2.0
+],
+[
+"spag",
+680.0
+],
+[
+"olive",
+20.0
+],
+[
+"fmush",
+130.0
+],
+[
+"tpaste",
+48.0
+],
+[
+"parm",
+50.0
+],
+[
+"crumb",
+80.0
+]
+],
+"ex": "petrezselyem, bazsalikom, só, bors, vörösbor (elhagyható)",
+"st": [
+"Olívaolajon pirítsd meg a hagymát, a fokhagymát, majd a répát és a gomba nagy részét.",
+"Add hozzá a sűrített paradicsomot, a paradicsomot és a zöldfűszereket, törd össze, és kis lángon főzd.",
+"Keverd össze a húsokat, a maradék gombát, a tojást, a morzsát, a sajt felét és a fűszereket. Ne gyúrd túl.",
+"Formázz belőle kb. 2–3 centis golyókat, és olajon, 2–3 percig pirítsd körbe őket.",
+"Keverd a maradék sajtot a szószba, tedd bele a golyókat, és főzd 30–45 percig, amíg teljesen átfőnek.",
+"Főzd ki a spagettit, és tálald a szósszal és a húsgolyókkal."
+],
+"note": "Az eredeti fűszeres olasz kolbászt és paradicsomkonzervet is kér: darált sertéshússal és friss paradicsommal áraztam.",
+"t": []
+},
+{
+"id": "ragu",
+"n": "Kolbászhúsos ragu csőtésztával",
+"au": "névtelen beküldő",
+"d": "2021-03-11",
+"s": 5,
+"pr": 15,
+"co": 80,
+"sl": "m",
+"i": [
+[
+"pasta",
+450.0
+],
+[
+"pmin",
+450.0
+],
+[
+"onion",
+110.0
+],
+[
+"carrot",
+80.0
+],
+[
+"tomato",
+800.0
+],
+[
+"olive",
+20.0
+],
+[
+"celery",
+40.0
+],
+[
+"tpaste",
+48.0
+]
+],
+"ex": "petrezselyem, kakukkfű, rozmaring, só, bors, parmezán (elhagyható)",
+"st": [
+"Olívaolajon, alacsony-közepes lángon süsd kb. öt percig a húst, amíg már nem nyers, de még nem barna.",
+"Add hozzá az apróra vágott hagymát, répát, zellert és petrezselymet, és nagyon kis lángon, kevergetve süsd 30 percig.",
+"Jöhet a paradicsom a levével, törd össze, add hozzá a kakukkfüvet és a rozmaringot, és főzd 20 percig.",
+"Keverd el a sűrített paradicsomot 2,5 dl forró vízben, öntsd hozzá, és főzd még kb. 10 percig.",
+"Vedd ki a fűszerszárakat, és tálald a kifőtt tésztával."
+],
+"note": "Az eredeti édes olasz kolbászt kér, darált sertéshússal áraztam. Adagszámot nem ír, 5 adaggal számoltam.",
+"t": []
+},
+{
+"id": "hakka-style-meatballs",
+"n": "Hakka húsgolyók rizzsel",
+"au": "joel-maxuel",
+"d": "2022-09-11",
+"s": 3,
+"pr": 10,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"bmin",
+227.0
+],
+[
+"pepper",
+240.0
+],
+[
+"onion",
+80.0
+],
+[
+"rice",
+150.0
+],
+[
+"peas",
+57.0
+],
+[
+"oil",
+14.0
+],
+[
+"crumb",
+15.0
+],
+[
+"soy",
+32.0
+],
+[
+"cori",
+8.0
+],
+[
+"chili",
+90.0
+]
+],
+"ex": "15 g gyömbér, 1 ek. marokkói fűszerkeverék, só",
+"st": [
+"Melegítsd a sütőt 230 °C-ra. Főzd meg a rizst 3 dl vízben 12–14 percig, félidőben add hozzá a borsót.",
+"Keverd össze a húst, a morzsát, a gyömbér felét, a szójaszósz negyedét és a fűszer harmadát. Formázz belőle 9 golyót, és süsd 8–10 percig, amíg átsülnek.",
+"Keverd össze a csiliszószokat, a maradék szójaszószt és 0,6 dl vizet.",
+"Olajon süsd meg a hagymát és a paprikát 2–3 percig, add hozzá a maradék gyömbért és fűszert.",
+"Forgasd bele a húsgolyókat és a szószt, és főzd, amíg besűrűsödik. Korianderes rizzsel tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "mexican-meat-loaf",
+"n": "Mexikói fasírt egyben",
+"au": "joel-maxuel",
+"d": "2022-09-10",
+"s": 4,
+"pr": 10,
+"co": 60,
+"sl": "m",
+"i": [
+[
+"bmin",
+450.0
+],
+[
+"corn",
+80.0
+],
+[
+"beans",
+170.0
+],
+[
+"salsa",
+240.0
+],
+[
+"crumb",
+60.0
+]
+],
+"ex": "olaj a formához",
+"st": [
+"Keverd össze az összes hozzávalót, a salsából csak a háromnegyedét használd.",
+"Tedd kiolajozott, kb. 13×23 centis kenyérformába.",
+"Süsd 175 °C-on 50–60 percig, amíg teljesen átsül, és pihentesd 15 percig.",
+"Tálaláskor kend a tetejére a maradék salsát."
+],
+"note": "Az eredeti nem ír sütési hőfokot. A 175 °C szokásos egybefasírthoz, a közepe érje el a 71 °C-ot.",
+"t": []
+},
+{
+"id": "meatloaf",
+"n": "Amerikai fasírt (nagy adag)",
+"au": "ryan-wilson",
+"d": "2021-03-23",
+"s": 8,
+"pr": 30,
+"co": 70,
+"sl": "m",
+"i": [
+[
+"bmin",
+2040.0
+],
+[
+"onion",
+110.0
+],
+[
+"bread",
+70.0
+],
+[
+"egg",
+4.0
+],
+[
+"milk",
+60.0
+],
+[
+"sugar",
+12.0
+],
+[
+"ketch",
+60.0
+],
+[
+"must",
+40.0
+],
+[
+"tsauce",
+300.0
+]
+],
+"ex": "fokhagymás só, hagymapor, csípős szósz (elhagyható)",
+"st": [
+"Aprítsd fel a hagymát és a kenyeret, és keverd a darált húshoz.",
+"Add hozzá a tojást, a tejet, mustárt, ketchupot és a fűszereket, és gyúrd össze alaposan.",
+"Oszd el 2–3 kikent tűzálló tálban, és nyomj a közepükbe egy kis árkot.",
+"Süsd 180 °C-on egy órán át.",
+"Olvaszd fel a cukrot egy kevés forró vízben, és keverd sűrű mártássá a paradicsomos alappal, ketchuppal és mustárral.",
+"Vágd be a legvastagabb fasírtot, hogy átsült-e, kend meg mindet a mártással, és süsd még 10 percig."
+],
+"note": "Az eredeti „6+” adagot ír, 8-cal számoltam. A paradicsomleves-konzerv helyett paradicsomszósz szerepel.",
+"t": []
+},
+{
+"id": "hamburger-patties",
+"n": "Lágy hamburgerhús",
+"au": "névtelen beküldő",
+"d": "2021-03-13",
+"s": 6,
+"pr": 15,
+"co": 15,
+"sl": "m",
+"i": [
+[
+"bread",
+45.0
+],
+[
+"milk",
+120.0
+],
+[
+"bmin",
+680.0
+],
+[
+"onion",
+110.0
+],
+[
+"oil",
+27.0
+]
+],
+"ex": "fél tk. só, bors, fél tk. cayenne-bors, 1 tk. Worcestershire-szósz",
+"st": [
+"Keverd össze alaposan az összes hozzávalót az olaj kivételével.",
+"Formázz belőle 6 pogácsát.",
+"Hevítsd fel az olajat egy serpenyőben.",
+"Pirítsd meg a pogácsák mindkét oldalát, aztán alacsonyabb lángon süsd át őket teljesen."
+],
+"note": "Darált húsnál 71 °C-os maghő a biztonságos.",
+"t": []
+},
+{
+"id": "farci-tomatoes",
+"n": "Hússal töltött paradicsom",
+"au": "miraunpajaro",
+"d": "2022-07-11",
+"s": 4,
+"pr": 10,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"tomato",
+1040.0
+],
+[
+"bmin",
+300.0
+],
+[
+"onion",
+165.0
+],
+[
+"olive",
+14.0
+]
+],
+"ex": "petrezselyem, oregánó vagy kömény, só, bors, reszelt sajt a tetejére",
+"st": [
+"Melegítsd a sütőt 200 °C-ra.",
+"Vágd le a paradicsomok tetejét, és rendezd őket tepsibe.",
+"Kanállal vájd ki a belsejüket egy tálba, és keverd össze a hússal, a hagymával, az olajjal és a fűszerekkel.",
+"Töltsd vissza a paradicsomokba, és tedd rájuk a kalapjukat.",
+"Süsd 40 percig, amíg a hús teljesen átsül."
+],
+"note": "",
+"t": []
+},
+{
+"id": "loaded-mexican-rice",
+"n": "Mexikói húsos-babos rizs",
+"au": "mr-mip",
+"d": "2021-03-21",
+"s": 5,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"rice",
+185.0
+],
+[
+"peas",
+70.0
+],
+[
+"corn",
+75.0
+],
+[
+"bmin",
+110.0
+],
+[
+"onion",
+28.0
+],
+[
+"oil",
+27.0
+],
+[
+"tpaste",
+80.0
+],
+[
+"beans",
+240.0
+]
+],
+"ex": "2 aprított chipotle csili adobo szószban, só",
+"st": [
+"Főzd meg a rizst a csomagolás szerint.",
+"Nagy serpenyőben, annyi olajon, ami ellepi az alját, süsd meg a hagymát és a darált húst.",
+"Add hozzá a rizst, és törd szét a csomókat.",
+"Keverd bele a sűrített paradicsomot és a csilit, amíg a rizst bevonja. Ha kell, önts hozzá vizet.",
+"Add hozzá a leszűrt babot, a kukoricát és a borsót, és melegítsd át."
+],
+"note": "A húst az eredetiben csak a végén adják hozzá. Előre tettem, hogy biztosan átsüljön.",
+"t": []
+},
+{
+"id": "stoofvlees",
+"n": "Belga sörös marharagu (stoofvlees)",
+"au": "yiusa",
+"d": "2021-03-21",
+"s": 4,
+"pr": 30,
+"co": 180,
+"sl": "m",
+"i": [
+[
+"onion",
+300.0
+],
+[
+"butter",
+28.0
+],
+[
+"beef",
+1000.0
+],
+[
+"bread",
+35.0
+],
+[
+"must",
+15.0
+],
+[
+"beerd",
+660.0
+]
+],
+"ex": "2 babérlevél, 2 ág kakukkfű, 1 szegfűszeg, 2 tk. ecet, só, bors",
+"st": [
+"Nagy lábasban, alacsony lángon, 1 ek. vajon párold üvegesre a nagyobb darabokra vágott hagymát.",
+"Közben egy serpenyőben, vajon, több részletben pirítsd barnára a húst, sózd, borsozd, és tedd a hagymához.",
+"Oldd fel a serpenyő alját a sörrel, és öntsd a húshoz.",
+"Add hozzá a babérlevelet, a kakukkfüvet, a szegfűszeget és a mustárral megkent kenyeret.",
+"Kis lángon, 10–15 percenként megkeverve főzd 2–4 órán át, amíg a hús omlós.",
+"A végén keverd bele az ecetet."
+],
+"note": "Az eredeti sült krumplit és salátát ajánl mellé.",
+"t": []
+},
+{
+"id": "french-mustard-sauce-porkchops",
+"n": "Karaj francia mustármártással",
+"au": "névtelen beküldő",
+"d": "2021-03-10",
+"s": 4,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"pchop",
+720.0
+],
+[
+"onion",
+80.0
+],
+[
+"pick",
+200.0
+],
+[
+"butter",
+20.0
+],
+[
+"olive",
+14.0
+],
+[
+"wine",
+350.0
+],
+[
+"must",
+30.0
+]
+],
+"ex": "1 dl barna alaplé, só, bors",
+"st": [
+"Kockázd apróra a hagymát, az uborkát vágd hosszú csíkokra.",
+"Nagy lángon pirítsd aranybarnára a karaj mindkét oldalát, majd kisebb lángon süsd át, és tedd meleg helyre.",
+"Ugyanabban a serpenyőben párold meg a hagymát, öntsd fel a borral, és forrald majdnem teljesen el.",
+"Add hozzá az alaplevet, az uborkát és a mustárt, és főzd sűrűre.",
+"Keverj bele egy darab vajat, tedd vissza a húst, és forgasd meg a mártásban. Burgonyapürével jó."
+],
+"note": "Az eredetiben mogyoróhagyma van, vöröshagymával áraztam.",
+"t": []
+},
+{
+"id": "japanese-noodle-soup",
+"n": "Japán tésztaleves karajjal",
+"au": "jake-keast",
+"d": "2021-03-12",
+"s": 4,
+"pr": 20,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"pchop",
+720.0
+],
+[
+"garlic",
+15.0
+],
+[
+"spag",
+375.0
+],
+[
+"egg",
+4.0
+],
+[
+"corn",
+60.0
+],
+[
+"spin",
+100.0
+]
+],
+"ex": "7,5 dl csirkealaplé, szójaszósz, gyömbér, ötfűszer-keverék, csili, méz, újhagyma",
+"st": [
+"Tedd fel a csirkealaplevet 3 dl vízzel, a fokhagymával, a gyömbérrel, szójaszósszal, ötfűszer-keverékkel és csilivel.",
+"Forrald fel, aztán kis lángon főzd kb. 5 percig, és kóstold meg.",
+"Süsd át a karajszeleteket, a tojásokat főzd keményre.",
+"Főzd ki a tésztát, a levest szűrd le, és melegítsd újra.",
+"Oszd el a tésztát négy tálban, tedd rá a szeletelt karajt, a spenótot, a kukoricát és a tojást, és öntsd rá a levest."
+],
+"note": "Az eredeti ramentésztát vagy tojásos tésztát kér, spagettivel áraztam.",
+"t": []
+},
+{
+"id": "pork-carnitas",
+"n": "Mexikói tépett sertés (carnitas)",
+"au": "sam",
+"d": "2021-03-21",
+"s": 10,
+"pr": 15,
+"co": 525,
+"sl": "m",
+"i": [
+[
+"ptar",
+1130.0
+],
+[
+"garlic",
+30.0
+]
+],
+"ex": "1,8 dl csirkealaplé, 2–3 chipotle csili, másfél tk. római kömény, oregánó, babérlevél, só, bors",
+"st": [
+"Sózd, borsozd a húst, és serpenyőben pirítsd körbe. Hagyd hűlni 10 percig.",
+"Szurkáld meg egy éles késsel, és dugd a lyukakba a fokhagymadarabokat.",
+"Öntsd az alaplevet a lassúfőzőbe, tedd bele a húst, a fűszereket, a babérlevelet és a csilit.",
+"Fedő alatt, alacsony fokozaton főzd 8 órán át.",
+"Tépd szét két villával, keverd el a levével, és főzd még 15–30 percig."
+],
+"note": "Lassúfőző edényhez készült.",
+"t": []
+},
+{
+"id": "merchants-buckwheat",
+"n": "Orosz kereskedő-hajdina",
+"au": "yaroslav-smirnov",
+"d": "2021-03-12",
+"s": 2,
+"pr": 10,
+"co": 45,
+"sl": "m",
+"i": [
+[
+"pleg",
+400.0
+],
+[
+"carrot",
+80.0
+],
+[
+"onion",
+80.0
+],
+[
+"flour",
+10.0
+],
+[
+"garlic",
+18.0
+],
+[
+"oil",
+14.0
+],
+[
+"buck",
+100.0
+],
+[
+"tpaste",
+110.0
+]
+],
+"ex": "3 dl víz, kurkuma, petrezselyem, babérlevél, csilipor (elhagyható), só",
+"st": [
+"Vágd fel a hagymát, a húst pedig kis darabokra, és szórd meg a húst liszttel.",
+"Olajon, közepesen erős lángon süsd együtt 10–15 percig.",
+"Vágd apróra a répát és a petrezselymet.",
+"Add a húshoz a vizet, a sűrített paradicsomot, a hajdinát és a répát, és fűszerezd.",
+"Jöhet a fokhagyma, a babérlevél és a petrezselyem.",
+"Ha felforrt, fedd le, és kis lángon főzd kb. 25 percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "schinkenfleckerl-gratinated",
+"n": "Osztrák sonkás kocka",
+"au": "martin-stohanzl",
+"d": "2021-03-21",
+"s": 10,
+"pr": 25,
+"co": 120,
+"sl": "m",
+"i": [
+[
+"ham",
+1000.0
+],
+[
+"pasta",
+450.0
+],
+[
+"cream",
+500.0
+],
+[
+"scream",
+500.0
+],
+[
+"egg",
+2.0
+]
+],
+"ex": "majoránna, szerecsendió, bors",
+"st": [
+"Főzd ki a tésztát.",
+"Kockázd apróra a sonkát.",
+"Nagy tálban verd fel a tejszínt, és keverd hozzá a fűszereket, a tojást és a tejfölt.",
+"Keverd bele a sonkát, majd a leszűrt tésztát.",
+"Töltsd sütőpapíros tepsibe, és süsd 160 °C-on kb. 2 órán át.",
+"A végén sajttal is rápiríthatsz 5–10 percig."
+],
+"note": "Az eredeti 1 kg főtt tésztát kér, ez kb. 450 g száraz.",
+"t": []
+},
+{
+"id": "stoemp",
+"n": "Belga répás krumplipüré szalonnával (stoemp)",
+"au": "alpo",
+"d": "2021-03-21",
+"s": 4,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"potato",
+500.0
+],
+[
+"carrot",
+300.0
+],
+[
+"bacon",
+100.0
+],
+[
+"butter",
+50.0
+],
+[
+"hcream",
+100.0
+]
+],
+"ex": "fél tk. szerecsendió, só, bors",
+"st": [
+"Vágd fel a szalonnát, és süsd ropogósra.",
+"Hámozd meg és kockázd fel a burgonyát, a répát karikázd fel.",
+"Főzd őket sós vízben 20–25 percig.",
+"Szűrd le, és villával törd össze, maradjon kicsit darabos.",
+"Keverd bele a szalonnát, a vajat, a tejszínt és a fűszereket."
+],
+"note": "",
+"t": []
+},
+{
+"id": "creamy-mashed-potatoes",
+"n": "Szalonnás-sajtos krumplipüré",
+"au": "yaroslav-smirnov",
+"d": "2021-03-12",
+"s": 4,
+"pr": 15,
+"co": 35,
+"sl": "m",
+"i": [
+[
+"potato",
+1000.0
+],
+[
+"milk",
+200.0
+],
+[
+"trap",
+100.0
+],
+[
+"bacon",
+240.0
+],
+[
+"butter",
+20.0
+],
+[
+"mayo",
+200.0
+]
+],
+"ex": "3–4 szál újhagyma, fokhagymapor, só, bors",
+"st": [
+"Hámozd meg és vágd fel a burgonyát, és főzd puhára 20–30 perc alatt.",
+"Közben vágd apróra a szalonnát, és süsd meg.",
+"Melegítsd meg a tejet a majonézzel, és reszeld le a sajtot.",
+"Szűrd le a burgonyát, add hozzá a tejes majonézt és a vajat, és törd össze.",
+"Fűszerezd, keverd bele a sajtot és a szalonnát, és újhagymával tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "aglio-e-olio",
+"n": "Aglio e olio (fokhagymás-olajos spagetti)",
+"au": "robert5800",
+"d": "2021-03-21",
+"s": 4,
+"pr": 5,
+"co": 15,
+"sl": "m",
+"i": [
+[
+"spag",
+500.0
+],
+[
+"olive",
+110.0
+],
+[
+"garlic",
+28.0
+]
+],
+"ex": "csokor petrezselyem, negyed tk. csilipehely, só",
+"st": [
+"Tedd fel főni a tésztát, és aprítsd fel a fokhagymát és a petrezselymet.",
+"Az olajon lassan pirítsd halvány aranybarnára a fokhagymát.",
+"Add hozzá a csilipelyhet, és vedd le a lángot.",
+"Szűrd le a tésztát, de tegyél félre kb. 2 dl főzővizet.",
+"Tedd a tésztát a serpenyőbe egy kevés főzővízzel, és forgasd erőteljesen, amíg krémes lesz. A végén szórd rá a petrezselymet."
+],
+"note": "",
+"t": []
+},
+{
+"id": "baked-mostaccioli",
+"n": "Sajtos sült penne",
+"au": "zyansheep",
+"d": "2021-03-21",
+"s": 8,
+"pr": 15,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"pasta",
+450.0
+],
+[
+"mozz",
+225.0
+],
+[
+"tsauce",
+680.0
+]
+],
+"ex": "só",
+"st": [
+"Főzd a tésztát 6 percig, hogy még kemény maradjon.",
+"Keverd el tepsiben a csípős paradicsomszósszal.",
+"Szórd meg annyi reszelt mozzarellával, hogy a tészta ne látszódjon.",
+"Süsd 175 °C-on 20 percig, vagy légkeveréssel 190 °C-on 15 percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "cheesy-pasta-bake",
+"n": "Sajtos-szalonnás sült tészta",
+"au": "techiedamien",
+"d": "2021-03-21",
+"s": 4,
+"pr": 15,
+"co": 60,
+"sl": "m",
+"i": [
+[
+"pasta",
+350.0
+],
+[
+"butter",
+50.0
+],
+[
+"flour",
+100.0
+],
+[
+"milk",
+200.0
+],
+[
+"ched",
+400.0
+],
+[
+"bacon",
+120.0,
+"opc"
+]
+],
+"ex": "só",
+"st": [
+"Reszeld le a sajtot, a szalonnát vágd kb. 2 centis kockákra, és tedd fel főni a tésztát.",
+"Olvaszd fel a vajat, és keverd pasztává a liszttel.",
+"Lassan add hozzá a tejet, és kis lángon keverd, amíg besűrűsödik.",
+"Olvaszd bele a sajt 80%-át.",
+"Keverd össze tepsiben a leszűrt tésztát, a szószt és a zsírjával együtt a sült szalonnát.",
+"Szórd meg a maradék sajttal, és süsd 200 °C-on kb. 30 percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "spaghetti-all-amatriciana",
+"n": "Spagetti all’amatriciana",
+"au": "Jebusthebus",
+"d": "2021-03-24",
+"s": 4,
+"pr": 5,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"spag",
+350.0
+],
+[
+"olive",
+40.0
+],
+[
+"bacon",
+100.0
+],
+[
+"parm",
+40.0
+],
+[
+"wine",
+60.0
+],
+[
+"tsauce",
+300.0
+]
+],
+"ex": "friss csili ízlés szerint, só, bors",
+"st": [
+"Reszeld le a sajtot, és vágd apróra a csilit.",
+"Vágd vékony csíkokra a szalonnát, és olajon, a csilivel süsd kb. 3 percig.",
+"Öntsd rá a bort, és nagyobb lángon forrald el az alkoholt. Tedd fel főni a tésztát.",
+"Közepes lángon add hozzá a paradicsompasszátát, sót és bőven borsot, és főzd kb. 15 percig.",
+"Keverd össze a leszűrt tésztával és a sajttal, és azonnal tálald."
+],
+"note": "Az eredeti guancialét és pecorinót ajánl, a szalonnát és a parmezánt is elfogadja.",
+"t": []
+},
+{
+"id": "spaghetti-alla-puttanesca",
+"n": "Spagetti alla puttanesca",
+"au": "postbellum",
+"d": "2021-03-21",
+"s": 4,
+"pr": 18,
+"co": 17,
+"sl": "m",
+"i": [
+[
+"spag",
+320.0
+],
+[
+"garlic",
+10.0
+],
+[
+"tomato",
+800.0
+],
+[
+"olive",
+20.0
+],
+[
+"olivb",
+100.0
+],
+[
+"ancho",
+25.0
+]
+],
+"ex": "10 g kapribogyó, csokor petrezselyem, 2 csili, só",
+"st": [
+"Mosd le és vágd fel a kapribogyót, magozd ki és zúzd össze az olajbogyót, és tedd fel főni a tésztát.",
+"Nagy serpenyőben hevítsd az olajat a fokhagymával és a csilivel.",
+"Add hozzá a szardellát és a kapribogyót, és közepes lángon, kevergetve süsd 5 percig, amíg a szardella szétolvad.",
+"Jöhet a paradicsom, és főzd még 10 percig. Vedd ki a fokhagymát.",
+"Keverd bele az olajbogyót és a petrezselymet, majd a leszűrt tésztát, és forgasd össze."
+],
+"note": "Az eredeti hámozott paradicsomkonzervet kér, friss paradicsommal áraztam.",
+"t": []
+},
+{
+"id": "pasta-arrabbiata",
+"n": "Csípős penne all’arrabbiata",
+"au": "klisurovi4",
+"d": "2022-06-21",
+"s": 5,
+"pr": 5,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"pasta",
+500.0
+],
+[
+"tomato",
+800.0
+],
+[
+"olive",
+40.0
+],
+[
+"garlic",
+20.0
+],
+[
+"parm",
+30.0,
+"opc"
+]
+],
+"ex": "csilipehely, petrezselyem, só, bors",
+"st": [
+"Tedd fel melegedni a tészta vizét.",
+"Kis lángon hevítsd az olívaolajat, és rövid ideig pirítsd benne a zúzott fokhagymát és a csilit.",
+"Add hozzá a zúzott paradicsomot, sót, borsot, és közepes lángon főzd 10–15 percig, amíg besűrűsödik.",
+"A tésztát főzd kicsit keményebbre, és a végén keverd a petrezselymet a szószhoz.",
+"Forgasd össze a tésztát a szósszal, ha kell, egy kevés főzővízzel, és szórd meg sajttal."
+],
+"note": "Az eredeti nem ír adagszámot, 5 adaggal számoltam.",
+"t": []
+},
+{
+"id": "dominican-spaghetti",
+"n": "Dominikai spagetti",
+"au": "carl-zimmerman",
+"d": "2021-03-17",
+"s": 4,
+"pr": 10,
+"co": 25,
+"sl": "m",
+"i": [
+[
+"spag",
+450.0
+],
+[
+"onion",
+110.0
+],
+[
+"pepper",
+110.0
+],
+[
+"garlic",
+10.0
+],
+[
+"butter",
+14.0
+],
+[
+"sugar",
+4.0
+],
+[
+"tpaste",
+16.0
+],
+[
+"tsauce",
+240.0
+],
+[
+"evap",
+60.0
+],
+[
+"olivb",
+20.0
+]
+],
+"ex": "1 leveskocka, 1 ek. sazón fűszerkeverék, bors",
+"st": [
+"Főzd ki a spagettit, és tegyél félre 2,4 dl főzővizet.",
+"Serpenyőben párold puhára a hagymát, a paprikát és a fokhagymát, és keverd bele a fűszereket.",
+"Add hozzá a sűrített paradicsomot, a paradicsomszószt és a főzővizet, és főzd 5 percig.",
+"Keverd bele a sűrített tejet, a vajat, a cukrot és az olajbogyót.",
+"Forgasd bele a spagettit."
+],
+"note": "",
+"t": []
+},
+{
+"id": "pasta-alla-norma",
+"n": "Padlizsános pasta alla norma",
+"au": "james-kent",
+"d": "2021-03-22",
+"s": 4,
+"pr": 15,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"spag",
+300.0
+],
+[
+"olive",
+92.0
+],
+[
+"garlic",
+25.0
+],
+[
+"tomato",
+800.0
+],
+[
+"sugar",
+4.0
+],
+[
+"auber",
+900.0
+]
+],
+"ex": "1 csili, 1 tk. oregánó, friss bazsalikom, só, bors",
+"st": [
+"Melegítsd a sütőt légkeveréssel 220 °C-ra. A padlizsánt csíkokban hámozd meg, és vágd 1 centis szeletekre.",
+"Forgasd össze az olívaolaj nagyjával, sóval és borssal, és süsd tepsiben 30–35 percig, sötétbarnára.",
+"Két kanál olajon pirítsd egy percig a fokhagymát és a csilit, add hozzá a paradicsomot, az oregánót és a cukrot, és főzd sűrűre.",
+"Főzd ki a tésztát, és tegyél félre egy kevés főzővizet.",
+"Keverd a padlizsánt a szószhoz, majd a tésztát is, és bazsalikommal tálald."
+],
+"note": "Az eredeti paradicsomkonzervet kér, friss paradicsommal áraztam.",
+"t": []
+},
+{
+"id": "mushroom-stragonov",
+"n": "Gombás sztroganov tésztával",
+"au": "aayla-semyonova",
+"d": "2021-05-13",
+"s": 2,
+"pr": 10,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"spag",
+227.0
+],
+[
+"garlic",
+10.0
+],
+[
+"onion",
+80.0
+],
+[
+"butter",
+28.0
+],
+[
+"flour",
+8.0
+],
+[
+"scream",
+60.0
+],
+[
+"fmush",
+340.0
+],
+[
+"must",
+5.0
+]
+],
+"ex": "2,4 dl zöldségalaplé, 1 tk. füstölt paprika, petrezselyem, só, bors",
+"st": [
+"Főzd ki a tésztát.",
+"Keverd össze a lisztet, a mustárt, a füstölt paprikát, sót és borsot, és keverd csomómentesre az alaplével.",
+"Vajon párold puhára a hagymát, add hozzá a gombát, és süsd kb. 7 percig, amíg a leve elpárolog. Jöhet a fokhagyma 30 másodpercre.",
+"Öntsd rá az alaplevet, és főzd kb. 2 percig, amíg besűrűsödik.",
+"Keverd bele a tejfölt, majd a leszűrt tésztát, és azonnal tálald."
+],
+"note": "Crème fraîche helyett tejföllel áraztam.",
+"t": []
+},
+{
+"id": "ukrainian-vareniki",
+"n": "Ukrán krumplis-gombás derelye (varenyiki)",
+"au": "vlad",
+"d": "2021-04-06",
+"s": 5,
+"pr": 60,
+"co": 45,
+"sl": "m",
+"i": [
+[
+"potato",
+510.0
+],
+[
+"flour",
+375.0
+],
+[
+"scream",
+60.0
+],
+[
+"butter",
+57.0
+],
+[
+"onion",
+220.0
+],
+[
+"fmush",
+250.0
+]
+],
+"ex": "fél tk. szódabikarbóna, 1,2 dl víz, só, bors",
+"st": [
+"Főzd puhára a burgonyát sós vízben, törd össze, és fűszerezd.",
+"Keverd a lisztet 1 tk. sóval és a vízzel, majd a szódabikarbónás tejföllel. Gyúrd simára, és tedd hűtőbe 10–15 percre.",
+"Vajon pirítsd barnára a hagymát, add hozzá a gombát, süsd még kb. 5 percig, és keverd a burgonyához.",
+"Sodord a tésztát rudakká, vágd kis darabokra, és lapítsd körökké. Tegyél mindegyikre egy teáskanál tölteléket, és zárd félhold alakúra.",
+"Lobogó sós vízben főzd, amíg feljönnek a felszínre, kb. 3 percig, aztán még 2–3 percig."
+],
+"note": "Az eredeti 45 darabot ír, 9 darabot vettem egy adagnak.",
+"t": []
+},
+{
+"id": "lenten-lentil-curry",
+"n": "Böjti lencsecurry",
+"au": "sinan-kurtulmuş",
+"d": "2021-04-06",
+"s": 2,
+"pr": 5,
+"co": 35,
+"sl": "m",
+"i": [
+[
+"lentil",
+200.0
+],
+[
+"spag",
+50.0
+]
+],
+"ex": "1 tk. currypor, pirospaprika, fahéj, szömörce, só, bors",
+"st": [
+"Mosd meg a lencsét, és 1 liter vízben főzd 15–20 percig, majd szűrd le.",
+"Add hozzá az apróra tört cérnametéltet és a fűszereket.",
+"Sózd meg 1,5–2 tk. sóval, borsozd, és önts rá fél liter forró vizet.",
+"Főzd kis lángon kb. 10 percig."
+],
+"note": "Az eredeti cérnametéltet kér, spagettivel áraztam.",
+"t": []
+},
+{
+"id": "turkish-red-lentil-soup",
+"n": "Török vöröslencse-leves",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 6,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"rlentil",
+200.0
+],
+[
+"olive",
+68.0
+],
+[
+"onion",
+150.0
+],
+[
+"carrot",
+80.0
+],
+[
+"tpaste",
+21.0
+]
+],
+"ex": "1 ek. pirospaprika, csilipehely, 2 tk. római kömény, szárított menta, kakukkfű, 1 l zöldségalaplé, 1 l víz",
+"st": [
+"Tedd félre a pirospaprika és a csilipehely felét. Mosd át a lencsét többször.",
+"2 ek. olajon párold a hagymát 3 percig, majd a répával még 3 percig.",
+"Add hozzá a sűrített paradicsomot, a fűszereket, a lencsét, a vizet, az alaplevet és a sót, és forrald fel.",
+"Félig lefedve főzd 15–20 percig, amíg a lencse szétesik.",
+"A maradék olajat melegítsd meg a félretett paprikával és csilivel, amíg buborékolni kezd.",
+"Turmixold össze a levest, és tálaláskor csorgasd rá a paprikás olajat."
+],
+"note": "",
+"t": []
+},
+{
+"id": "lebanese-lentil-soup",
+"n": "Libanoni lencseleves citrommal",
+"au": "skipper-davies",
+"d": "2021-03-30",
+"s": 8,
+"pr": 10,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"rlentil",
+575.0
+],
+[
+"onion",
+150.0
+],
+[
+"potato",
+250.0
+],
+[
+"lemon",
+120.0
+],
+[
+"oil",
+14.0
+],
+[
+"zucc",
+200.0
+],
+[
+"chard",
+150.0
+],
+[
+"cori",
+30.0
+]
+],
+"ex": "3 l víz, 1 tk. római kömény, só, bors",
+"st": [
+"Tedd fel főni a lencsét a vízben, közepes lángon.",
+"Serpenyőben párold a hagymát kb. 5 percig, add hozzá a mángoldot, és süsd 2–3 percig, amíg összeesik.",
+"Kb. 8 perc főzés után add a lencséhez a hagymás mángoldot, a kockázott burgonyát és a cukkinit. Sózd, borsozd.",
+"Fedő alatt főzd kb. 12 percig, amíg minden megpuhul.",
+"Keverd bele a koriandert, és főzd még 5 percig. A végén jöhet a citromlé és a kömény."
+],
+"note": "",
+"t": []
+},
+{
+"id": "potato-leek-soup",
+"n": "Krémes póréhagyma-krumplileves",
+"au": "cactar",
+"d": "2021-03-18",
+"s": 2,
+"pr": 15,
+"co": 80,
+"sl": "m",
+"i": [
+[
+"butter",
+42.0
+],
+[
+"potato",
+310.0
+],
+[
+"hcream",
+180.0
+],
+[
+"leek",
+400.0
+]
+],
+"ex": "1 l alaplé, babérlevél, fehérbors, szerecsendió, kapor",
+"st": [
+"Vágd fel a póréhagyma fehér és világoszöld részét.",
+"Olvaszd fel a vajat, és kevergetve párold meg rajta a póréhagymát és a burgonyát.",
+"Add hozzá az alaplevet, a babérlevelet és a fűszereket, és főzd, amíg a burgonya megpuhul.",
+"Vedd ki a babérlevelet, és turmixold össze a levest.",
+"Keverd bele a tejszínt, és sózd meg."
+],
+"note": "",
+"t": []
+},
+{
+"id": "roesti",
+"n": "Svájci rösti borsóval és tojással",
+"au": "elias-pahls",
+"d": "2021-03-12",
+"s": 4,
+"pr": 20,
+"co": 20,
+"sl": "m",
+"i": [
+[
+"potato",
+800.0
+],
+[
+"carrot",
+160.0
+],
+[
+"peas",
+500.0
+],
+[
+"egg",
+4.0
+],
+[
+"onion",
+220.0
+],
+[
+"butter",
+40.0
+]
+],
+"ex": "só, bors",
+"st": [
+"Reszeld nagy lyukon a nyers vagy főtt burgonyát, és keverd össze az egyik felkockázott hagymával. Fűszerezd.",
+"Nagy serpenyőben, vajon, erős lángon kevergesd pár percig, majd közepesen erős lángon formázd 1–1,5 cm vastag korongra.",
+"Tegyél vajdarabokat a szélére, és süsd 5–10 percig, amíg kérge lesz.",
+"Közben párold meg a másik hagymát, a répát és a borsót egy kevés vízben, fedő alatt.",
+"Tányér segítségével fordítsd meg a röstit, és süsd ropogósra.",
+"Süsd meg a tojásokat, tedd a tetejére, és tálald a zöldséggel."
+],
+"note": "",
+"t": []
+},
+{
+"id": "cheesy-potatoe-bake",
+"n": "Sajtos rakott burgonya",
+"au": "Kyle Johnson, Sabina Mortensen",
+"d": "2021-03-21",
+"s": 4,
+"pr": 30,
+"co": 45,
+"sl": "m",
+"i": [
+[
+"butter",
+30.0
+],
+[
+"ched",
+250.0
+],
+[
+"milk",
+275.0
+],
+[
+"flour",
+16.0
+],
+[
+"potato",
+600.0
+]
+],
+"ex": "szalonna ízlés szerint, só, bors",
+"st": [
+"Melegítsd a sütőt 180 °C-ra, és vajazz ki egy mély tűzálló tálat. Szeleteld vékonyra a burgonyát, és reszeld le a sajtot.",
+"Olvaszd fel a vajat, keverd bele a lisztet, és 2 perc múlva vedd le a tűzről.",
+"Lassan keverd hozzá a tejet, majd a sajt háromnegyedét, és fűszerezd.",
+"Rétegezd a burgonyát, a sajtszószt és a szalonnát, amíg elfogy.",
+"Szórd meg a maradék sajttal, és süsd 45 percig. Ha nagyon barnul, takard le fóliával."
+],
+"note": "",
+"t": []
+},
+{
+"id": "colcannon-bake",
+"n": "Káposztás-krumplis ír felfújt (colcannon)",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 6,
+"pr": 20,
+"co": 70,
+"sl": "m",
+"i": [
+[
+"potato",
+450.0
+],
+[
+"butter",
+100.0
+],
+[
+"scream",
+120.0
+],
+[
+"egg",
+1.0
+],
+[
+"milk",
+15.0
+],
+[
+"cabb",
+270.0
+],
+[
+"onion",
+80.0
+],
+[
+"ched",
+57.0
+],
+[
+"leek",
+180.0
+]
+],
+"ex": "2 leveskocka, só",
+"st": [
+"Főzd puhára a burgonyát sós vízben, kb. 20 percig, szűrd le, és törd össze a vaj nagyjával, a tejföllel, a tojással és a tejjel.",
+"Melegítsd a sütőt 175 °C-ra, és kenj ki egy tűzálló tálat.",
+"A maradék vajon párold a káposztát, a pórét és a hagymát kb. 10 percig, és morzsold bele a leveskockát.",
+"Keverd össze a burgonyával, és tedd a tálba.",
+"Süsd 40 percig, szórd meg a sajttal, és süsd még 10 percig."
+],
+"note": "",
+"t": []
+},
+{
+"id": "spinach-rice-casserole",
+"n": "Spenótos-sajtos rizsfelfújt",
+"au": "joel-maxuel",
+"d": "2022-08-04",
+"s": 6,
+"pr": 10,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"rice",
+280.0
+],
+[
+"onion",
+150.0
+],
+[
+"garlic",
+10.0
+],
+[
+"butter",
+42.0
+],
+[
+"egg",
+4.0
+],
+[
+"milk",
+240.0
+],
+[
+"ched",
+170.0
+],
+[
+"spin",
+900.0
+],
+[
+"soy",
+32.0
+],
+[
+"sunf",
+35.0
+]
+],
+"ex": "petrezselyem, szerecsendió, cayenne-bors, pirospaprika, só",
+"st": [
+"Főzd meg előre a rizst.",
+"Vajon, sóval párold puhára a hagymát és a fokhagymát, add hozzá a spenótot, és süsd 2 percig.",
+"Keverd össze a többi hozzávalóval, a napraforgómagot és a pirospaprikát hagyd ki.",
+"Simítsd kivajazott tálba, és szórd meg a maggal és a paprikával.",
+"Lefedve süsd 175 °C-on 35 percig."
+],
+"note": "Az eredeti 4 csésze főtt barna rizst kér, 280 g száraz sima rizzsel számoltam.",
+"t": []
+},
+{
+"id": "winter-risotto",
+"n": "Téli rizottó sült paradicsommal",
+"au": "joel-maxuel",
+"d": "2022-08-09",
+"s": 4,
+"pr": 15,
+"co": 40,
+"sl": "m",
+"i": [
+[
+"rice",
+150.0
+],
+[
+"garlic",
+10.0
+],
+[
+"tomato",
+227.0
+],
+[
+"butter",
+42.0
+],
+[
+"spin",
+30.0
+],
+[
+"parm",
+25.0
+],
+[
+"nuts",
+30.0
+],
+[
+"leek",
+45.0
+],
+[
+"fmush",
+70.0
+]
+],
+"ex": "1,1 l zöldségalaplé, 1 ek. fehérborecet, só, bors",
+"st": [
+"Melegítsd fel az alaplevet, aprítsd fel a fokhagymát és a spenótot, és szeleteld fel a gombát.",
+"Vajon párold 2–3 percig a pórét és a gombát. Add hozzá a rizst, a fokhagymát és az ecetet, és kevergesd 1–2 percig.",
+"Bögrénként add hozzá az alaplevet, mindig várd meg, amíg felszívja, kb. 28–30 percig.",
+"Közben süsd a paradicsomot olajjal, sóval, borssal a sütőben 10–11 percig.",
+"Keverd a rizottóhoz a parmezánt és a spenótot, majd a paradicsomot. Dióval tálald."
+],
+"note": "Az eredeti arborio rizst kér, sima rizzsel áraztam.",
+"t": []
+},
+{
+"id": "greek-salad",
+"n": "Görög saláta",
+"au": "joel-maxuel",
+"d": "2022-08-04",
+"s": 5,
+"pr": 15,
+"co": 0,
+"sl": "m",
+"i": [
+[
+"tomato",
+500.0
+],
+[
+"cucu",
+350.0
+],
+[
+"pepper",
+120.0
+],
+[
+"onion",
+80.0
+],
+[
+"feta",
+90.0
+],
+[
+"olive",
+81.0
+],
+[
+"garlic",
+3.0
+],
+[
+"lemon",
+60.0
+],
+[
+"olivb",
+90.0
+]
+],
+"ex": "2 csésze fejes saláta, 1 tk. vörösborecet, oregánó, kapor, petrezselyem, só, bors",
+"st": [
+"Tedd egy tálba a salátát, a paradicsomot, az uborkát, a hagymát, a paprikát és az olajbogyót.",
+"Keverd össze az olajat, az ecetet, a citromlevet, a fokhagymát és a fűszereket.",
+"Csorgasd a salátára.",
+"Morzsold a tetejére a sajtot, és tálald."
+],
+"note": "",
+"t": []
+},
+{
+"id": "fish-curry",
+"n": "Halcurry kókusztejjel",
+"au": "thijs-wester",
+"d": "2021-03-15",
+"s": 5,
+"pr": 15,
+"co": 30,
+"sl": "m",
+"i": [
+[
+"oil",
+41.0
+],
+[
+"onion",
+220.0
+],
+[
+"garlic",
+10.0
+],
+[
+"pepper",
+120.0
+],
+[
+"tomato",
+480.0
+],
+[
+"cod",
+400.0
+],
+[
+"rice",
+350.0
+],
+[
+"gbean",
+250.0
+],
+[
+"coco",
+200.0
+]
+],
+"ex": "4 cm gyömbér, currypor, 2 dl halalaplé, só",
+"st": [
+"Főzd a zöldbabot 10 percig. Vágd fel a hagymát, a paradicsomot, a fokhagymát és a halat.",
+"Wokban, olajon párold meg a hagymát és a fokhagymát.",
+"Add hozzá a babot, a paradicsomot, az alaplevet és a fűszereket, és főzd 6 percig.",
+"Jöhet a kókusztej, a hal és az egészben hagyott paprika, és főzd még 6 percig, amíg a hal átfő. Rizzsel tálald."
 ],
 "note": "",
 "t": []
