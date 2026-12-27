@@ -50,7 +50,7 @@ function portion(d){
   const put=(id,x)=>{const n=N[id];n.m.forEach((q,j)=>v[j]+=q*x);c+=n.c*x;u+=n.u*x}, wth=(id,x)=>v.map((q,j)=>q+N[id].m[j]*x);
   for(const s in SL){const r=R[d[s]];if(!r)continue;const x=Math.min(2,Math.max(.5,Math.round(SHARE[s]/100*M.k/N[r.id].m[0]*4)/4));mains.push({s,r,x,x0:x});put(r.id,x)}
   const extras=()=>{for(let i=Object.values(cnt).reduce((a,b)=>a+b,0);i<6;i++){let best=null,bv=.22;for(const e of G.ext){if(!ok(e)||e.id==='s-whey'&&!S.set.whey||(cnt[e.id]||0)>=(/szendv|sonkas/.test(e.id)?1:2)||cnt['s-turo']&&e.id==='s-turobanan'||cnt['s-turobanan']&&e.id==='s-turo')continue;
-      let q=(miss(M,v)-miss(M,wth(e.id,1)))/(N[e.id].c+EASE);if(cnt[e.id])q*=.7;q*=.6+.8*(H(d.date+e.id)%100)/100;if(q>bv){bv=q;best=e}}
+      let q=(miss(M,v)-miss(M,wth(e.id,1)))/(N[e.id].c+EASE);if(cnt[e.id])q*=.7;q*=.75+.5*(H((d.l||'')+e.id)%100)/100;if(q>bv){bv=q;best=e}}
     if(!best)break;cnt[best.id]=(cnt[best.id]||0)+1;put(best.id,1)}};
   const tune=()=>{for(let i=0;i<8;i++){let b=null,bv=8;for(const m of mains)for(const z of[-.25,.25]){const x=m.x+z;if(x<.5||x>2||Math.abs(x-m.x0)>.75)continue;const g=(miss(M,v)-miss(M,wth(m.r.id,z)))*CARE-N[m.r.id].c*z-(Math.abs(x-m.x0)-Math.abs(m.x-m.x0))*160;if(g>bv){bv=g;b=[m,z]}}if(!b)break;b[0].x+=b[1];put(b[0].r.id,b[1])}};
   tune();extras();tune();extras();
@@ -60,7 +60,8 @@ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const pool=s=>G.rec.filter(r=>ok(r)&&r.sl.includes(s==='b'?'b':'m')&&(!S.set.maxT||r.pr+r.co<=S.set.maxT)&&(s!=='b'||r.pr+r.co<=75));
 function score(days,noise){
   let v=0;const seen={};
-  days.forEach((d,i)=>{const o=portions(d);v+=o.c+o.u+o.e*CARE;
+  v+=weekCost(sumNeed(days),PAN)/S.set.ppl;
+  days.forEach((d,i)=>{const o=portions(d);v+=o.e*CARE;
     for(const s in SL)if(d[s]){v+=noise[d[s]]||0;const key=(s==='b'?'b':'')+d[s];(seen[key]??=new Set).add(s+Math.floor(i/S.set.cook))}});
   for(const k in seen)v+=(seen[k].size-1)*(k[0]==='b'?900:2200);
   return v
@@ -70,7 +71,9 @@ const DAYS=['Vasárnap','Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szom
 const flip=(t,k)=>{const g=(t==='gym'||t==='both')!==(k==='gym'),u=(t==='run'||t==='both')!==(k==='run');return g&&u?'both':g?'gym':u?'run':'rest'};
 const sw=(t,at,d)=>[['gym','Edzés'],['run','Futás']].map(([k,v])=>`<button ${at}="${d}${k}" aria-pressed="${t===k||t==='both'}" aria-label="${v}">${v}</button>`).join('');
 const weekUI=()=>`<div class="wk">${[1,2,3,4,5,6,0].map(i=>`<div class="row chips"><b>${DAYS[i]}</b><span class="mut">${S.set.week[i]==='rest'?'Pihenő':''}</span>${sw(S.set.week[i],'data-wd',i+'-')}</div>`).join('')}</div>`;
+let PAN={};
 function make(){
+  PAN=S.plan?leftover(S.plan):{};
   const pl={b:pool('b'),l:pool('l')};pl.d=pl.l;
   if(!pl.b.length||!pl.l.length){toast('Túl sok mindent hagysz ki, nem maradt elég recept. Lazíts a beállításokon.');return}
   const rand=rng(Date.now()),noise={};const hist=(S.hist||[]).slice(-3);G.rec.forEach(r=>noise[r.id]=rand()*1000+hist.filter(h=>h.includes(r.id)).length*800);
@@ -83,60 +86,84 @@ function make(){
     for(let t=0;t<260;t++){const s='bld'[Math.floor(rand()*3)],b=Math.floor(rand()*nb),old=days[b*c][s];set(s,b,pick(pl[s]));const n=score(days,noise);if(n<v)v=n;else set(s,b,old)}
     if(v<bv){bv=v;best=days}
   }
-  prev=S.plan;S.plan={days:best};S.hist=[...hist,[...new Set(best.flatMap(d=>[d.b,d.l,d.d]))]].slice(-3);S.chk={};S.shop='';sel=0;save();draw();
+  prev=S.plan;S.plan={days:best,pan:PAN};S.hist=[...hist,[...new Set(best.flatMap(d=>[d.b,d.l,d.d]))]].slice(-3);S.chk={};S.shop='';sel=0;save();draw();
   toast('Kész az új heti menü.',prev&&['Visszavonás',()=>{S.plan=prev;save();draw()}])
 }
 /* basket */
-function need(){const n={},ex=new Set;for(const d of S.plan.days)for(const m of portions(d).list){const q=m.x*S.set.ppl/(m.r.s||1);for(const[k,g]of m.r.i)n[k]=(n[k]||0)+g*q;(m.r.ex||'').split(/,\s(?![^(]*\))/).forEach(e=>e&&ex.add(e.replace(/\s*\(elhagyható\)/,'').replace(/^(fél csésze|hüvelykujjnyi|[\d–,]+ ?(ek\.|tk\.|g|dl|l|szál)?) ?/,'')))}return{n,ex:[...ex].filter(e=>!/víz$/.test(e)).sort((a,b)=>a.localeCompare(b,'hu'))}}
+const sumNeed=days=>{const n={};for(const d of days)for(const m of portions(d).list){const q=m.x*S.set.ppl/(m.r.s||1);for(const[k,g]of m.r.i)n[k]=(n[k]||0)+g*q}return n};
+/* what has to be bought once home stock and last week's leftovers are used up */
+const toBuy=(k,n,pan)=>S.have[k]?0:Math.max(0,n[k]-(pan?.[k]||0));
+const est=(k,g)=>{const e=G.ing[k].e;if(!e||g<=0)return null;const n=Math.max(1,Math.ceil(g/e[0]-.05));return{n,c:n*e[1],q:n*e[0]}};
+/* cheapest single-shop total in full packs, plus rough prices where there is no official one */
+function weekCost(n,pan){const t=SH.map(()=>0),on=SH.map(s=>S.set.shops.includes(s));let x=0;
+  for(const k in n){const g=toBuy(k,n,pan);if(g<=.5&&k!=='egg'||g<=0)continue;if(!P[k]){x+=est(k,g)?.c||0;continue}
+    const c=SH.map(s=>buy(k,g,[s])?.c??Infinity),m=Math.min(...c);c.forEach((v,i)=>t[i]+=v===Infinity?m:v)}
+  return x+Math.min(...t.filter((_,i)=>on[i]))}
+function leftover(pl){if(!pl.bought)return pl.pan||{};const n=sumNeed(pl.days),cur=now(pl),o={};
+  for(const k of new Set([...Object.keys(n),...Object.keys(pl.pan||{})])){if(!G.ing[k]?.keep||S.have[k])continue;const b=cur.L.find(x=>x.k===k),q=(pl.pan?.[k]||0)+(b?b.q:P[k]?0:est(k,toBuy(k,n,pl.pan))?.q||0)-(n[k]||0);if(q>(k==='egg'?.5:15))o[k]=Math.round(q)}
+  return o}
+/* the basket the person sees: the chosen shop, or the cheapest one */
+function shops(pl){const n=sumNeed(pl.days),al=S.set.shops.map(s=>({s,...basket(n,s,pl.pan)})).sort((a,b)=>a.sum-b.sum),mix={s:'mix',...basket(n,'mix',pl.pan)};return{n,al,mix,cur:S.shop==='mix'?mix:al.find(a=>a.s===S.shop)||al[0]}}
+const now=pl=>shops(pl).cur;
+/* share of the real basket that falls on one unit of each ingredient */
+const share=pl=>{const{n,cur}=shops(pl),u={};for(const x of cur.L)u[x.k]=x.c/n[x.k];return u};
+const costOf=(m,u)=>m.r.i.reduce((a,[k,g])=>a+(k==='whey'?g/30*(S.set.wheyFt||0):g*(u[k]||0)),0)*m.x/(m.r.s||1);
+function need(){const n=sumNeed(S.plan.days),ex=new Set;for(const d of S.plan.days)for(const m of portions(d).list){(m.r.ex||'').split(/,\s(?![^(]*\))/).forEach(e=>e&&ex.add(e.replace(/\s*\(elhagyható\)/,'').replace(/^(fél csésze|hüvelykujjnyi|[\d–,]+ ?(ek\.|tk\.|g|dl|l|szál)?) ?/,'')))}return{n,ex:[...ex].filter(e=>!/víz$/.test(e)).sort((a,b)=>a.localeCompare(b,'hu'))}}
 function buy(k,g,shops){let b=null;for(const s of shops)for(const x of P[k]?.[s]||[]){let n,c,q;if(x[4]){q=Math.ceil(g/100-.01)*100;c=x[1]*q/x[0];n=0}else{n=Math.max(1,Math.ceil(g/x[0]-.03));c=n*x[1];q=n*x[0]}if(!b||c<b.c)b={c,n,q,s,x}}return b}
-function basket(n,shop){let sum=0,miss=0;const L=[];for(const k in n){if(!P[k]||S.have[k])continue;let b=buy(k,n[k],shop==='mix'?S.set.shops:[shop]);let m=0;if(!b){b=buy(k,n[k],SH);m=1;miss++}sum+=b.c;L.push({k,g:n[k],m,...b})}return{sum,miss,L}}
+function basket(n,shop,pan){let sum=0,miss=0;const L=[];for(const k in n){const g=toBuy(k,n,pan);if(!P[k]||g<=(k==='egg'?0:.5))continue;let b=buy(k,g,shop==='mix'?S.set.shops:[shop]);let m=0;if(!b){b=buy(k,g,SH);m=1;miss++}sum+=b.c;L.push({k,g,m,...b})}return{sum,miss,L}}
 const qty=(k,g)=>k==='egg'?`${Math.ceil(g-.05)} db`:G.ing[k].pc?`${Math.round(g)} g (kb. ${Math.max(.5,Math.round(g/G.ing[k].pc*2)/2).toLocaleString('hu')} db)`:g>=1000?`${(g/1000).toLocaleString('hu',{maximumFractionDigits:2})} kg`:`${Math.round(g)} g`;
 
 /* views */
 const V={}, mm=(m,x=1)=>`${Math.round(m[0]*x)} kcal, F ${Math.round(m[1]*x)}, SZ ${Math.round(m[2]*x)}, ZS ${Math.round(m[3]*x)} g`;
 function head(){
   const h=$('head');if(tab!=='terv'&&S.plan){h.innerHTML='<h1>Csórizom konyha</h1>';return}if(!S.plan){h.innerHTML='<h1>Csórizom konyha</h1><p>Olcsó heti menü edzéshez, a mai bolti árakból</p>';return}
-  const d=S.plan.days[sel],o=portions(d);
-  h.innerHTML=`<div class="row sp"><h1>${d.date===today()?'Ma':D(d.date).toLocaleDateString('hu-HU',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}, ${hd(d.date)}</h1><span class="tag">${ft(o.c)}</span></div>
+  const d=S.plan.days[sel],o=portions(d),u=share(S.plan);
+  h.innerHTML=`<div class="row sp"><h1>${d.date===today()?'Ma':D(d.date).toLocaleDateString('hu-HU',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}, ${hd(d.date)}</h1><span class="tag">${ft(o.list.reduce((a,m)=>a+costOf(m,u),0))}</span></div>
   <div class="two">${[['p','fehérje',o.p,o.M.p,1],['k','kcal',o.k,o.T,1],['c','szénhidrát',o.cb,o.M.c],['f','zsír',o.f,o.M.f]].map(([k,t,v,g,big])=>`<div>${big?`<span class="big">${Math.round(v).toLocaleString('hu')}${k==='k'?'':' g'}</span><div>${t}, cél ${g.toLocaleString('hu')}${k==='k'?'':' g'}</div>`:`<div style="white-space:nowrap">${t} <b>${Math.round(v)}</b>/${g} g</div>`}<div class="bar"><i style="width:${Math.min(100,v/Math.max(1,g)*100)}%"></i></div></div>`).join('')}</div>
   <div id="days">${S.plan.days.map((x,i)=>`<button data-day="${i}" aria-pressed="${i===sel}">${HU[D(x.date).getDay()]}<b>${D(x.date).getDate()}</b><small>${x.type==='both'?'Edzés, futás':TY[x.type][0]}</small></button>`).join('')}</div>`
 }
 V.terv=()=>{
   if(!S.plan){$('t-terv').innerHTML=`<h2>Készítsük el az első heted</h2><p style="margin:10px 0 16px">Napi ${mac('gym').k.toLocaleString('hu')} kcal és ${mac('gym').p} g fehérje a kiindulás edzésnapon, ${S.set.ppl} főre. A többit a Beállításokban írhatod át.</p><h3>Mikor edzel, mikor futsz?</h3><p class="mut">Amelyik napon egyiket sem jelölöd be, az pihenőnap.</p>${weekUI()}<div style="height:18px"></div><div class="row wr"><button class="go" data-a="make">Heti menü készítése</button><button data-tab="beall">Beállítások</button></div>`;return}
-  const d=S.plan.days[sel],o=portions(d),lg=L[d.date]?.eat||{},old=S.plan.days[6].date<today();
+  const d=S.plan.days[sel],o=portions(d),lg=L[d.date]?.eat||{},old=S.plan.days[6].date<today(),{n:wn,cur}=shops(S.plan),u=share(S.plan),xe=Object.keys(wn).reduce((a,k)=>a+(P[k]?0:est(k,toBuy(k,wn,S.plan.pan))?.c||0),0);
   $('t-terv').innerHTML=(old?'<p class="note">Ez a terv már lejárt. Készíts újat a mai árakkal.</p>':'')+
-  `<div class="row sp wr"><div class="chips" style="margin:0" role="group" aria-label="A nap típusa">${sw(d.type,'data-type','')}</div><span class="mut">${d.type==='rest'?'Pihenőnap':d.type==='both'?'Edzés és futás':TY[d.type][0]+'nap'}</span></div>`+
-  o.list.map(m=>{const n=N[m.r.id];return`<div class="it row"><input class="ck" type="checkbox" id="e-${m.s}" data-eat="${m.s}" ${lg[m.s]?'checked':''} aria-label="Megettem: ${E(m.r.n)}"><div style="flex:1"><div class="mut">${m.ext?'Kiegészítés':SL[m.s][0]+', '+m.x.toLocaleString('hu')+' adag'+(m.r.pr?', '+(m.r.pr+m.r.co)+' perc':'')}</div><h3>${m.ext?E(m.r.n)+(m.x>1?' ×'+m.x:''):`<button data-rec="${m.r.id}">${E(m.r.n)}</button>`}</h3><div class="mut">${mm(n.m,m.x)}</div></div>${m.ext?'':`<button class="lk" data-swap="${m.s}">Csere</button>`}<span class="tag">${ft(n.c*m.x)}${n.no.length?'+':''}</span></div>`}).join('')+
-  `<p class="note"><b>Heti átlag naponta:</b> ${mm(S.plan.days.map(portions).reduce((a,q)=>[a[0]+q.k/7,a[1]+q.p/7,a[2]+q.cb/7,a[3]+q.f/7],[0,0,0,0]))}</p><p class="mut" style="margin:12px 0 18px">F: fehérje, SZ: szénhidrát, ZS: zsír. Pipáld ki, amit megettél, és bekerül a naplóba. Az ár egy főre, a felhasznált mennyiségre szól, a bolti végösszeg a Listában van. A + azt jelzi, hogy van benne ár nélküli hozzávaló is.</p><button class="go" data-a="make">Új heti menü</button>`
+  `<button class="week" data-tab="lista"><span><b>${ft(cur.sum)}</b><br>a teljes heti bevásárlás${cur.s==='mix'?', több boltból':', '+cur.s}${xe?`<br><span class="mut">és kb. ${ft(xe)} olyan tétel, aminek nincs hivatalos ára</span>`:''}</span><span>Lista</span></button><div class="row sp wr"><div class="chips" style="margin:0" role="group" aria-label="A nap típusa">${sw(d.type,'data-type','')}</div><span class="mut">${d.type==='rest'?'Pihenőnap':d.type==='both'?'Edzés és futás':TY[d.type][0]+'nap'}</span></div>`+
+  o.list.map(m=>{const n=N[m.r.id];return`<div class="it row"><input class="ck" type="checkbox" id="e-${m.s}" data-eat="${m.s}" ${lg[m.s]?'checked':''} aria-label="Megettem: ${E(m.r.n)}"><div style="flex:1"><div class="mut">${m.ext?'Kiegészítés':SL[m.s][0]+', '+m.x.toLocaleString('hu')+' adag'+(m.r.pr?', '+(m.r.pr+m.r.co)+' perc':'')}</div><h3>${m.ext?E(m.r.n)+(m.x>1?' ×'+m.x:''):`<button data-rec="${m.r.id}">${E(m.r.n)}</button>`}</h3><div class="mut">${mm(n.m,m.x)}</div></div>${m.ext?'':`<button class="lk" data-swap="${m.s}">Csere</button>`}<span class="tag">${ft(costOf(m,u))}${n.no.length?'+':''}</span></div>`}).join('')+
+  `<p class="note"><b>Heti átlag naponta:</b> ${mm(S.plan.days.map(portions).reduce((a,q)=>[a[0]+q.k/7,a[1]+q.p/7,a[2]+q.cb/7,a[3]+q.f/7],[0,0,0,0]))}</p><p class="mut" style="margin:12px 0 18px">F: fehérje, SZ: szénhidrát, ZS: zsír. Pipáld ki, amit megettél, és bekerül a naplóba. Az árak egész csomagokkal számolnak: egy bontott csomag teljes ára azokra az ételekre oszlik el, amelyekhez a héten kell. A hét napjai így kiadják a bolti végösszeget. A + azt jelzi, hogy olyan hozzávaló is van benne, aminek nincs hivatalos ára.</p><button class="go" data-a="make">Új heti menü</button>`
 };
 V.lista=()=>{
   if(!S.plan){$('t-lista').innerHTML='<h2>Bevásárlólista</h2><p style="margin:10px 0 16px">Előbb készíts heti menüt, abból áll össze a lista.</p><button class="go" data-a="make">Heti menü készítése</button>';return}
-  const{n,ex}=need(),al=S.set.shops.map(s=>({s,...basket(n,s)})).sort((a,b)=>a.sum-b.sum),mix=basket(n,'mix');
-  const sh=S.shop==='mix'||S.set.shops.includes(S.shop)?S.shop:al[0].s,cur=sh==='mix'?mix:al.find(a=>a.s===sh),mx=al.at(-1).sum,no=Object.keys(n).filter(k=>!P[k]&&!S.have[k]),hv=Object.keys(n).filter(k=>S.have[k]);
+  const pan=S.plan.pan||{},{ex}=need(),{n,al,mix,cur}=shops(S.plan),sh=cur.s,mx=al.at(-1).sum,no=Object.keys(n).filter(k=>!P[k]&&toBuy(k,n,pan)>0),xe=no.reduce((a,k)=>a+(est(k,toBuy(k,n,pan))?.c||0),0),us=Object.keys(n).filter(k=>pan[k]>0&&!S.have[k]);
   const bd=S.set.budget,by={};cur.L.forEach(x=>(by[x.s]??=[]).push(x));
   $('t-lista').innerHTML=`<div class="row sp"><h2>Heti bevásárlás</h2><span class="tag" style="font-size:28px">${ft(cur.sum)}</span></div>
   ${bd?`<p style="margin-top:8px">${cur.sum>bd?`${ft(cur.sum-bd)} a kereted fölött.`:`${ft(bd-cur.sum)} marad a keretedből.`}</p>`:''}
   <div style="margin-top:14px">${[...al.map(a=>[a.s,a.s,a]),['mix','Több bolt',mix]].map(([k,t,a])=>`<button class="shop" data-shop="${k}" aria-pressed="${k===sh}"><span>${t}</span><i style="width:${a.sum/mx*100}%"></i><span>${ft(a.sum)}${a.miss?`<br><small class="mut">${a.miss} tétel nincs</small>`:''}</span></button>`).join('')}</div>
   <p class="mut" style="margin-top:8px">Egész csomagokkal számolva, ${hd(PD).replace('.','')}-i árakon. A hiányzó tételeknél a legolcsóbb másik bolt ára szerepel.</p>
-  ${Object.entries(by).map(([s,a])=>`<h3 style="margin-top:22px">${s}</h3>`+a.sort((x,y)=>G.ing[x.k].c[0]-G.ing[y.k].c[0]).map(x=>`<label class="li"><input class="ck" type="checkbox" id="c-${x.k}" data-chk="${x.k}" ${S.chk[x.k]?'checked':''}><span><b>${E(G.ing[x.k].n)}</b>, ${x.n?`${x.n} csomag`:qty(x.k,x.q)}${x.x[3]?' <b style="color:var(--redt)">akciós</b>':''}<br><span class="mut">${E(x.x[2])}, kell: ${qty(x.k,x.g)}</span></span><span class="tag">${ft(x.c)}</span></label>`).join('')).join('')}
-  <h3 style="margin-top:26px">Ezekhez nincs hivatalos napi ár</h3><p class="mut">A végösszegben nincsenek benne.</p>
-  ${no.map(k=>`<label class="li"><input class="ck" type="checkbox" id="c-${k}" data-chk="${k}" ${S.chk[k]?'checked':''}><span>${E(G.ing[k].n)}, ${qty(k,n[k])}</span></label>`).join('')}
+  ${Object.entries(by).map(([s,a])=>`<h3 style="margin-top:22px">${s}</h3>`+a.sort((x,y)=>G.ing[x.k].c[0]-G.ing[y.k].c[0]).map(x=>`<label class="li"><input class="ck" type="checkbox" id="c-${x.k}" data-chk="${x.k}" ${S.chk[x.k]?'checked':''}><span><b>${E(G.ing[x.k].n)}</b>, ${x.n?`${x.n} csomag`:qty(x.k,x.q)}${x.x[3]?' <b style="color:var(--redt)">akciós</b>':''}<br><span class="mut">${E(x.x[2])}, kell ${qty(x.k,x.g)}${x.q-x.g>(x.k==='egg'?.9:Math.max(40,x.g*.08))?`, marad ${x.k==='egg'?Math.floor(x.q-x.g+.05)+' db':qty(x.k,x.q-x.g).replace(/ \(kb.*/,'')}`:''}</span></span><span class="tag">${ft(x.c)}</span></label>`).join('')).join('')}
+  <h3 style="margin-top:26px">Ezekhez nincs hivatalos napi ár</h3><p class="mut">Nincsenek benne a fenti összegben. Az áruk durva becslés, összesen kb. ${ft(xe)}.</p>
+  ${no.map(k=>{const g=toBuy(k,n,pan),e=est(k,g);return`<label class="li"><input class="ck" type="checkbox" id="c-${k}" data-chk="${k}" ${S.chk[k]?'checked':''}><span><b>${E(G.ing[k].n)}</b><br><span class="mut">kell ${qty(k,g)}${e?`, kb. ${e.n>1?e.n+' × ':''}${qty(k,e.q/e.n)} csomag`:''}</span></span>${e?`<span class="mut">kb. ${ft(e.c)}</span>`:''}</label>`}).join('')}
   <p style="margin-top:12px"><b>Fűszer és apróság:</b> ${E(ex.join(', '))}</p>
+  <div class="note" style="margin-top:26px"><b>Megvolt a bevásárlás?</b><br>Jelöld be, és a következő heti menü beszámítja a tartós maradékot, például a cukrot, az olajat, a lisztet és a rizst.<div class="chips"><button data-a="bought" aria-pressed="${!!S.plan.bought}">${S.plan.bought?'Megvettem, a maradék számít':'Megvettem'}</button></div></div>
+  ${us.length?`<h3 style="margin-top:26px">Múlt hétről megmaradt</h3><p class="mut">Ezt már levontam a listából: ${us.map(k=>E(G.ing[k].n)+' '+qty(k,pan[k]).replace(/ \(kb.*/,'')).join(', ')}.</p>`:''}
   <h3 style="margin-top:26px">Van otthon?</h3><p class="mut">Koppints arra, amit nem kell megvenni.</p><div class="chips">${Object.keys(n).map(k=>`<button data-have="${k}" aria-pressed="${!!S.have[k]}">${E(G.ing[k].n)}</button>`).join('')}</div>
   <div style="margin-top:22px"><button data-a="copy">Lista másolása</button></div>`;
   V.txt=()=>Object.entries(by).map(([s,a])=>s+'\n'+a.map(x=>`- ${G.ing[x.k].n}: ${x.n?x.n+' × ':qty(x.k,x.q)+' '}${x.x[2]} (${ft(x.c)})`).join('\n')).join('\n\n')+'\n\nEgyéb: '+[...no.map(k=>G.ing[k].n),...ex].join(', ')+'\nÖsszesen kb. '+ft(cur.sum)
 };
+/* everything this recipe needs, bought in full packs for its original servings */
+const shopFor=r=>{const n={};for(const[k,g]of r.i)n[k]=(n[k]||0)+g;return weekCost(Object.fromEntries(Object.entries(n).filter(([k])=>P[k])),{})};
 V.receptek=()=>{
-  const q=$('q').value.trim().toLowerCase(),o=$('ord').value,fl=$('flt').value,FL={b:r=>r.sl.includes('b'),m:r=>r.sl.includes('m'),gy:r=>r.pr+r.co<=30,feh:r=>N[r.id].m[1]>=35,hus:r=>!['csirke','pulyka','sertes','marha','hal'].some(t=>tagsOf(r).has(t))},a=G.rec.filter(r=>(!fl||(FL[fl]?FL[fl](r):tagsOf(r).has(fl)))&&(!q||(r.n+' '+r.i.map(([k])=>G.ing[k].n).join(' ')).toLowerCase().includes(q))),f={p:r=>N[r.id].c/N[r.id].m[1],c:r=>N[r.id].c,t:r=>r.pr+r.co,z:r=>N[r.id].m[3]*9/N[r.id].m[0],s:r=>-N[r.id].m[2]*4/N[r.id].m[0]}[o];
-  $('rl').innerHTML=`<p class="mut" style="margin-top:12px">${a.length} recept</p>`+(a.length?'':'<p class="note">Nincs ilyen recept.</p>')+a.sort((x,y)=>ok(y)-ok(x)||f(x)-f(y)).map(r=>{const n=N[r.id];return`<div class="it row"${ok(r)?'':' style="opacity:.5"'}><div style="flex:1"><h3><button data-rec="${r.id}">${E(r.n)}</button></h3><div class="mut">${mm(n.m)}, ${r.pr+r.co} perc${ok(r)?'':', kihagyva'}</div></div><span class="tag">${ft(n.c)}${n.no.length?'+':''}</span></div>`}).join('')+'<p class="mut" style="margin-top:14px">Az ár és a tápérték egy adagra szól. A + azt jelzi, hogy van benne ár nélküli hozzávaló is.</p>'
+  const bc=new Map(G.rec.map(r=>[r.id,shopFor(r)]));
+  const q=$('q').value.trim().toLowerCase(),o=$('ord').value,fl=$('flt').value,FL={b:r=>r.sl.includes('b'),m:r=>r.sl.includes('m'),gy:r=>r.pr+r.co<=30,feh:r=>N[r.id].m[1]>=35,hus:r=>!['csirke','pulyka','sertes','marha','hal'].some(t=>tagsOf(r).has(t))},a=G.rec.filter(r=>(!fl||(FL[fl]?FL[fl](r):tagsOf(r).has(fl)))&&(!q||(r.n+' '+r.i.map(([k])=>G.ing[k].n).join(' ')).toLowerCase().includes(q))),f={p:r=>bc.get(r.id)/r.s/N[r.id].m[1],c:r=>bc.get(r.id)/r.s,t:r=>r.pr+r.co,z:r=>N[r.id].m[3]*9/N[r.id].m[0],s:r=>-N[r.id].m[2]*4/N[r.id].m[0]}[o];
+  $('rl').innerHTML=`<p class="mut" style="margin-top:12px">${a.length} recept</p>`+(a.length?'':'<p class="note">Nincs ilyen recept.</p>')+a.sort((x,y)=>ok(y)-ok(x)||f(x)-f(y)).map(r=>{const n=N[r.id];return`<div class="it row"${ok(r)?'':' style="opacity:.5"'}><div style="flex:1"><h3><button data-rec="${r.id}">${E(r.n)}</button></h3><div class="mut">${mm(n.m)} egy adag<br>${r.s} adag, ${r.pr+r.co} perc${ok(r)?'':', kihagyva'}</div></div><span class="tag">${ft(bc.get(r.id))}${n.no.length?'+':''}</span></div>`}).join('')+'<p class="mut" style="margin-top:14px">Az ár a teljes bevásárlás az összes adaghoz, egész csomagokkal, a legolcsóbb boltban. Amit otthonra bejelöltél, azt nem számolja. A + azt jelzi, hogy olyan hozzávaló is van benne, aminek nincs hivatalos ára.</p>'
 };
+const pk=(k,g,sh)=>{if(!P[k])return'nincs ár';if(S.have[k])return'van otthon';const b=buy(k,g,[sh])||buy(k,g,SH);return b.n?`${b.n>1?b.n+' × ':''}${qty(k,b.x[0]).replace(/ \(kb.*/,'')} csomag, ${ft(b.c)}`:ft(b.c)};
 function rec(id){
-  const r=R[id],n=N[id],pm=S.plan&&S.plan.days.flatMap(d=>portions(d).list).filter(m=>m.r.id===id).reduce((a,m)=>a+m.x,0),sv=pm?pm*S.set.ppl:r.s,k=sv/r.s,bn=S.set.ban.includes(id);
+  const r=R[id],sum=s=>r.i.reduce((a,[k,g])=>a+(P[k]&&!S.have[k]?(buy(k,g,[s])||buy(k,g,SH)).c:0),0),n=N[id],pm=S.plan&&S.plan.days.flatMap(d=>portions(d).list).filter(m=>m.r.id===id).reduce((a,m)=>a+m.x,0),sv=pm?pm*S.set.ppl:r.s,k=sv/r.s,sh=pm?now(S.plan).s==='mix'?S.set.shops[0]:now(S.plan).s:[...S.set.shops].sort((a,b)=>sum(a)-sum(b))[0],bn=S.set.ban.includes(id);
   $('dl').innerHTML=`<div class="row sp"><h2>${E(r.n)}</h2><button data-a="close" aria-label="Bezárás">Bezárás</button></div>
   <p class="mut" style="margin-top:6px">${E(r.au)} receptje, ${r.d.replaceAll('-','. ')}. <a href="https://github.com/LukeSmithxyz/based.cooking/blob/master/content/${id}.md" target="_blank" rel="noopener">Eredeti, angolul</a></p>
-  <p style="margin-top:12px"><b>Egy adag:</b> ${Math.round(n.m[0])} kcal, ${Math.round(n.m[1])} g fehérje, ${Math.round(n.m[2])} g szénhidrát, ${Math.round(n.m[3])} g zsír, ${ft(n.c)}</p>
+  <p style="margin-top:12px"><b>Egy adag:</b> ${Math.round(n.m[0])} kcal, ${Math.round(n.m[1])} g fehérje, ${Math.round(n.m[2])} g szénhidrát, ${Math.round(n.m[3])} g zsír</p>
   <h3 style="margin-top:18px">Hozzávalók ${sv.toLocaleString('hu')} adaghoz${pm?' (a heti tervedhez)':''}</h3>
-  <div class="ig">${r.i.map(([q,g,o])=>`<span>${E(G.ing[q].n)}${o?' (elhagyható)':''}</span><span>${qty(q,g*k)}</span><span class="mut">${P[q]?ft(g*k*CU[q]):'nincs ár'}</span>`).join('')}</div>
+  <div class="ig">${r.i.map(([q,g,o])=>`<span>${E(G.ing[q].n)}${o?' (elhagyható)':''}</span><span>${qty(q,g*k)}</span><span class="mut">${pk(q,g*k,sh)}</span>`).join('')}</div>
+  <p class="note" style="margin:4px 0 14px">${pm?'A csomagokat a heti lista a többi étellel együtt számolja, ezért ott kevesebb lehet.':`Ha mindent most veszel meg, itt a legolcsóbb: ${sh}, <b>${ft(sum(sh))}</b>${n.no.length?', plusz az ár nélküliek':''}.`}</p>
   <p>${pm&&Math.abs(k-1)>.01?`<b>Ezen felül, az eredeti ${r.s} adaghoz mérve:</b>`:'<b>Ezen felül:</b>'} ${E(r.ex)}</p>
   <h3 style="margin:18px 0 8px">Elkészítés, ${r.pr+r.co} perc</h3><ol>${r.st.map(s=>`<li>${E(s)}</li>`).join('')}</ol>
   ${r.note?`<p class="note">${E(r.note)}</p>`:''}<div style="margin-top:16px"><button data-ban="${id}">${bn?'Újra ajánlhatod':'Ezt ne ajánld többet'}</button></div>`;
@@ -144,9 +171,10 @@ function rec(id){
 }
 function swap(s){
   const d=S.plan.days[sel],c=S.set.cook,b=Math.floor(sel/c);
-  const a=pool(s).filter(r=>r.id!==d[s]).map(r=>({r,o:portions({...d,[s]:r.id})})).sort((x,y)=>(x.o.c+x.o.u+x.o.e*CARE)-(y.o.c+y.o.u+y.o.e*CARE));
-  $('dl').innerHTML=`<div class="row sp"><h2>Mi legyen helyette?</h2><button data-a="close">Bezárás</button></div><p class="mut">${c>1?`Az együtt főzött napokon is cserélődik. `:''}Elöl vannak, amik a legjobban illenek a napi célhoz és olcsók. Az összegek az egész napra szólnak.</p>`+
-  a.map(({r,o})=>`<div class="it row"><div style="flex:1"><h3>${E(r.n)}</h3><div class="mut">${mm([o.k,o.p,o.cb,o.f])}, ${r.pr+r.co} perc</div></div><span class="tag">${ft(o.c)}</span><button data-pick="${r.id}" data-s="${s}" data-b="${b}">Ezt</button></div>`).join('');
+  const wk=id=>S.plan.days.map((x,i)=>Math.floor(i/c)===b?{...x,[s]:id}:x),base=weekCost(sumNeed(S.plan.days),S.plan.pan);
+  const a=pool(s).filter(r=>r.id!==d[s]).map(r=>({r,o:portions({...d,[s]:r.id}),w:weekCost(sumNeed(wk(r.id)),S.plan.pan)-base})).sort((x,y)=>(x.w/S.set.ppl+x.o.e*CARE)-(y.w/S.set.ppl+y.o.e*CARE));
+  $('dl').innerHTML=`<div class="row sp"><h2>Mi legyen helyette?</h2><button data-a="close">Bezárás</button></div><p class="mut">${c>1?`Az együtt főzött napokon is cserélődik. `:''}Elöl vannak, amik a legjobban illenek a napi célhoz és olcsók. A tápérték az egész napra szól, az ár pedig azt mutatja, mennyivel változik a heti bevásárlás.</p>`+
+  a.map(({r,o,w})=>`<div class="it row"><div style="flex:1"><h3>${E(r.n)}</h3><div class="mut">${mm([o.k,o.p,o.cb,o.f])}, ${r.pr+r.co} perc</div></div><span class="tag">${Math.round(w)>0?'+':w<-.5?'−':''}${ft(Math.abs(w))}</span><button data-pick="${r.id}" data-s="${s}" data-b="${b}">Ezt</button></div>`).join('');
   $('dlg').showModal();$('dlg').scrollTop=0
 }
 V.naplo=()=>{
@@ -190,6 +218,7 @@ document.addEventListener('click',e=>{
   if(d.tab){tab=d.tab;draw();scrollTo(0,0)}
   else if(d.day){sel=+d.day;tab='terv';draw()}
   else if(d.a==='make'){tab='terv';make();scrollTo(0,0)}
+  else if(d.a==='bought'){S.plan.bought=!S.plan.bought;const y=scrollY;save();draw();scrollTo(0,y)}
   else if(d.a==='close')$('dlg').close();
   else if(d.a==='copy')navigator.clipboard.writeText(V.txt()).then(()=>toast('A lista a vágólapon van.'),()=>toast('A másolás nem sikerült.'));
   else if(d.type){const x=S.plan.days[sel];x.type=flip(x.type,d.type);save();draw()}
