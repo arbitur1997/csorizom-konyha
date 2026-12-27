@@ -1,12 +1,14 @@
 {
 const $=i=>document.getElementById(i), E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const HU=['V','H','K','Sze','Cs','P','Szo'], TY={gym:['Edzés',100],run:['Futás',250],rest:['Pihenő',-200]};
+const HU=['V','H','K','Sze','Cs','P','Szo'], TY={gym:['Edzés',100],run:['Futás',250],both:['Edzés + futás',350],rest:['Pihenő',-200]}, FAT={low:['Kevés',.2],mid:['Közepes',.28]};
 const SL={b:['Reggeli',.22],l:['Ebéd',.33],d:['Vacsora',.30]}, SH=['Aldi','Auchan','Lidl','Penny','Spar','Tesco'];
 const TAGS={csirke:'Csirke',pulyka:'Pulyka',sertes:'Sertés',marha:'Marha',hal:'Hal',tojas:'Tojás',tej:'Tejtermék',gluten:'Glutén',huvelyes:'Hüvelyesek',mogyoro:'Földimogyoró',dio:'Dió, mandula',szezam:'Szezám',szoja:'Szója',rizs:'Rizs',burgonya:'Burgonya',paradicsom:'Paradicsom',paprika:'Paprika',hagyma:'Hagyma, fokhagyma',brokkoli:'Brokkoli',gomba:'Gomba',gyumolcs:'Gyümölcs',csipos:'Csiliszósz',alkohol:'Alkohol',lassu:'Lassúfőzős'};
 const ft=n=>Math.round(n).toLocaleString('hu-HU')+' Ft', iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)}, add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)}, today=()=>iso(new Date());
 const hd=s=>D(s).toLocaleDateString('hu-HU',{month:'long',day:'numeric'});
-const S0={kcal:2500,prot:120,ppl:1,cook:2,budget:0,maxT:0,shops:SH,skip:['lassu'],ban:[],sh:{b:22,l:33,d:30},pri:'mid',whey:0,wheyFt:0,kg:70,gp:1.8,gf:1,base:2500,week:['run','gym','run','gym','rest','gym','rest']};
+const S0={kcal:2500,prot:120,ppl:1,cook:2,budget:0,maxT:0,shops:SH,skip:['lassu'],ban:[],fat:'mid',whey:0,wheyFt:0,week:['run','gym','run','gym','rest','gym','rest']};
+/* settings saved by earlier versions: fold the per-day table into one calorie, protein and fat choice */
+const norm=o=>{const s={...S0,...o},m=o?.mac?.gym;if(m){s.kcal=m.k-100;s.prot=m.p;s.fat=m.f*9/m.k<.24?'low':'mid'}for(const k of['mac','sh','pri','kg','gp','gf','base'])delete s[k];return s};
 let G,P,PD,S={set:S0,plan:null,shop:'',chk:{},have:{}},L={},W={},prev=null,sel=0,tab='terv',store=null,local=false,CU={};
 const R={},X={};
 
@@ -15,7 +17,7 @@ const cache=()=>{try{localStorage.setItem('izomkonyha',JSON.stringify({S,L,W}))}
 let chain=Promise.resolve();
 const put=(id,data)=>{cache();if(!store)return;const v=JSON.parse(JSON.stringify(data));chain=chain.then(()=>store.doc(id).set(v)).catch(()=>toast('Nem sikerült menteni. Ellenőrizd a kapcsolatot.'))};
 const save=()=>put('state',S);
-const take=(id,d)=>{if(id==='state')S={...S,...d,set:{...S0,...d.set}};else if(id.startsWith('log-'))L[id.slice(4)]=d;else if(id.startsWith('w-')){if(d.kg)W[id.slice(2)]=d.kg}};
+const take=(id,d)=>{if(id==='state')S={...S,...d,set:norm(d.set)};else if(id.startsWith('log-'))L[id.slice(4)]=d;else if(id.startsWith('w-')){if(d.kg)W[id.slice(2)]=d.kg}};
 async function openStore(){
   const lim=new Promise(r=>setTimeout(r,10000,null));
   const go=(async()=>{const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=db&&u&&await u.id();if(!id)return null;
@@ -23,7 +25,7 @@ async function openStore(){
     return{c,docs:s.docs.map(x=>[x.id,JSON.parse(JSON.stringify(x.data()))])}})().catch(()=>null);
   const r=await Promise.race([go,lim]);
   if(r){r.docs.forEach(x=>take(...x));store=r.c}
-  else{local=true;try{const o=JSON.parse(localStorage.getItem('izomkonyha'));if(o){S={...S,...o.S,set:{...S0,...o.S.set}};L=o.L||{};W=o.W||{}}}catch{}}
+  else{local=true;try{const o=JSON.parse(localStorage.getItem('izomkonyha'));if(o){S={...S,...o.S,set:norm(o.S.set)};L=o.L||{};W=o.W||{}}}catch{}}
 }
 
 /* prices */
@@ -36,21 +38,21 @@ let N={};const MEMO=new Map;
 const refresh=()=>{MEMO.clear();fresh();N={};for(const r of[...G.rec,...G.ext])N[r.id]=calc(r)};
 
 /* planning */
-const mac=t=>{const m=S.set.mac?.[t]||(k=>({k,p:S.set.prot,f:Math.round(k*.27/9)}))(S.set.kcal+TY[t][1]);return{...m,c:Math.round((m.k-m.p*4-m.f*9)/4)}};
-const tgt=d=>mac(d.type).k, PRI={ar:['Olcsóság',.5,70],mid:['Egyensúly',1.2,140],mak:['Pontos makrók',3.5,450]};
+const mac=t=>{const k=S.set.kcal+TY[t][1],p=S.set.prot,f=Math.round(k*FAT[S.set.fat][1]/9);return{k,p,f,c:Math.round((k-p*4-f*9)/4)}};
+const tgt=d=>mac(d.type).k, SHARE={b:22,l:33,d:30}, CARE=1.2, EASE=140;
 const H=s=>{let h=7;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h>>>7};
 function portions(d){
   const key=[d.date,d.type,d.b,d.l,d.d].join();let o=MEMO.get(key);if(!o){o=portion(d);MEMO.set(key,o)}return o}
 /* distance from the day's targets, in kcal-like points */
-const miss=(M,v)=>Math.abs(M.k-v[0])*(v[0]>M.k?1.5:1)+Math.max(0,M.p-v[1])*20+Math.max(0,v[1]-M.p*1.2)*5+Math.max(0,v[3]-M.f)*9+Math.max(0,M.f*.7-v[3])*5+Math.max(0,M.c-v[2])*4;
+const miss=(M,v)=>Math.abs(M.k-v[0])*(v[0]>M.k?1.5:1)+Math.max(0,M.p-v[1])*20+Math.max(0,v[1]-M.p*1.2)*5+Math.max(0,v[3]-M.f)*(S.set.fat==='low'?40:10)+Math.max(0,M.f*.7-v[3])*5+Math.max(0,M.c-v[2])*4;
 function portion(d){
-  const M=mac(d.type),W=PRI[S.set.pri]||PRI.mid,mains=[],cnt={},v=[0,0,0,0];let c=0,u=0;
+  const M=mac(d.type),mains=[],cnt={},v=[0,0,0,0];let c=0,u=0;
   const put=(id,x)=>{const n=N[id];n.m.forEach((q,j)=>v[j]+=q*x);c+=n.c*x;u+=n.u*x}, wth=(id,x)=>v.map((q,j)=>q+N[id].m[j]*x);
-  for(const s in SL){const r=R[d[s]];if(!r)continue;const x=Math.min(2,Math.max(.5,Math.round(S.set.sh[s]/100*M.k/N[r.id].m[0]*4)/4));mains.push({s,r,x,x0:x});put(r.id,x)}
+  for(const s in SL){const r=R[d[s]];if(!r)continue;const x=Math.min(2,Math.max(.5,Math.round(SHARE[s]/100*M.k/N[r.id].m[0]*4)/4));mains.push({s,r,x,x0:x});put(r.id,x)}
   const extras=()=>{for(let i=Object.values(cnt).reduce((a,b)=>a+b,0);i<6;i++){let best=null,bv=.22;for(const e of G.ext){if(!ok(e)||e.id==='s-whey'&&!S.set.whey||(cnt[e.id]||0)>=(/szendv|sonkas/.test(e.id)?1:2)||cnt['s-turo']&&e.id==='s-turobanan'||cnt['s-turobanan']&&e.id==='s-turo')continue;
-      let q=(miss(M,v)-miss(M,wth(e.id,1)))/(N[e.id].c+W[2]);if(cnt[e.id])q*=.7;q*=.6+.8*(H(d.date+e.id)%100)/100;if(q>bv){bv=q;best=e}}
+      let q=(miss(M,v)-miss(M,wth(e.id,1)))/(N[e.id].c+EASE);if(cnt[e.id])q*=.7;q*=.6+.8*(H(d.date+e.id)%100)/100;if(q>bv){bv=q;best=e}}
     if(!best)break;cnt[best.id]=(cnt[best.id]||0)+1;put(best.id,1)}};
-  const tune=()=>{for(let i=0;i<8;i++){let b=null,bv=8;for(const m of mains)for(const z of[-.25,.25]){const x=m.x+z;if(x<.5||x>2||Math.abs(x-m.x0)>.75)continue;const g=(miss(M,v)-miss(M,wth(m.r.id,z)))*W[1]-N[m.r.id].c*z-(Math.abs(x-m.x0)-Math.abs(m.x-m.x0))*160;if(g>bv){bv=g;b=[m,z]}}if(!b)break;b[0].x+=b[1];put(b[0].r.id,b[1])}};
+  const tune=()=>{for(let i=0;i<8;i++){let b=null,bv=8;for(const m of mains)for(const z of[-.25,.25]){const x=m.x+z;if(x<.5||x>2||Math.abs(x-m.x0)>.75)continue;const g=(miss(M,v)-miss(M,wth(m.r.id,z)))*CARE-N[m.r.id].c*z-(Math.abs(x-m.x0)-Math.abs(m.x-m.x0))*160;if(g>bv){bv=g;b=[m,z]}}if(!b)break;b[0].x+=b[1];put(b[0].r.id,b[1])}};
   tune();extras();tune();extras();
   return{list:[...mains,...Object.entries(cnt).map(([id,x])=>({s:'x-'+id,r:X[id],x,ext:1}))],k:v[0],p:v[1],cb:v[2],f:v[3],c,u,T:M.k,M,e:miss(M,v)}
 }
@@ -58,12 +60,16 @@ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const pool=s=>G.rec.filter(r=>ok(r)&&r.sl.includes(s==='b'?'b':'m')&&(!S.set.maxT||r.pr+r.co<=S.set.maxT)&&(s!=='b'||r.pr+r.co<=75));
 function score(days,noise){
   let v=0;const seen={};
-  days.forEach((d,i)=>{const o=portions(d);v+=o.c+o.u+o.e*(PRI[S.set.pri]||PRI.mid)[1];
+  days.forEach((d,i)=>{const o=portions(d);v+=o.c+o.u+o.e*CARE;
     for(const s in SL)if(d[s]){v+=noise[d[s]]||0;const key=(s==='b'?'b':'')+d[s];(seen[key]??=new Set).add(s+Math.floor(i/S.set.cook))}});
   for(const k in seen)v+=(seen[k].size-1)*(k[0]==='b'?900:2200);
   return v
 }
-function setMac(f){const o={};for(const t in TY){const{k,p,f:z}=f(t);o[t]={k,p,f:z}}S.set={...S.set,mac:o};refresh();save();draw()}
+const DAYS=['Vasárnap','Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szombat'];
+/* a day is two switches: neither is rest, both is gym and run */
+const flip=(t,k)=>{const g=(t==='gym'||t==='both')!==(k==='gym'),u=(t==='run'||t==='both')!==(k==='run');return g&&u?'both':g?'gym':u?'run':'rest'};
+const sw=(t,at,d)=>[['gym','Edzés'],['run','Futás']].map(([k,v])=>`<button ${at}="${d}${k}" aria-pressed="${t===k||t==='both'}" aria-label="${v}">${v}</button>`).join('');
+const weekUI=()=>`<div class="wk">${[1,2,3,4,5,6,0].map(i=>`<div class="row chips"><b>${DAYS[i]}</b><span class="mut">${S.set.week[i]==='rest'?'Pihenő':''}</span>${sw(S.set.week[i],'data-wd',i+'-')}</div>`).join('')}</div>`;
 function make(){
   const pl={b:pool('b'),l:pool('l')};pl.d=pl.l;
   if(!pl.b.length||!pl.l.length){toast('Túl sok mindent hagysz ki, nem maradt elég recept. Lazíts a beállításokon.');return}
@@ -93,13 +99,13 @@ function head(){
   const d=S.plan.days[sel],o=portions(d);
   h.innerHTML=`<div class="row sp"><h1>${d.date===today()?'Ma':D(d.date).toLocaleDateString('hu-HU',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}, ${hd(d.date)}</h1><span class="tag">${ft(o.c)}</span></div>
   <div class="two">${[['p','fehérje',o.p,o.M.p,1],['k','kcal',o.k,o.T,1],['c','szénhidrát',o.cb,o.M.c],['f','zsír',o.f,o.M.f]].map(([k,t,v,g,big])=>`<div>${big?`<span class="big">${Math.round(v).toLocaleString('hu')}${k==='k'?'':' g'}</span><div>${t}, cél ${g.toLocaleString('hu')}${k==='k'?'':' g'}</div>`:`<div style="white-space:nowrap">${t} <b>${Math.round(v)}</b>/${g} g</div>`}<div class="bar"><i style="width:${Math.min(100,v/Math.max(1,g)*100)}%"></i></div></div>`).join('')}</div>
-  <div id="days">${S.plan.days.map((x,i)=>`<button data-day="${i}" aria-pressed="${i===sel}">${HU[D(x.date).getDay()]}<b>${D(x.date).getDate()}</b><small>${TY[x.type][0]}</small></button>`).join('')}</div>`
+  <div id="days">${S.plan.days.map((x,i)=>`<button data-day="${i}" aria-pressed="${i===sel}">${HU[D(x.date).getDay()]}<b>${D(x.date).getDate()}</b><small>${x.type==='both'?'Edzés, futás':TY[x.type][0]}</small></button>`).join('')}</div>`
 }
 V.terv=()=>{
-  if(!S.plan){$('t-terv').innerHTML=`<h2>Készítsük el az első heted</h2><p style="margin:10px 0 16px">Napi ${mac('gym').k.toLocaleString('hu')} kcal és ${mac('gym').p} g fehérje a kiindulás edzésnapon, ${S.set.ppl} főre. Az edzésnapokat, a boltokat és a kihagyott ételeket a Beállításokban írhatod át.</p><div class="row wr"><button class="go" data-a="make">Heti menü készítése</button><button data-tab="beall">Beállítások</button></div>`;return}
+  if(!S.plan){$('t-terv').innerHTML=`<h2>Készítsük el az első heted</h2><p style="margin:10px 0 16px">Napi ${mac('gym').k.toLocaleString('hu')} kcal és ${mac('gym').p} g fehérje a kiindulás edzésnapon, ${S.set.ppl} főre. A többit a Beállításokban írhatod át.</p><h3>Mikor edzel, mikor futsz?</h3><p class="mut">Amelyik napon egyiket sem jelölöd be, az pihenőnap.</p>${weekUI()}<div style="height:18px"></div><div class="row wr"><button class="go" data-a="make">Heti menü készítése</button><button data-tab="beall">Beállítások</button></div>`;return}
   const d=S.plan.days[sel],o=portions(d),lg=L[d.date]?.eat||{},old=S.plan.days[6].date<today();
   $('t-terv').innerHTML=(old?'<p class="note">Ez a terv már lejárt. Készíts újat a mai árakkal.</p>':'')+
-  `<div class="row sp wr"><div class="chips" style="margin:0" role="group" aria-label="A nap típusa">${Object.entries(TY).map(([k,v])=>`<button data-type="${k}" aria-pressed="${d.type===k}">${v[0]}</button>`).join('')}</div></div>`+
+  `<div class="row sp wr"><div class="chips" style="margin:0" role="group" aria-label="A nap típusa">${sw(d.type,'data-type','')}</div><span class="mut">${d.type==='rest'?'Pihenőnap':d.type==='both'?'Edzés és futás':TY[d.type][0]+'nap'}</span></div>`+
   o.list.map(m=>{const n=N[m.r.id];return`<div class="it row"><input class="ck" type="checkbox" id="e-${m.s}" data-eat="${m.s}" ${lg[m.s]?'checked':''} aria-label="Megettem: ${E(m.r.n)}"><div style="flex:1"><div class="mut">${m.ext?'Kiegészítés':SL[m.s][0]+', '+m.x.toLocaleString('hu')+' adag'+(m.r.pr?', '+(m.r.pr+m.r.co)+' perc':'')}</div><h3>${m.ext?E(m.r.n)+(m.x>1?' ×'+m.x:''):`<button data-rec="${m.r.id}">${E(m.r.n)}</button>`}</h3><div class="mut">${mm(n.m,m.x)}</div></div>${m.ext?'':`<button class="lk" data-swap="${m.s}">Csere</button>`}<span class="tag">${ft(n.c*m.x)}${n.no.length?'+':''}</span></div>`}).join('')+
   `<p class="note"><b>Heti átlag naponta:</b> ${mm(S.plan.days.map(portions).reduce((a,q)=>[a[0]+q.k/7,a[1]+q.p/7,a[2]+q.cb/7,a[3]+q.f/7],[0,0,0,0]))}</p><p class="mut" style="margin:12px 0 18px">F: fehérje, SZ: szénhidrát, ZS: zsír. Pipáld ki, amit megettél, és bekerül a naplóba. Az ár egy főre, a felhasznált mennyiségre szól, a bolti végösszeg a Listában van. A + azt jelzi, hogy van benne ár nélküli hozzávaló is.</p><button class="go" data-a="make">Új heti menü</button>`
 };
@@ -138,7 +144,7 @@ function rec(id){
 }
 function swap(s){
   const d=S.plan.days[sel],c=S.set.cook,b=Math.floor(sel/c);
-  const a=pool(s).filter(r=>r.id!==d[s]).map(r=>({r,o:portions({...d,[s]:r.id})})).sort((x,y)=>(x.o.c+x.o.u+x.o.e*PRI[S.set.pri][1])-(y.o.c+y.o.u+y.o.e*PRI[S.set.pri][1]));
+  const a=pool(s).filter(r=>r.id!==d[s]).map(r=>({r,o:portions({...d,[s]:r.id})})).sort((x,y)=>(x.o.c+x.o.u+x.o.e*CARE)-(y.o.c+y.o.u+y.o.e*CARE));
   $('dl').innerHTML=`<div class="row sp"><h2>Mi legyen helyette?</h2><button data-a="close">Bezárás</button></div><p class="mut">${c>1?`Az együtt főzött napokon is cserélődik. `:''}Elöl vannak, amik a legjobban illenek a napi célhoz és olcsók. Az összegek az egész napra szólnak.</p>`+
   a.map(({r,o})=>`<div class="it row"><div style="flex:1"><h3>${E(r.n)}</h3><div class="mut">${mm([o.k,o.p,o.cb,o.f])}, ${r.pr+r.co} perc</div></div><span class="tag">${ft(o.c)}</span><button data-pick="${r.id}" data-s="${s}" data-b="${b}">Ezt</button></div>`).join('');
   $('dlg').showModal();$('dlg').scrollTop=0
@@ -162,13 +168,11 @@ V.naplo=()=>{
 V.beall=()=>{
   const s=S.set,nm=(i,l,v,h='')=>`<label>${l}<input id="${i}" data-set="${i}" inputmode="numeric" value="${v||''}" placeholder="${h}"></label>`,sl=(i,l,o,v)=>`<label>${l}<select id="${i}" data-set="${i}">${o.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select></label>`;
   $('t-beall').innerHTML=`<h2>Beállítások</h2><div class="fg">${nm('budget','Heti keret (Ft)',s.budget,'nincs megadva')}${sl('ppl','Hány főre?',[1,2,3,4,5,6].map(x=>[x,x+' fő']),s.ppl)}${sl('cook','Egy főzés kitart',[[1,'1 napig'],[2,'2 napig'],[3,'3 napig']],s.cook)}${sl('maxT','Főzés legfeljebb',[[0,'bármennyi'],[30,'30 perc'],[45,'45 perc'],[60,'60 perc']],s.maxT)}</div>
-  <h2 style="margin-top:32px">Makrók</h2><h3 style="margin-top:14px">Számolás testsúlyból</h3><div class="fg">${nm('kg','Testsúly (kg)',s.kg)}${nm('base','Átlagos napi kalória',s.base)}${nm('gp','Fehérje (g/ttkg)',s.gp)}${nm('gf','Zsír (g/ttkg)',s.gf)}</div><button style="margin-top:12px" data-a="calc">Kiszámolom mindhárom naptípusra</button>
-  <p class="mut" style="margin-top:8px">Izomépítéshez a fehérje jellemzően 1,6–2,2 g/ttkg. A futónap 250, az edzésnap 100 kcallal több, a pihenőnap 200-zal kevesebb lesz az átlagnál.</p>
-  <h3 style="margin-top:22px">Naptípusonként</h3><p class="mut">A szénhidrát a maradék kalóriából jön ki.</p>${Object.entries(TY).map(([t,v])=>{const m=mac(t),pc=x=>Math.round(x/m.k*100);return`<div class="mc"><b>${v[0]}</b><label>kcal<input id="m-${t}-k" data-mac="${t}-k" inputmode="numeric" value="${m.k}"></label><label>Fehérje g<input id="m-${t}-p" data-mac="${t}-p" inputmode="numeric" value="${m.p}"></label><label>Zsír g<input id="m-${t}-f" data-mac="${t}-f" inputmode="numeric" value="${m.f}"></label><p><b>${m.c} g szénhidrát.</b> <span class="mut">Fehérje ${pc(m.p*4)}%, szénhidrát ${pc(m.c*4)}%, zsír ${pc(m.f*9)}%</span></p></div>`}).join('')}
-  <h3 style="margin-top:22px">Kalória elosztása</h3><p class="mut">A maradék ${100-s.sh.b-s.sh.l-s.sh.d}% kiegészítésekre megy (túró, szendvics, gyümölcs).</p><div class="fg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(SL).map(([k,v])=>`<label>${v[0]} %<input id="sh-${k}" data-share="${k}" inputmode="numeric" value="${s.sh[k]}"></label>`).join('')}</div>
-  <h3 style="margin-top:22px">Mi a fontosabb?</h3><div class="chips">${Object.entries(PRI).map(([k,v])=>`<button data-pri="${k}" aria-pressed="${s.pri===k}">${v[0]}</button>`).join('')}</div>
+  <h2 style="margin-top:32px">Makrók</h2><div class="fg">${nm('prot','Napi fehérje (g)',s.prot)}${nm('kcal','Átlagos napi kalória',s.kcal)}</div>
+  <h3 style="margin-top:18px">Zsír</h3><div class="chips">${Object.entries(FAT).map(([k,v])=>`<button data-fat="${k}" aria-pressed="${s.fat===k}">${v[0]}, kb. ${Math.round(s.kcal*v[1]/9)} g</button>`).join('')}</div>
+  <p class="mut" style="margin-top:10px">A szénhidrát a maradékból jön ki. Izomépítéshez a fehérje jellemzően 1,6–2,2 g testsúlykilónként.</p>
   <h3 style="margin-top:22px">Fehérjepor</h3><div class="chips"><button data-whey="1" aria-pressed="${!!s.whey}">Használok fehérjeport</button></div>${s.whey?`<div class="fg">${nm('wheyFt','Egy adag (30 g) ára, Ft',s.wheyFt,'pl. a dobozárból')}</div>`:''}
-  <h2 style="margin-top:32px">Heti ritmus</h2><div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${[1,2,3,4,5,6,0].map(i=>sl('wd'+i,['Vasárnap','Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szombat'][i],Object.entries(TY).map(([k,v])=>[k,v[0]]),s.week[i])).join('')}</div>
+  <h2 style="margin-top:32px">Mikor edzel, mikor futsz?</h2><p class="mut">Egy napra mindkettőt bejelölheted. Ha egyiket sem, az pihenőnap. Edzésnapon 100, futónapon 250, közös napon 350 kcallal több, pihenőnapon 200-zal kevesebb jár.</p>${weekUI()}
   <h3 style="margin-top:26px">Ezeket hagyd ki</h3><p class="mut">Amit bejelölsz, az nem kerül a menübe. Allergiánál mindig nézd meg a termék címkéjét is, a kész alaplevek és fűszerkeverékek összetételét az app nem ismeri.</p><div class="chips">${Object.entries(TAGS).map(([k,v])=>`<button data-skip="${k}" aria-pressed="${s.skip.includes(k)}">${v}</button>`).join('')}</div>
   <h3 style="margin-top:26px">Boltok</h3><div class="chips">${SH.map(k=>`<button data-sh="${k}" aria-pressed="${s.shops.includes(k)}">${k}</button>`).join('')}</div>
   ${s.ban.length?`<h3 style="margin-top:26px">Letiltott receptek</h3><div class="chips">${s.ban.map(k=>`<button data-ban="${k}">${E(R[k]?.n||k)}: visszahozás</button>`).join('')}</div>`:''}
@@ -188,7 +192,9 @@ document.addEventListener('click',e=>{
   else if(d.a==='make'){tab='terv';make();scrollTo(0,0)}
   else if(d.a==='close')$('dlg').close();
   else if(d.a==='copy')navigator.clipboard.writeText(V.txt()).then(()=>toast('A lista a vágólapon van.'),()=>toast('A másolás nem sikerült.'));
-  else if(d.type){S.plan.days[sel].type=d.type;save();draw()}
+  else if(d.type){const x=S.plan.days[sel];x.type=flip(x.type,d.type);save();draw()}
+  else if(d.wd){const[i,k]=d.wd.split('-'),w=[...S.set.week];w[i]=flip(w[i],k);S.set={...S.set,week:w};S.plan?.days.forEach(x=>{if(x.date>=today()&&D(x.date).getDay()===+i)x.type=w[i]});const y=scrollY;save();draw();scrollTo(0,y);document.querySelector(`[data-wd="${d.wd}"]`)?.focus({preventScroll:true})}
+  else if(d.fat){S.set={...S.set,fat:d.fat};refresh();save();const y=scrollY;draw();scrollTo(0,y);if(S.plan)toast('A mostani menü ételei maradtak.',['Új menü',()=>{tab='terv';make();scrollTo(0,0)}])}
   else if(d.rec)rec(d.rec);
   else if(d.swap)swap(d.swap);
   else if(d.pick){const c=S.set.cook;for(let i=d.b*c;i<Math.min(7,d.b*c+c);i++)S.plan.days[i][d.s]=d.pick;$('dlg').close();save();draw()}
@@ -196,18 +202,14 @@ document.addEventListener('click',e=>{
   else if(d.have){S.have[d.have]=!S.have[d.have];save();draw()}
   else if(d.skip||d.sh||d.ban){const k=d.skip?'skip':d.sh?'shops':'ban',v=d.skip||d.sh||d.ban,a=S.set[k];const n=a.includes(v)?a.filter(x=>x!==v):[...a,v];if(k==='shops'&&!n.length)return toast('Legalább egy bolt kell.');S.set={...S.set,[k]:n};refresh();save();$('dlg').open&&$('dlg').close();draw();if(k==='ban')toast(n.includes(v)?'Az új menükben már nem lesz benne.':'Újra ajánlom.')}
   else if(d.del){const t=today(),l=L[t];l.add.splice(+d.del,1);put('log-'+t,l);draw()}
-  else if(d.kc){setMac(t=>({...mac(t),k:mac(t).k+ +d.kc}));toast(`Minden nap kalóriacélja ${d.kc>0?'nőtt':'csökkent'} 150 kcallal.`)}
-  else if(d.a==='calc'){const s=S.set,p=Math.round(s.kg*s.gp),f=Math.round(s.kg*s.gf);if(s.base-200<p*4+f*9)return toast('Ennyi fehérje és zsír nem fér bele a kalóriába.');setMac(t=>({k:Math.round(s.base+TY[t][1]),p,f}));toast('Kész, a mostani menü adagjai is ehhez igazodtak.')}
-  else if(d.pri){S.set={...S.set,pri:d.pri};refresh();save();draw()}
+  else if(d.kc){S.set={...S.set,kcal:S.set.kcal+ +d.kc};refresh();save();draw();toast('Az új átlagos kalóriacél: '+S.set.kcal+' kcal.')}
   else if(d.whey){S.set={...S.set,whey:S.set.whey?0:1};refresh();save();draw()}
 });
 document.addEventListener('change',e=>{
   const d=e.target.dataset,v=e.target.value;if(!G)return;
   if(d.eat){const dt=S.plan.days[sel].date,m=portions(S.plan.days[sel]).list.find(x=>x.s===d.eat),l=L[dt]??={};l.eat={...l.eat};if(e.target.checked)l.eat[d.eat]={n:m.r.n,k:Math.round(N[m.r.id].m[0]*m.x),p:Math.round(N[m.r.id].m[1]*m.x),c:Math.round(N[m.r.id].m[2]*m.x),f:Math.round(N[m.r.id].m[3]*m.x)};else delete l.eat[d.eat];put('log-'+dt,l)}
   else if(d.chk){S.chk[d.chk]=e.target.checked;save()}
-  else if(d.set){const k=d.set;if(k.startsWith('wd')){const w=[...S.set.week];w[+k.slice(2)]=v;S.set={...S.set,week:w}}else{const n=num(v)||0,r={base:[1500,6000],kg:[40,200],gp:[.8,3.5],gf:[.5,2.5]}[k];if(r&&(n<r[0]||n>r[1])){toast(`${r[0]} és ${r[1]} közötti számot írj.`);e.target.value=S.set[k];return}S.set={...S.set,[k]:n}}refresh();save();head()}
-  else if(d.mac){const[t,k]=d.mac.split('-'),n=Math.round(num(v)),b={k:[1500,6000],p:[50,350],f:[30,300]}[k],m={...mac(t),[k]:n};if(!(n>=b[0]&&n<=b[1])||m.p*4+m.f*9>m.k){toast(n>=b[0]&&n<=b[1]?'Ennyi fehérje és zsír nem fér bele a kalóriába.':`${b[0]} és ${b[1]} közötti számot írj.`);e.target.value=mac(t)[k];return}const y=scrollY;setMac(q=>q===t?m:mac(q));scrollTo(0,y)}
-  else if(d.share){const n=Math.round(num(v)),sh={...S.set.sh,[d.share]:n};if(!(n>=10&&n<=60)||sh.b+sh.l+sh.d>100){toast('10 és 60 közötti számot írj, a három együtt legfeljebb 100% lehet.');e.target.value=S.set.sh[d.share];return}S.set={...S.set,sh};refresh();save();const y=scrollY;draw();scrollTo(0,y)}
+  else if(d.set){const k=d.set;const n=num(v)||0,r={kcal:[1500,6000],prot:[50,350]}[k],t={...S.set,[k]:n};if(r&&(n<r[0]||n>r[1])){toast(`${r[0]} és ${r[1]} közötti számot írj.`);e.target.value=S.set[k];return}if(r&&t.prot*4>(t.kcal-200)*.6){toast('Ennyi fehérjéhez több kalória kell.');e.target.value=S.set[k];return}S.set=t;refresh();save();const y=scrollY;draw();scrollTo(0,y)}
   else if(e.target.id==='ord'||e.target.id==='flt')V.receptek()
 });
 $('q').addEventListener('input',()=>G&&V.receptek());
